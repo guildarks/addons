@@ -153,43 +153,6 @@
         }
       },
       "history": []
-    },
-    {
-      "id": "TTG_Test",
-      "nom": "TTG_Test",
-      "résumé": {
-        "fr": "",
-        "en": ""
-      },
-      "catégorie": "ui",
-      "couleur": "#DEB870",
-      "icône": "",
-      "langues": [],
-      "fonctions": {
-        "fr": [],
-        "en": []
-      },
-      "commandes": [],
-      "captures": [],
-      "latest": {
-        "version": "0.0.2",
-        "date": "2026-12-20",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_Test-0.0.2/TTG_Test-0.0.2.zip",
-        "sha256": "1b7debe79110e63d2349bb266809b343ed1b9d857624913b0678d0ca872ad2c5",
-        "taille": 449,
-        "jeux": [
-          "retail"
-        ],
-        "nouveautés": {
-          "fr": [
-            "Addon factice de test, sera supprimé."
-          ],
-          "en": [
-            "Dummy test addon, will be removed."
-          ]
-        }
-      },
-      "history": []
     }
   ]
 }
