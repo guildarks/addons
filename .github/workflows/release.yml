@@ -1,0 +1,53 @@
+# Publier une version sur le site : créer une Release « <Addon>-<x.y.z> » avec le zip
+# <Addon>-<x.y.z>.zip joint. Ce workflow vérifie le zip, met à jour addons.json et le commite sur main ;
+# GitHub Pages remet alors le site à jour. Aucune action tierce (rien à épingler), aucun secret externe :
+# seul le jeton GITHUB_TOKEN de ce dépôt, limité à « contents: write ».
+#
+# Pas de « concurrency » : GitHub n'y garde qu'UN run en attente et annulerait celui du milieu si trois
+# Releases partaient à la suite. À la place, si main a bougé pendant le run, on reprend main à jour,
+# on REFAIT les contrôles (version déjà publiée ?) et on repousse.
+name: Publier une version sur le site
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Récupérer main (git seul, sans action tierce)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: git clone --depth 1 --branch main "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+
+      - name: Vérifier la Release, mettre à jour addons.json et le committer sur main
+        working-directory: repo
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RESUME_OK: ${{ runner.temp }}/resume.md
+          COMMIT_MSG: ${{ runner.temp }}/message.txt
+        run: |
+          git config user.name "GUILDARKS"
+          git config user.email "230199296+guildarks@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            if [ "$i" -gt 1 ]; then
+              sleep $((i * 4))
+              git fetch -q --depth 1 origin main
+              git reset -q --hard origin/main
+            fi
+            # Refus : le script écrit la raison dans le résumé et sort en 1 -> rien n'est commité.
+            python3 .github/scripts/publish_release.py || exit 1
+            git add addons.json
+            git commit -q -F "$COMMIT_MSG"
+            if git push -q origin HEAD:main; then
+              cat "$RESUME_OK" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          echo "❌ **Push de addons.json impossible après 5 essais** : le site n'a pas changé. Relance ce run (« Re-run all jobs »)." >> "$GITHUB_STEP_SUMMARY"
+          exit 1
