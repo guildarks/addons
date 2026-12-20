@@ -153,6 +153,153 @@
         }
       },
       "history": []
+    },
+    {
+      "id": "TTG_Chat",
+      "nom": "TTG_Chat",
+      "status": "soon",
+      "résumé": {
+        "fr": "Un chat moderne : onglets, fenêtres de chuchotement et Battle.net, liens et émotes.",
+        "en": "A modern chat: tabs, whisper and Battle.net windows, links and emotes."
+      },
+      "catégorie": "social",
+      "couleur": "#6aa6ff",
+      "icône": "chat",
+      "langues": [],
+      "fonctions": {
+        "fr": [],
+        "en": []
+      },
+      "commandes": [],
+      "captures": [],
+      "latest": null,
+      "history": []
+    },
+    {
+      "id": "TTG_ActionBars",
+      "nom": "TTG_ActionBars",
+      "status": "soon",
+      "résumé": {
+        "fr": "Barres d'action modernes : 12 formes de boutons, halo, recharges lisibles, déplacement libre.",
+        "en": "Modern action bars: 12 button shapes, glow, clear cooldowns, free placement."
+      },
+      "catégorie": "combat",
+      "couleur": "#ff8a5a",
+      "icône": "bar",
+      "langues": [],
+      "fonctions": {
+        "fr": [],
+        "en": []
+      },
+      "commandes": [],
+      "captures": [],
+      "latest": null,
+      "history": []
+    },
+    {
+      "id": "TTG_InfoBar",
+      "nom": "TTG_InfoBar",
+      "status": "soon",
+      "résumé": {
+        "fr": "Une barre d'infos en bas de l'écran : micro-menu, métiers, heure, IPS, or, pierre de foyer.",
+        "en": "An info bar at the bottom: micro menu, professions, clock, FPS, gold, hearthstone."
+      },
+      "catégorie": "ui",
+      "couleur": "#7fd18b",
+      "icône": "info",
+      "langues": [],
+      "fonctions": {
+        "fr": [],
+        "en": []
+      },
+      "commandes": [],
+      "captures": [],
+      "latest": null,
+      "history": []
+    },
+    {
+      "id": "TTG_Compagnon",
+      "nom": "TTG_Compagnon",
+      "status": "soon",
+      "résumé": {
+        "fr": "Un petit compagnon qui t'accompagne : niveaux, sorts à apprendre, munitions, combat.",
+        "en": "A little companion: level ups, spells to learn, ammo, combat."
+      },
+      "catégorie": "ui",
+      "couleur": "#f6f4ee",
+      "icône": "egg",
+      "langues": [],
+      "fonctions": {
+        "fr": [],
+        "en": []
+      },
+      "commandes": [],
+      "captures": [],
+      "latest": null,
+      "history": []
+    },
+    {
+      "id": "TTG_Plaques",
+      "nom": "TTG_Plaques",
+      "status": "soon",
+      "résumé": {
+        "fr": "Plaques de nom modernes, lisibles en combat.",
+        "en": "Modern nameplates, readable in combat."
+      },
+      "catégorie": "combat",
+      "couleur": "#c07aff",
+      "icône": "plate",
+      "langues": [],
+      "fonctions": {
+        "fr": [],
+        "en": []
+      },
+      "commandes": [],
+      "captures": [],
+      "latest": null,
+      "history": []
+    },
+    {
+      "id": "TTG_Carte",
+      "nom": "TTG_Carte",
+      "status": "soon",
+      "résumé": {
+        "fr": "Carte du monde habillée, compatible avec les autres addons de carte.",
+        "en": "A dressed-up world map, compatible with other map addons."
+      },
+      "catégorie": "quest",
+      "couleur": "#5ad6c0",
+      "icône": "map",
+      "langues": [],
+      "fonctions": {
+        "fr": [],
+        "en": []
+      },
+      "commandes": [],
+      "captures": [],
+      "latest": null,
+      "history": []
+    },
+    {
+      "id": "TTG_CastBar",
+      "nom": "TTG_CastBar",
+      "status": "soon",
+      "résumé": {
+        "fr": "La barre d'incantation de ta cible, claire et animée.",
+        "en": "Your target's cast bar, clear and animated."
+      },
+      "catégorie": "combat",
+      "couleur": "#ffd36b",
+      "icône": "cast",
+      "langues": [],
+      "fonctions": {
+        "fr": [],
+        "en": []
+      },
+      "commandes": [],
+      "captures": [],
+      "latest": null,
+      "history": []
     }
   ]
 }

@@ -104,6 +104,7 @@ p.secd{color:var(--t-mid);margin:0 0 20px}
 .tag.b{color:var(--blue);border-color:rgba(106,166,255,.3);background:rgba(106,166,255,.08)}
 .tag.a{color:var(--accent);border-color:rgba(222,184,112,.3);background:var(--accent-soft)}
 .ad .ver{position:absolute;top:14px;right:14px;font:500 12px "Oswald TTG",sans-serif;color:var(--t-lo)}
+.ad .soon{position:absolute;top:12px;right:12px;font-size:11px;color:#1a1306;background:var(--t-mid);border-radius:7px;padding:1px 7px}
 .empty{text-align:center;color:var(--t-lo);padding:40px 0}
 .empty[hidden]{display:none}
 .err{margin:40px 0;padding:18px;border-radius:14px;border:1px solid rgba(230,107,77,.45);background:rgba(230,107,77,.08);color:var(--t)}

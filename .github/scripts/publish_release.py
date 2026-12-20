@@ -217,6 +217,9 @@ def run(event, data, asset, manifest):
         entry["history"] = [entry["latest"]] + list(entry.get("history") or [])
     entry.setdefault("history", [])
     entry["latest"] = new
+    if entry.pop("status", None) == "soon":
+        # Addon annoncé « à venir » : sa fiche (résumé, couleur, icône…) est GARDÉE, il devient publié.
+        notes.append("🎉 `{}` était « à venir » : il passe en publié, sa fiche est gardée telle quelle.".format(addon))
     lines = ["✅ **{} {}** ajoutée au site.".format(addon, version), "",
              "| | |", "|---|---|",
              "| Jeux | {} |".format(", ".join(jeux)),

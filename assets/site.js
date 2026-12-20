@@ -53,7 +53,7 @@ const T = {
   info: ['Infos', 'Info'], ver: ['Version', 'Version'], upd: ['Mise à jour', 'Updated'], game: ['Jeu', 'Game'], langs: ['Langues', 'Languages'],
   size: ['Taille', 'Size'], lic: ['Licence', 'License'], latest: ['Dernière', 'Latest'],
   cmds: ['Commandes', 'Commands'], dlstart: ['Téléchargement de', 'Downloading'], cat_all: ['Tout', 'All'],
-  wip: ['En préparation. Reviens bientôt !', 'In progress. Come back soon!'],
+  wip: ['En préparation. Reviens bientôt !', 'In progress. Come back soon!'], wipShort: ['En préparation', 'In progress'],
   instShort: ['Extrais le zip dans <code>Interface\\AddOns</code>, puis tape <code>/reload</code> en jeu.', 'Extract the zip into <code>Interface\\AddOns</code>, then type <code>/reload</code> in game.'],
   fullGuide: ['Guide complet', 'Full guide'], hashHint: ['Empreinte du zip, pour vérifier le téléchargement.', 'Zip fingerprint, to check the download.'],
   relPage: ['Page de la version sur GitHub', 'Release page on GitHub'],
@@ -114,12 +114,18 @@ const langText = a => (Array.isArray(a.langues) && a.langues.length ? a.langues.
 let DATA = null;
 const addons = () => (DATA && Array.isArray(DATA.addons) ? DATA.addons.filter(a => a && a.id) : []);
 const catLabel = k => esc(P(((DATA && DATA['catégories']) || {})[k]) || k || '');
-const published = a => !!(a.latest && a.latest.version);
+/* Publié = une version en ligne. « status »: "soon" (ou pas de latest) = à venir : ni version, ni lien. */
+const published = a => a.status !== 'soon' && !!(a.latest && a.latest.version);
+/* « 8 addons, dont 1 disponible » / « 8 addons, 1 available » — accord : 0 et 1 au singulier en français. */
+function countLabel(total, avail) {
+  if (L === 'fr') return (total > 1 ? 'addons' : 'addon') + ', dont ' + avail + (avail > 1 ? ' disponibles' : ' disponible');
+  return (total === 1 ? 'addon' : 'addons') + ', ' + avail + ' available';
+}
 const byDate = (x, y) => String((y.latest || {}).date || '').localeCompare(String((x.latest || {}).date || ''));
 const ficheUrl = a => 'addon.html?id=' + encodeURIComponent(a.id);
 
 function card(a) {
-  const v = published(a) ? `<span class="ver">v${esc(a.latest.version)}</span>` : `<span class="ver">${t('soon')}</span>`;
+  const v = published(a) ? `<span class="ver">v${esc(a.latest.version)}</span>` : `<span class="soon">${t('soon')}</span>`;
   return `<a class="ad" href="${ficheUrl(a)}" data-id="${esc(a.id)}">${ico(a)}
   <div><h3>${esc(a.nom || a.id)}</h3><p>${esc(P(a['résumé']))}</p><div class="tags"><span class="tag a">${catLabel(a['catégorie'])}</span>${gameTags((a.latest || {}).jeux)}${Array.isArray(a.langues) && a.langues.length ? `<span class="tag">${langText(a)}</span>` : ''}</div></div>${v}</a>`;
 }
@@ -127,10 +133,13 @@ function card(a) {
 /* ---------- accueil ---------- */
 function renderHome() {
   const list = addons().filter(published).sort(byDate);
+  const soon = addons().filter(a => !published(a));
   $('#stN').textContent = addons().length;
+  $('#stL').textContent = countLabel(addons().length, list.length);
   $('#kick').innerHTML = list.length ? `<i></i><span>${t('kick_new')} ${esc(list[0].nom || list[0].id)} ${esc(list[0].latest.version)}</span>` : '';
   $('#featGrid').innerHTML = list.slice(0, 4).map(card).join('');
-  $('#heroart').innerHTML = list.slice(0, 3).map((a, i) => `<div class="card c${i + 1}"><div style="display:flex;gap:10px;align-items:center">${ico(a)}<div><b class="oz" style="color:var(--t-hi);font-weight:500">${esc(a.nom || a.id)}</b><div style="font-size:12px;color:var(--t-lo)">v${esc(a.latest.version)}</div></div></div><div class="bar"><i style="width:${60 + i * 12}%"></i></div><div class="bar2"></div></div>`).join('');
+  // Toujours 3 cartes : les publiés d'abord (les plus récents), complétés par des « à venir ».
+  $('#heroart').innerHTML = list.concat(soon).slice(0, 3).map((a, i) => { const pub = published(a); return `<div class="card c${i + 1}"><div style="display:flex;gap:10px;align-items:center">${ico(a)}<div><b class="oz" style="color:var(--t-hi);font-weight:500">${esc(a.nom || a.id)}</b><div style="font-size:12px;color:var(--t-lo)">${pub ? 'v' + esc(a.latest.version) : t('soon')}</div></div></div><div class="bar"><i style="width:${pub ? 60 + i * 12 : 18 + i * 8}%"></i></div><div class="bar2"></div></div>`; }).join('');
 }
 
 /* ---------- liste ---------- */
@@ -184,7 +193,7 @@ function renderAddon() {
   const cmds = Array.isArray(a.commandes) ? a.commandes : [];
   const shots = Array.isArray(a.captures) ? a.captures.filter(s => s && s.src) : [];
   const rels = (pub ? [lt] : []).concat(Array.isArray(a.history) ? a.history : []).filter(r => r && r.version);
-  if (tab === 'shots' && !shots.length) tab = 'desc';
+  if ((tab === 'shots' && !shots.length) || (!pub && (tab === 'rel' || tab === 'inst'))) tab = 'desc';
   const tabBtn = (k, label) => `<button class="${tab === k ? 'on' : ''}" data-t="${k}" role="tab" aria-selected="${tab === k}">${t(label)}</button>`;
   const news = r => { const n = P(r['nouveautés']); return (Array.isArray(n) ? n : n ? [n] : []).map(x => `<li>${esc(x)}</li>`).join(''); };
   const relTag = pub ? `${a.id}-${lt.version}` : '';
@@ -193,7 +202,7 @@ function renderAddon() {
   <div class="dhead">${ico(a)}<div style="flex:1"><h1>${esc(a.nom || a.id)}</h1><p>${esc(P(a['résumé']))}</p><div class="tags"><span class="tag a">${catLabel(a['catégorie'])}</span>${gameTags(lt.jeux)}${Array.isArray(a.langues) && a.langues.length ? `<span class="tag">${langText(a)}</span>` : ''}</div></div>
    <div class="dl">${pub ? `<a class="btn gold" id="dlBtn" href="${esc(safeUrl(lt.url))}" download data-name="${esc(zip)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>${t('dl')} v${esc(lt.version)}</a><small>${esc(zip)} · ${fmtSize(lt.taille)}</small>` : `<span class="btn" style="cursor:default">${t('soon')}</span>`}</div></div>
   <div class="cols"><div>
-   <div class="tabs" id="tabs" role="tablist">${tabBtn('desc', 'tab_desc')}${shots.length ? tabBtn('shots', 'tab_shots') : ''}${tabBtn('rel', 'tab_rel')}${tabBtn('inst', 'tab_inst')}<span class="ink" id="ink"></span></div>
+   <div class="tabs" id="tabs" role="tablist">${tabBtn('desc', 'tab_desc')}${shots.length ? tabBtn('shots', 'tab_shots') : ''}${pub ? tabBtn('rel', 'tab_rel') + tabBtn('inst', 'tab_inst') : ''}<span class="ink" id="ink"></span></div>
    <div class="tp${tab === 'desc' ? ' on' : ''}" id="tp-desc"><p style="font-size:16px;color:var(--t);margin-top:0">${esc(P(a['résumé']))}</p>
      <div class="feat">${feats.map(f => `<div><i>${esc(f.emoji || '•')}</i><span><b>${esc(f.titre)}</b><small>${esc(f.texte)}</small></span></div>`).join('') || `<div><i>🛠️</i><span>${t('wip')}</span></div>`}</div>
      ${cmds.length ? `<h4 class="oz h4">${t('cmds').toUpperCase()}</h4><div class="rel">${cmds.map(c => `<div class="row cmd"><code>${esc(c.commande)}</code><span style="color:var(--t-mid)">${esc(P(c))}</span></div>`).join('')}</div>` : ''}</div>
@@ -202,7 +211,7 @@ function renderAddon() {
    <div class="tp${tab === 'inst' ? ' on' : ''}" id="tp-inst"><p style="margin-top:0">${t('instShort')}</p><p><a href="install.html" style="color:var(--accent)">${t('fullGuide')} →</a></p></div>
   </div>
   <aside class="side"><div class="box"><h4>${t('info')}</h4>
-    <div class="kv"><span>${t('ver')}</span><b>${pub ? esc(lt.version) : '—'}</b></div><div class="kv"><span>${t('upd')}</span><b>${pub ? fmtDate(lt.date) : '—'}</b></div>
+    <div class="kv"><span>${t('ver')}</span><b>${pub ? esc(lt.version) : t('wipShort')}</b></div><div class="kv"><span>${t('upd')}</span><b>${pub ? fmtDate(lt.date) : '—'}</b></div>
     <div class="kv"><span>${t('game')}</span><b>${gameText(lt.jeux)}</b></div><div class="kv"><span>${t('langs')}</span><b>${langText(a)}</b></div>
     <div class="kv"><span>${t('size')}</span><b>${pub ? fmtSize(lt.taille) : '—'}</b></div><div class="kv"><span>${t('lic')}</span><b>${esc(P(a.licence) || '© GUILDARKS')}</b></div></div>
    ${pub && lt.sha256 ? `<div class="box"><h4>SHA-256</h4><p>${t('hashHint')}</p><p class="hash" id="sha">${esc(lt.sha256)}</p><div class="copy"><button class="mini" data-copy="sha">📋 ${t('copy')}</button></div></div>` : ''}
