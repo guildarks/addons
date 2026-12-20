@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -33,6 +34,10 @@ FONTS_FORBIDDEN = ("expressway", "continuum")
 
 class Refus(Exception):
     """La Release ne passe pas : le message est affiché tel quel dans le résumé de l'Action."""
+
+
+class Reessai(Refus):
+    """Panne passagère (mauvais téléchargement) : la Release est bonne, il suffit de relancer le run."""
 
 
 def summary(md):
@@ -67,10 +72,13 @@ def api_json(url):
         return json.load(r)
 
 
-def download(url):
-    # browser_download_url d'un dépôt PUBLIC : sans jeton (il ne doit pas suivre la redirection
-    # vers le stockage des fichiers).
-    req = urllib.request.Request(url, headers={"User-Agent": "guildarks-addons-release"})
+def download(api_url):
+    # Par l'API, adresse propre à CE fichier joint (releases/assets/<id>) : le 20/12/2026, l'adresse
+    # publique releases/download/<tag>/<zip> servait encore, 8 s après, l'ancien zip d'une Release
+    # supprimée puis recréée sous le même tag (cache) -> faux refus. Sans jeton : dépôt PUBLIC, et le
+    # jeton ne doit pas suivre la redirection vers le stockage des fichiers.
+    req = urllib.request.Request(api_url, headers={"User-Agent": "guildarks-addons-release",
+                                                   "Accept": "application/octet-stream"})
     with urllib.request.urlopen(req, timeout=120) as r:
         data = r.read(MAX_ZIP + 1)
     if len(data) > MAX_ZIP:
@@ -177,11 +185,12 @@ def run(event, data, asset, manifest):
     if rel.get("draft") or rel.get("prerelease"):
         raise Refus("brouillon ou pré-version : rien n'est publié sur le site.")
 
-    jeux = check_zip(data, addon, version)
+    # L'empreinte D'ABORD : un mauvais téléchargement ne doit jamais devenir un faux refus.
     digest = hashlib.sha256(data).hexdigest()
     gh_digest = (asset.get("digest") or "").replace("sha256:", "")
     if gh_digest and gh_digest != digest:
-        raise Refus("empreinte du zip téléchargé différente de celle annoncée par GitHub : réessaie.")
+        raise Reessai("le zip téléchargé n'a pas l'empreinte annoncée par GitHub (téléchargement raté).")
+    jeux = check_zip(data, addon, version)
 
     entry = next((a for a in manifest.get("addons", []) if a.get("id") == addon), None)
     notes = []
@@ -250,16 +259,26 @@ def main():
                 data = f.read()
         else:
             # Relire la Release par l'API : la liste des fichiers joints y est à jour.
-            rel = api_json("https://api.github.com/repos/{}/releases/{}".format(
-                os.environ["GITHUB_REPOSITORY"], event["release"]["id"]))
+            try:
+                rel = api_json("https://api.github.com/repos/{}/releases/{}".format(
+                    os.environ["GITHUB_REPOSITORY"], event["release"]["id"]))
+            except (urllib.error.URLError, OSError) as e:
+                raise Reessai("lecture de la Release par l'API impossible ({}).".format(e))
             event = dict(event, release=rel)
             rel = event["release"]
         asset = pick_asset(rel, None)
         if not local:
-            data = download(asset["browser_download_url"])
+            try:
+                data = download(asset["url"])
+            except (urllib.error.URLError, OSError) as e:   # limite d'API, réseau, délai dépassé
+                raise Reessai("téléchargement du zip impossible ({}).".format(e))
         with open(manifest_path, encoding="utf-8") as f:
             manifest = json.load(f)
         manifest, lines, addon, version = run(event, data, asset, manifest)
+    except Reessai as e:
+        summary("⚠️ **Panne passagère** : " + str(e) + "\n\nLa Release est sans doute bonne : ne la supprime "
+                "pas, relance ce run (« Re-run all jobs »). Le site n'a pas changé.")
+        sys.exit(1)
     except Refus as e:
         summary("❌ **Release refusée** : " + str(e) + "\n\nLe site n'a pas changé. Supprime cette Release "
                 "(et son tag), corrige, puis recommence.")
