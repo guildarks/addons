@@ -4,6 +4,10 @@ Vérifie la Release (tag <Addon>-<x.y.z>, un seul zip <Addon>-<version>.zip, un 
 avec <Addon>.toc dont ## Version = la version du tag, pas de police interdite, version nouvelle),
 puis met à jour addons.json (latest + history). Python standard seulement, aucune dépendance.
 
+Tag Updater-<x.y.z> (programme GUILDARKS Updater) : un seul fichier joint,
+GUILDARKS-Updater-<x.y.z>-setup.exe ; seul le bloc « updater » de addons.json change
+(version, date, url, sha256, taille), les fiches des addons ne sont jamais touchées.
+
 Entrées (variables d'environnement) : GITHUB_EVENT_PATH, GITHUB_REPOSITORY, GITHUB_TOKEN,
 GITHUB_STEP_SUMMARY (posées par GitHub) ; RESUME_OK, COMMIT_MSG (fichiers de sortie, posés par le workflow). Le texte de la Release est lu dans le fichier
 d'événement, jamais interpolé dans une commande shell.
@@ -24,6 +28,10 @@ import zipfile
 
 MANIFEST = "addons.json"
 TAG_RE = re.compile(r"^([A-Za-z][A-Za-z0-9_]*)-(\d+\.\d+\.\d+)$")
+# Le programme GUILDARKS Updater : vérifié AVANT TAG_RE (« Updater » n'est jamais un addon).
+UPDATER_TAG_RE = re.compile(r"^Updater-(\d+\.\d+\.\d+)$")
+# Seule adresse que le programme accepte (manifeste.rs, PREFIXE_ZIP).
+DL_PREFIX = "https://github.com/guildarks/addons/releases/download/"
 MAX_ZIP = 50 * 1024 * 1024
 # Polices : seules celles-ci, sous OFL (OFL.txt à côté). Expressway, Continuum et toute autre police
 # sans licence claire sont refusées (décision du 11/12/2026, rien sans licence dans un zip public).
@@ -82,7 +90,7 @@ def download(api_url):
     with urllib.request.urlopen(req, timeout=120) as r:
         data = r.read(MAX_ZIP + 1)
     if len(data) > MAX_ZIP:
-        raise Refus("le zip dépasse {} Mo.".format(MAX_ZIP // (1024 * 1024)))
+        raise Refus("le fichier joint dépasse {} Mo.".format(MAX_ZIP // (1024 * 1024)))
     return data
 
 
@@ -230,6 +238,59 @@ def run(event, data, asset, manifest):
     return manifest, lines, addon, version
 
 
+def updater_exe_name(version):
+    return "GUILDARKS-Updater-{}-setup.exe".format(version)
+
+
+def pick_updater_asset(rel):
+    """Release Updater-<x.y.z> : UN seul fichier joint, l'installeur nommé exactement comme attendu."""
+    m = UPDATER_TAG_RE.match(rel.get("tag_name", ""))
+    if not m:
+        raise Refus("tag `{}` invalide : attendu `Updater-<x.y.z>`, par exemple `Updater-0.3.0`."
+                    .format(rel.get("tag_name", "")))
+    expected = updater_exe_name(m.group(1))
+    assets = rel.get("assets", [])
+    if len(assets) != 1 or assets[0].get("name") != expected:
+        raise Refus("il faut UN seul fichier joint, nommé exactement `{}` (trouvé : {}).".format(
+            expected, ", ".join("`{}`".format(a.get("name")) for a in assets) or "aucun"))
+    return assets[0]
+
+
+def run_updater(event, data, asset, manifest):
+    """Release du programme : met à jour le seul bloc « updater ». Rend (manifest, lignes, nom, version)."""
+    rel = event["release"]
+    tag = rel.get("tag_name", "")
+    m = UPDATER_TAG_RE.match(tag)
+    if not m:
+        raise Refus("tag `{}` invalide : attendu `Updater-<x.y.z>`.".format(tag))
+    version = m.group(1)
+    if rel.get("draft") or rel.get("prerelease"):
+        raise Refus("brouillon ou pré-version : rien n'est publié sur le site.")
+    digest = hashlib.sha256(data).hexdigest()
+    gh_digest = (asset.get("digest") or "").replace("sha256:", "")
+    if gh_digest and gh_digest != digest:
+        raise Reessai("l'installeur téléchargé n'a pas l'empreinte annoncée par GitHub (téléchargement raté).")
+    if not data.startswith(b"MZ"):
+        raise Refus("le fichier joint n'est pas un programme Windows (.exe).")
+    url = asset.get("browser_download_url", "")
+    if url != DL_PREFIX + tag + "/" + updater_exe_name(version):
+        raise Refus("adresse du fichier joint inattendue : `{}`.".format(url))
+    old = manifest.get("updater")
+    old_v = old.get("version") if isinstance(old, dict) else None
+    if old_v and re.match(r"^\d+\.\d+\.\d+$", str(old_v)) and vkey(version) <= vkey(old_v):
+        raise Refus("GUILDARKS Updater `{}` n'est pas plus récent que la version publiée `{}`."
+                    .format(version, old_v))
+    date = (rel.get("published_at") or datetime.datetime.utcnow().isoformat())[:10]
+    manifest["updater"] = {"version": version, "date": date, "url": url, "sha256": digest, "taille": len(data)}
+    lines = ["✅ **GUILDARKS Updater {}** publié : les programmes installés le proposeront au prochain lancement."
+             .format(version), "",
+             "| | |", "|---|---|",
+             "| Taille | {} octets |".format(len(data)),
+             "| SHA-256 | `{}` |".format(digest), "",
+             "Les fiches des addons n'ont pas changé."]
+    return manifest, lines, "GUILDARKS Updater", version
+
+
 def pick_asset(rel, addon_hint):
     zips = [a for a in rel.get("assets", []) if a.get("name", "").lower().endswith(".zip")]
     expected = rel.get("tag_name", "") + ".zip"
@@ -269,7 +330,8 @@ def main():
                 raise Reessai("lecture de la Release par l'API impossible ({}).".format(e))
             event = dict(event, release=rel)
             rel = event["release"]
-        asset = pick_asset(rel, None)
+        programme = bool(UPDATER_TAG_RE.match(rel.get("tag_name", "")))
+        asset = pick_updater_asset(rel) if programme else pick_asset(rel, None)
         if not local:
             try:
                 data = download(asset["url"])
@@ -277,7 +339,10 @@ def main():
                 raise Reessai("téléchargement du zip impossible ({}).".format(e))
         with open(manifest_path, encoding="utf-8") as f:
             manifest = json.load(f)
-        manifest, lines, addon, version = run(event, data, asset, manifest)
+        if programme:
+            manifest, lines, addon, version = run_updater(event, data, asset, manifest)
+        else:
+            manifest, lines, addon, version = run(event, data, asset, manifest)
     except Reessai as e:
         summary("⚠️ **Panne passagère** : " + str(e) + "\n\nLa Release est sans doute bonne : ne la supprime "
                 "pas, relance ce run (« Re-run all jobs »). Le site n'a pas changé.")
@@ -289,7 +354,7 @@ def main():
     write_manifest(manifest, manifest_path)
     # Le ✅ n'est PAS écrit dans le résumé ici : le workflow l'y recopie seulement si le push réussit.
     write_text("RESUME_OK", "\n".join(lines))
-    write_text("COMMIT_MSG", "{} {} : publiée par Release".format(addon, version))
+    write_text("COMMIT_MSG", "{} {} : publié{} par Release".format(addon, version, "" if programme else "e"))
 
 
 if __name__ == "__main__":
