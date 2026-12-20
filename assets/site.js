@@ -30,7 +30,26 @@ const T = {
   feat: ['À la une', 'Featured'], featd: ['Les derniers addons mis à jour.', 'The latest updated addons.'],
   all: ['Tous les addons', 'All addons'], alld: ['Clique sur un addon pour voir sa fiche et le télécharger.', 'Click an addon to see its page and download it.'],
   ph: ['Rechercher un addon…', 'Search an addon…'], none: ['Aucun addon ne correspond.', 'No addon matches.'],
-  inst: ['Installer un addon', 'Install an addon'], instd: ['À la main, en quatre étapes. Aucun programme à installer.', 'By hand, in four steps. Nothing else to install.'],
+  inst: ['Installer un addon', 'Install an addon'],
+  instd: ['Deux façons : avec GUILDARKS Updater (Windows), qui installe et met à jour tes addons pour toi, ou à la main en quatre étapes.',
+          'Two ways: with GUILDARKS Updater (Windows), which installs and updates your addons for you, or by hand in four steps.'],
+  updDl: ['Télécharger GUILDARKS Updater', 'Download GUILDARKS Updater'],
+  updNote: ['Windows peut afficher « Windows a protégé votre ordinateur » : le programme n\'est pas signé. Clique « Informations complémentaires », puis « Exécuter quand même ».',
+            'Windows may show "Windows protected your PC": the program is not signed. Click "More info", then "Run anyway".'],
+  updMore: ['En savoir plus', 'Learn more'],
+  m1: ['Avec GUILDARKS Updater', 'With GUILDARKS Updater'],
+  up_p: ['Un petit programme Windows qui trouve tes jeux (Retail et WoW Forever), installe les addons GUILDARKS que tu choisis et les tient à jour. Il sauvegarde chaque version avant de la remplacer et se met à jour tout seul.',
+         'A small Windows program that finds your games (Retail and WoW Forever), installs the GUILDARKS addons you pick and keeps them up to date. It backs up every version before replacing it and updates itself.'],
+  s1: ['Télécharge l\'installeur avec le bouton ci-dessus, puis lance-le. Il s\'installe pour ton compte Windows, sans droits administrateur, avec un raccourci sur le bureau et dans le menu Démarrer.',
+       'Download the installer with the button above, then run it. It installs for your Windows account, without admin rights, with a shortcut on the desktop and in the Start menu.'],
+  s2: ['Si Windows affiche « Windows a protégé votre ordinateur » (SmartScreen) : clique « Informations complémentaires », puis « Exécuter quand même ».',
+       'If Windows shows "Windows protected your PC" (SmartScreen): click "More info", then "Run anyway".'],
+  s2b: ['C\'est normal : GUILDARKS Updater n\'est pas signé (un certificat de signature est payant). Tu peux vérifier le fichier avec son empreinte SHA-256, en bas de cette page.',
+        'This is expected: GUILDARKS Updater is not signed (a code-signing certificate costs money). You can check the file with its SHA-256 fingerprint, at the bottom of this page.'],
+  s3: ['Ouvre GUILDARKS Updater : il trouve tes jeux. Choisis tes addons et clique « Installer ». Ensuite, « Tout mettre à jour » suffit.',
+       'Open GUILDARKS Updater: it finds your games. Pick your addons and click "Install". After that, "Update all" is all you need.'],
+  s4: ['Pour le désinstaller : Paramètres Windows → Applications. Il ne touche jamais à tes addons installés, ni à tes jeux, ni à tes réglages de jeu (WTF). La case « Supprimer aussi mes réglages et sauvegardes » (décochée par défaut) efface seulement ses propres réglages.',
+       'To uninstall it: Windows Settings → Apps. It never touches your installed addons, your games or your game settings (WTF). The "Also delete my settings and backups" box (unchecked by default) only deletes its own settings.'],
   m2: ['À la main', 'By hand'],
   t1: ['Télécharge le zip sur la fiche de l\'addon.', 'Download the zip from the addon\'s page.'],
   t2: ['Ouvre le dossier des addons de ton jeu :', 'Open your game\'s addons folder:'],
@@ -45,6 +64,7 @@ const T = {
   m4: ['Vérifier le fichier (facultatif)', 'Check the file (optional)'],
   v1: ['Chaque fiche donne l\'empreinte SHA-256 du zip. Sous Windows, ouvre PowerShell dans le dossier du zip et tape :', 'Each page gives the zip\'s SHA-256 fingerprint. On Windows, open PowerShell in the zip\'s folder and type:'],
   v2: ['Le résultat doit être identique à l\'empreinte de la fiche. Sinon, ne l\'installe pas et retélécharge-le.', 'The result must match the fingerprint on the page. If not, do not install it: download it again.'],
+  v3: ['Empreinte SHA-256 de l\'installeur de GUILDARKS Updater (même commande, avec son nom de fichier) :', 'SHA-256 fingerprint of the GUILDARKS Updater installer (same command, with its file name):'],
   copy: ['Copier', 'Copy'], copied: ['Copié !', 'Copied!'], copyFail: ['Copie impossible : sélectionne le texte à la main.', 'Could not copy: select the text by hand.'],
   rights: ['Tous droits réservés.', 'All rights reserved.'],
   foot: ['World of Warcraft est une marque de Blizzard Entertainment. Site non affilié à Blizzard.', 'World of Warcraft is a trademark of Blizzard Entertainment. This site is not affiliated with Blizzard.'],
@@ -128,6 +148,31 @@ function card(a) {
   const v = published(a) ? `<span class="ver">v${esc(a.latest.version)}</span>` : `<span class="soon">${t('soon')}</span>`;
   return `<a class="ad" href="${ficheUrl(a)}" data-id="${esc(a.id)}">${ico(a)}
   <div><h3>${esc(a.nom || a.id)}</h3><p>${esc(P(a['résumé']))}</p><div class="tags"><span class="tag a">${catLabel(a['catégorie'])}</span>${gameTags((a.latest || {}).jeux)}${Array.isArray(a.langues) && a.langues.length ? `<span class="tag">${langText(a)}</span>` : ''}</div></div>${v}</a>`;
+}
+
+/* ---------- GUILDARKS Updater (bloc « updater » de addons.json, rempli par l'Action) ---------- */
+/* Seulement une version x.y.z et l'adresse exacte de sa Release : sinon le bouton reste « Bientôt ». */
+function updater() {
+  const u = DATA && DATA.updater;
+  if (!u || typeof u !== 'object') return null;
+  const v = String(u.version || '');
+  if (!/^\d+\.\d+\.\d+$/.test(v)) return null;
+  return u.url === `${REPO}/releases/download/Updater-${v}/GUILDARKS-Updater-${v}-setup.exe` ? u : null;
+}
+function renderUpdater() {
+  const u = updater();
+  $$('.upd').forEach(b => {
+    b.querySelector('.updL').textContent = t('updDl');
+    b.querySelector('.updV').textContent = u ? `v${u.version} · ${fmtSize(u.taille)} · Windows` : t('soon');
+    b.classList.toggle('off', !u);
+    if (u) {
+      b.href = u.url; b.setAttribute('download', ''); b.dataset.name = 'GUILDARKS Updater ' + u.version; b.removeAttribute('aria-disabled');
+    } else {
+      b.removeAttribute('href'); b.removeAttribute('download'); delete b.dataset.name; b.setAttribute('aria-disabled', 'true');
+    }
+  });
+  const s = $('#updSha');
+  if (s) s.textContent = u && /^[0-9a-f]{64}$/i.test(String(u.sha256 || '')) ? u.sha256 : '—';
 }
 
 /* ---------- accueil ---------- */
@@ -258,6 +303,7 @@ if (q) { q.value = params.get('q') || ''; q.addEventListener('input', filter); }
 /* ---------- rendu selon la langue ---------- */
 function renderPage() {
   if (!DATA) return;
+  renderUpdater();
   if (PAGE === 'home') renderHome();
   else if (PAGE === 'addons') renderList();
   else if (PAGE === 'addon') renderAddon();
@@ -278,15 +324,17 @@ $('#lang').onclick = e => {
 };
 
 applyLang();
-if (PAGE !== 'install') {
+renderUpdater();
+{
   fetch('addons.json', { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(d => { if (!d || !Array.isArray(d.addons)) throw new Error('addons.json : « addons » manquant'); DATA = d; renderPage(); })
     .catch(err => {
+      console.error(err);
+      if (PAGE === 'install') return;   // la page reste utile sans la liste : le bouton dit « Bientôt »
       const box = $('main .wrap');
       const msg = location.protocol === 'file:' ? t('fileErr') : t('loadErr');
       box.insertAdjacentHTML('beforeend', `<div class="err">${msg}<br><small>${esc(err && err.message)}</small></div>`);
-      console.error(err);
     });
 }
 })();

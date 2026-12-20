@@ -53,6 +53,14 @@ nav.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .btn.gold{background:linear-gradient(135deg,var(--accent),var(--accent-dim));color:#1a1306;border-color:transparent;font-weight:600;box-shadow:0 8px 24px rgba(222,184,112,.22)}
 .btn.gold:hover{box-shadow:0 12px 30px rgba(222,184,112,.35)}
 .btn svg{width:17px;height:17px}
+.btn.off{opacity:.45;cursor:default;pointer-events:none;box-shadow:none}
+.updcta{margin:12px 0 14px}
+.updT{display:flex;flex-direction:column;line-height:1.15}
+.updT small{font-size:11.5px;font-weight:500;opacity:.75}
+.updT small:empty{display:none}
+p.updnote{font-size:12.5px;color:var(--t-lo);margin:10px 0 0;max-width:520px}
+p.updnote a{color:var(--accent)}
+code.sha{display:inline-block;margin-top:6px;font-size:12px;word-break:break-all}
 .heroart{position:relative;height:340px}
 .heroart .card{position:absolute;width:240px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.5);padding:14px;transition:transform .6s var(--ease)}
 .heroart .c1{left:0;top:30px;transform:rotate(-6deg)}
