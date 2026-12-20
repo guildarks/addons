@@ -1,0 +1,158 @@
+{
+  "format": 1,
+  "catégories": {
+    "ui": {
+      "fr": "Interface",
+      "en": "Interface"
+    },
+    "items": {
+      "fr": "Objets",
+      "en": "Items"
+    },
+    "social": {
+      "fr": "Social",
+      "en": "Social"
+    },
+    "combat": {
+      "fr": "Combat",
+      "en": "Combat"
+    },
+    "quest": {
+      "fr": "Quêtes & carte",
+      "en": "Quests & map"
+    }
+  },
+  "addons": [
+    {
+      "id": "TTG_Bags",
+      "nom": "TTG_Bags",
+      "résumé": {
+        "fr": "Sacs, banque (perso + Bataillon) et banque de guilde, une fenêtre moderne par lieu.",
+        "en": "Bags, bank (character + Warband) and guild bank, one modern window per place."
+      },
+      "catégorie": "items",
+      "couleur": "#DEB870",
+      "icône": "bags",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "fonctions": {
+        "fr": [
+          {
+            "emoji": "🔍",
+            "titre": "Recherche en direct",
+            "texte": "Les objets s'allument pendant que tu tapes."
+          },
+          {
+            "emoji": "🏷️",
+            "titre": "Catégories",
+            "texte": "Armure, armes, potions, quête… et cases libres."
+          },
+          {
+            "emoji": "📂",
+            "titre": "Sections repliables",
+            "texte": "Un clic sur le titre."
+          },
+          {
+            "emoji": "🌈",
+            "titre": "Qualité des objets",
+            "texte": "Liseré et lueur à la couleur de qualité."
+          },
+          {
+            "emoji": "🗑️",
+            "titre": "Vente de la camelote",
+            "texte": "Un clic chez le marchand (WoW Forever)."
+          },
+          {
+            "emoji": "🏅",
+            "titre": "Monnaies",
+            "texte": "Tes monnaies suivies en bas de la fenêtre."
+          }
+        ],
+        "en": [
+          {
+            "emoji": "🔍",
+            "titre": "Live search",
+            "texte": "Items light up as you type."
+          },
+          {
+            "emoji": "🏷️",
+            "titre": "Smart categories",
+            "texte": "Armor, weapons, potions, quest… and free slots."
+          },
+          {
+            "emoji": "📂",
+            "titre": "Collapsible sections",
+            "texte": "One click on the title."
+          },
+          {
+            "emoji": "🌈",
+            "titre": "Item quality",
+            "texte": "Border and glow in the quality color."
+          },
+          {
+            "emoji": "🗑️",
+            "titre": "Junk selling",
+            "texte": "One click at the merchant (WoW Forever)."
+          },
+          {
+            "emoji": "🏅",
+            "titre": "Currencies",
+            "texte": "Your tracked currencies at the bottom."
+          }
+        ]
+      },
+      "commandes": [
+        {
+          "commande": "/ttgb",
+          "fr": "ouvrir / fermer les sacs",
+          "en": "open / close the bags"
+        },
+        {
+          "commande": "/ttgb bank",
+          "fr": "banque",
+          "en": "bank"
+        },
+        {
+          "commande": "/ttgb guild",
+          "fr": "banque de guilde",
+          "en": "guild bank"
+        },
+        {
+          "commande": "/ttgb config",
+          "fr": "options",
+          "en": "options"
+        },
+        {
+          "commande": "/ttgb lang en",
+          "fr": "langue (fr / en)",
+          "en": "language (fr / en)"
+        }
+      ],
+      "captures": [],
+      "latest": {
+        "version": "2.38.1",
+        "date": "2026-12-18",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_Bags-2.38.1/TTG_Bags-2.38.1.zip",
+        "sha256": "41eaad19336f76f36ccdd4e4671a7f586021abbaf67492e32705e7e0ce88b54c",
+        "taille": 431208,
+        "jeux": [
+          "retail",
+          "forever"
+        ],
+        "nouveautés": {
+          "fr": [
+            "Première version publiée sur ce site.",
+            "Icône « ! » sur les objets qui lancent une quête."
+          ],
+          "en": [
+            "First release on this site.",
+            "\"!\" icon on items that start a quest."
+          ]
+        }
+      },
+      "history": []
+    }
+  ]
+}

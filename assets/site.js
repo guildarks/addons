@@ -1,0 +1,283 @@
+/* GUILDARKS Addons — script partagé par toutes les pages.
+ * Tout le contenu des addons vient de addons.json (format : docs/manifest.md du dossier guildarks-dist).
+ * Ici : seulement les textes de l'interface (FR/EN), les icônes dessinées et le rendu. Aucun framework. */
+(() => {
+'use strict';
+const REPO = 'https://github.com/guildarks/addons';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const PAGE = document.body.dataset.page || 'home';
+
+/* ---------- langue ---------- */
+let L = (() => {
+  try { const v = localStorage.getItem('gd-lang'); if (v === 'fr' || v === 'en') return v; } catch (e) {}
+  return /^fr\b/i.test(navigator.language || 'fr') ? 'fr' : 'en';
+})();
+
+/* ---------- textes de l'interface ---------- */
+const T = {
+  nav_home: ['Accueil', 'Home'], nav_addons: ['Addons', 'Addons'], nav_install: ['Installation', 'Install'],
+  title_home: ['GUILDARKS Addons', 'GUILDARKS Addons'], title_addons: ['Tous les addons — GUILDARKS', 'All addons — GUILDARKS'],
+  title_install: ['Installer un addon — GUILDARKS', 'Install an addon — GUILDARKS'], title_addon: ['Addon — GUILDARKS', 'Addon — GUILDARKS'],
+  kick_new: ['Nouveau :', 'New:'],
+  h1: ['Une interface WoW <em>moderne</em>, addon par addon.', 'A <em>modern</em> WoW interface, one addon at a time.'],
+  hero_p: ['Les addons GUILDARKS pour World of Warcraft. Chacun marche seul, en français ou en anglais, sur Retail et WoW Forever.',
+           'GUILDARKS addons for World of Warcraft. Each one works on its own, in English or French, on Retail and WoW Forever.'],
+  see: ['Voir les addons', 'Browse addons'], how: ['Comment installer', 'How to install'],
+  st1: ['addons', 'addons'], st2: ['deux langues', 'two languages'], st3: ['deux versions du jeu', 'two game versions'],
+  w1t: ['Prends seulement ce qu\'il te faut', 'Take only what you need'], w1d: ['Chaque addon est autonome. Pas de gros pack obligatoire.', 'Every addon is standalone. No big mandatory pack.'],
+  w2t: ['Léger et sans taint', 'Light and taint-free'], w2d: ['Pensés pour le combat : aucune action bloquée, peu de mémoire.', 'Built for combat: no blocked actions, low memory.'],
+  w3t: ['Fichiers vérifiables', 'Verifiable files'], w3d: ['Chaque zip est publié sur GitHub avec son empreinte SHA-256.', 'Every zip is published on GitHub with its SHA-256 fingerprint.'],
+  feat: ['À la une', 'Featured'], featd: ['Les derniers addons mis à jour.', 'The latest updated addons.'],
+  all: ['Tous les addons', 'All addons'], alld: ['Clique sur un addon pour voir sa fiche et le télécharger.', 'Click an addon to see its page and download it.'],
+  ph: ['Rechercher un addon…', 'Search an addon…'], none: ['Aucun addon ne correspond.', 'No addon matches.'],
+  inst: ['Installer un addon', 'Install an addon'], instd: ['À la main, en quatre étapes. Aucun programme à installer.', 'By hand, in four steps. Nothing else to install.'],
+  m2: ['À la main', 'By hand'],
+  t1: ['Télécharge le zip sur la fiche de l\'addon.', 'Download the zip from the addon\'s page.'],
+  t2: ['Ouvre le dossier des addons de ton jeu :', 'Open your game\'s addons folder:'],
+  t2b: ['Pour WoW Forever : <code>_forever_</code> au lieu de <code>_retail_</code>.', 'For WoW Forever: <code>_forever_</code> instead of <code>_retail_</code>.'],
+  t3: ['Extrais le zip dedans : tu dois obtenir un dossier au nom de l\'addon (par exemple « TTG_Bags ») avec son fichier .toc à l\'intérieur.',
+       'Extract the zip there: you should get a folder named after the addon (for example "TTG_Bags") with its .toc file inside.'],
+  t3b: ['Pas de dossier en double (<code>AddOns\\TTG_Bags\\TTG_Bags</code>) : le jeu ne le verrait pas.', 'No doubled folder (<code>AddOns\\TTG_Bags\\TTG_Bags</code>): the game would not see it.'],
+  t4: ['Lance le jeu, ou tape <code>/reload</code> s\'il est déjà ouvert.', 'Start the game, or type <code>/reload</code> if it is already running.'],
+  m3: ['Mettre à jour', 'Update'],
+  u1: ['Ferme le jeu, supprime l\'ancien dossier de l\'addon, puis refais les étapes ci-dessus avec le nouveau zip. Tes réglages sont gardés : ils sont rangés ailleurs (dossier WTF).',
+       'Close the game, delete the addon\'s old folder, then repeat the steps above with the new zip. Your settings are kept: they live elsewhere (WTF folder).'],
+  m4: ['Vérifier le fichier (facultatif)', 'Check the file (optional)'],
+  v1: ['Chaque fiche donne l\'empreinte SHA-256 du zip. Sous Windows, ouvre PowerShell dans le dossier du zip et tape :', 'Each page gives the zip\'s SHA-256 fingerprint. On Windows, open PowerShell in the zip\'s folder and type:'],
+  v2: ['Le résultat doit être identique à l\'empreinte de la fiche. Sinon, ne l\'installe pas et retélécharge-le.', 'The result must match the fingerprint on the page. If not, do not install it: download it again.'],
+  copy: ['Copier', 'Copy'], copied: ['Copié !', 'Copied!'], copyFail: ['Copie impossible : sélectionne le texte à la main.', 'Could not copy: select the text by hand.'],
+  rights: ['Tous droits réservés.', 'All rights reserved.'],
+  foot: ['World of Warcraft est une marque de Blizzard Entertainment. Site non affilié à Blizzard.', 'World of Warcraft is a trademark of Blizzard Entertainment. This site is not affiliated with Blizzard.'],
+  back: ['Tous les addons', 'All addons'], dl: ['Télécharger', 'Download'], soon: ['Bientôt', 'Soon'],
+  tab_desc: ['Description', 'Description'], tab_shots: ['Captures', 'Screenshots'], tab_rel: ['Versions', 'Releases'], tab_inst: ['Installation', 'Install'],
+  info: ['Infos', 'Info'], ver: ['Version', 'Version'], upd: ['Mise à jour', 'Updated'], game: ['Jeu', 'Game'], langs: ['Langues', 'Languages'],
+  size: ['Taille', 'Size'], lic: ['Licence', 'License'], latest: ['Dernière', 'Latest'],
+  cmds: ['Commandes', 'Commands'], dlstart: ['Téléchargement de', 'Downloading'], cat_all: ['Tout', 'All'],
+  wip: ['En préparation. Reviens bientôt !', 'In progress. Come back soon!'],
+  instShort: ['Extrais le zip dans <code>Interface\\AddOns</code>, puis tape <code>/reload</code> en jeu.', 'Extract the zip into <code>Interface\\AddOns</code>, then type <code>/reload</code> in game.'],
+  fullGuide: ['Guide complet', 'Full guide'], hashHint: ['Empreinte du zip, pour vérifier le téléchargement.', 'Zip fingerprint, to check the download.'],
+  relPage: ['Page de la version sur GitHub', 'Release page on GitHub'],
+  notFound: ['Addon introuvable.', 'Addon not found.'],
+  loadErr: ['Impossible de lire la liste des addons.', 'Could not read the addon list.'],
+  fileErr: ['Ouvert en fichier local, le navigateur bloque la lecture de addons.json. Lance un petit serveur (voir docs/deploy.md).',
+            'Opened as a local file, the browser blocks reading addons.json. Start a small local server (see docs/deploy.md).'],
+};
+const t = k => { const v = T[k]; return v ? v[L === 'fr' ? 0 : 1] : k; };
+/* Un texte du manifeste : {fr, en} (repli sur l'autre langue) ou une chaîne. */
+const P = o => (o == null ? '' : typeof o === 'string' || Array.isArray(o) ? o : (o[L] ?? o.fr ?? o.en ?? ''));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* Seulement https:// ou un chemin relatif sans « : » ni « / » ou « \ » en tête (pas de javascript:, data:, //autre-site…). */
+const safeUrl = u => { u = String(u || '').trim(); return /^https:\/\//i.test(u) || (u && !u.includes(':') && !/^[\\/]/.test(u)) ? u : '#'; };
+
+/* ---------- icônes dessinées (clé « icône » du manifeste) ---------- */
+const G = {
+  bags: '<path d="M6 8.5h12l1.6 11.5H4.4z" fill="currentColor"/><path d="M9 8.5a3 3 0 016 0" stroke="currentColor" stroke-width="2" fill="none"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z" fill="currentColor"/><path d="M8 9h8M8 12h5" stroke="rgba(0,0,0,.35)" stroke-width="1.6" stroke-linecap="round"/>',
+  bar: '<rect x="2" y="9" width="20" height="6" rx="2" fill="currentColor"/><path d="M7 9v6M12 9v6M17 9v6" stroke="rgba(0,0,0,.35)" stroke-width="1.4"/>',
+  info: '<rect x="2" y="15" width="20" height="5" rx="2" fill="currentColor"/><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 6v2l1.5 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  egg: '<path d="M12 3c4 0 6.5 5 6.5 9.5S16 21 12 21s-6.5-4-6.5-8.5S8 3 12 3z" fill="currentColor"/><ellipse cx="10" cy="12" rx="1" ry="1.4" fill="#222"/><ellipse cx="14" cy="12" rx="1" ry="1.4" fill="#222"/>',
+  plate: '<rect x="3" y="8" width="18" height="5" rx="2" fill="currentColor"/><rect x="3" y="15" width="11" height="3" rx="1.5" fill="currentColor" opacity=".6"/><path d="M12 3l1.5 3h-3z" fill="currentColor"/>',
+  map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="currentColor"/><path d="M9 4v14M15 6v14" stroke="rgba(0,0,0,.3)" stroke-width="1.4"/>',
+  cast: '<rect x="2" y="9" width="20" height="6" rx="3" fill="currentColor" opacity=".35"/><rect x="2" y="9" width="13" height="6" rx="3" fill="currentColor"/>',
+};
+const color = a => (/^#[0-9a-f]{3,8}$/i.test(a.couleur || '') ? a.couleur : '#DEB870');
+function ico(a) {
+  const k = a['icône'];
+  let inner;
+  if (k && Object.prototype.hasOwnProperty.call(G, k)) inner = `<svg viewBox="0 0 24 24" aria-hidden="true">${G[k]}</svg>`;
+  else if (k && /\.(png|svg|jpe?g|webp)$/i.test(k)) inner = `<img alt="" src="${esc(safeUrl(k))}">`;
+  else inner = `<b>${esc(String(a.nom || a.id || '?').replace(/^TTG_/, '').charAt(0))}</b>`;
+  return `<div class="ico" style="--h:${color(a)}">${inner}</div>`;
+}
+
+/* ---------- formats ---------- */
+function fmtDate(iso, long) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!m) return esc(iso || '—');
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);   // date locale : pas de décalage de fuseau
+  return d.toLocaleDateString(L === 'fr' ? 'fr-FR' : 'en-GB', long ? { day: 'numeric', month: 'long', year: 'numeric' } : undefined);
+}
+function fmtSize(n) {
+  if (typeof n !== 'number' || !isFinite(n) || n < 0) return '—';
+  const u = L === 'fr' ? ['o', 'Ko', 'Mo'] : ['B', 'KB', 'MB'];
+  if (n < 1024) return n + ' ' + u[0];
+  if (n < 1048576) return Math.round(n / 1024) + ' ' + u[1];
+  const v = (n / 1048576).toFixed(1);
+  return (L === 'fr' ? v.replace('.', ',') : v) + ' ' + u[2];
+}
+const GAMES = { retail: ['Retail', 'b'], forever: ['WoW Forever', 'g'] };
+const gameTags = jeux => (Array.isArray(jeux) ? jeux : []).map(j => GAMES[j] ? `<span class="tag ${GAMES[j][1]}">${GAMES[j][0]}</span>` : `<span class="tag">${esc(j)}</span>`).join('');
+const gameText = jeux => (Array.isArray(jeux) && jeux.length ? jeux.map(j => (GAMES[j] ? GAMES[j][0] : j)).map(esc).join(' · ') : '—');
+const langText = a => (Array.isArray(a.langues) && a.langues.length ? a.langues.map(x => esc(String(x).toUpperCase())).join(' · ') : '—');
+
+/* ---------- données ---------- */
+let DATA = null;
+const addons = () => (DATA && Array.isArray(DATA.addons) ? DATA.addons.filter(a => a && a.id) : []);
+const catLabel = k => esc(P(((DATA && DATA['catégories']) || {})[k]) || k || '');
+const published = a => !!(a.latest && a.latest.version);
+const byDate = (x, y) => String((y.latest || {}).date || '').localeCompare(String((x.latest || {}).date || ''));
+const ficheUrl = a => 'addon.html?id=' + encodeURIComponent(a.id);
+
+function card(a) {
+  const v = published(a) ? `<span class="ver">v${esc(a.latest.version)}</span>` : `<span class="ver">${t('soon')}</span>`;
+  return `<a class="ad" href="${ficheUrl(a)}" data-id="${esc(a.id)}">${ico(a)}
+  <div><h3>${esc(a.nom || a.id)}</h3><p>${esc(P(a['résumé']))}</p><div class="tags"><span class="tag a">${catLabel(a['catégorie'])}</span>${gameTags((a.latest || {}).jeux)}${Array.isArray(a.langues) && a.langues.length ? `<span class="tag">${langText(a)}</span>` : ''}</div></div>${v}</a>`;
+}
+
+/* ---------- accueil ---------- */
+function renderHome() {
+  const list = addons().filter(published).sort(byDate);
+  $('#stN').textContent = addons().length;
+  $('#kick').innerHTML = list.length ? `<i></i><span>${t('kick_new')} ${esc(list[0].nom || list[0].id)} ${esc(list[0].latest.version)}</span>` : '';
+  $('#featGrid').innerHTML = list.slice(0, 4).map(card).join('');
+  $('#heroart').innerHTML = list.slice(0, 3).map((a, i) => `<div class="card c${i + 1}"><div style="display:flex;gap:10px;align-items:center">${ico(a)}<div><b class="oz" style="color:var(--t-hi);font-weight:500">${esc(a.nom || a.id)}</b><div style="font-size:12px;color:var(--t-lo)">v${esc(a.latest.version)}</div></div></div><div class="bar"><i style="width:${60 + i * 12}%"></i></div><div class="bar2"></div></div>`).join('');
+}
+
+/* ---------- liste ---------- */
+const params = new URLSearchParams(location.search);
+let cat = params.get('cat') || 'all';
+function renderList() {
+  const all = addons().slice().sort((x, y) => (published(y) - published(x)) || byDate(x, y));
+  const used = new Set(all.map(a => a['catégorie']));
+  const keys = Object.keys((DATA && DATA['catégories']) || {}).filter(k => used.has(k));
+  if (cat !== 'all' && !keys.includes(cat)) cat = 'all';
+  $('#cats').innerHTML = ['all', ...keys].map(k => `<button class="chip${k === cat ? ' on' : ''}" data-c="${esc(k)}" aria-pressed="${k === cat}">${k === 'all' ? t('cat_all') : catLabel(k)}</button>`).join('');
+  $('#allGrid').innerHTML = all.map(card).join('');
+  filter();
+}
+function haystack(a) {
+  const f = a.fonctions || {};
+  return [a.id, a.nom, a['résumé'] && a['résumé'].fr, a['résumé'] && a['résumé'].en,
+    ...['fr', 'en'].flatMap(l => (Array.isArray(f[l]) ? f[l] : []).map(x => (x.titre || '') + ' ' + (x.texte || '')))].join(' ').toLowerCase();
+}
+function filter() {
+  const q = $('#q').value.trim().toLowerCase();
+  let n = 0;
+  $$('#allGrid .ad').forEach(el => {
+    const a = addons().find(x => x.id === el.dataset.id);
+    const ok = !!a && (cat === 'all' || a['catégorie'] === cat) && (!q || haystack(a).includes(q));
+    el.hidden = !ok; if (ok) n++;
+  });
+  $('#empty').hidden = n > 0;
+  const u = new URL(location.href);
+  q ? u.searchParams.set('q', q) : u.searchParams.delete('q');
+  cat !== 'all' ? u.searchParams.set('cat', cat) : u.searchParams.delete('cat');
+  try { history.replaceState(null, '', u.pathname + u.search); } catch (e) {}
+}
+
+/* ---------- fiche ---------- */
+let tab = 'desc';
+function renderAddon() {
+  const id = params.get('id');
+  const a = addons().find(x => x.id === id);
+  const el = $('#detail');
+  if (!a) {
+    document.title = t('notFound') + ' — GUILDARKS';
+    el.innerHTML = `<a class="back" href="addons.html">← ${t('back')}</a><div class="err">${t('notFound')}</div>`;
+    return;
+  }
+  document.title = (a.nom || a.id) + ' — GUILDARKS Addons';
+  const lt = a.latest || {};
+  const pub = published(a);
+  const zip = pub ? `${a.id}-${lt.version}.zip` : '';
+  const feats = Array.isArray(P(a.fonctions)) ? P(a.fonctions) : [];
+  const cmds = Array.isArray(a.commandes) ? a.commandes : [];
+  const shots = Array.isArray(a.captures) ? a.captures.filter(s => s && s.src) : [];
+  const rels = (pub ? [lt] : []).concat(Array.isArray(a.history) ? a.history : []).filter(r => r && r.version);
+  if (tab === 'shots' && !shots.length) tab = 'desc';
+  const tabBtn = (k, label) => `<button class="${tab === k ? 'on' : ''}" data-t="${k}" role="tab" aria-selected="${tab === k}">${t(label)}</button>`;
+  const news = r => { const n = P(r['nouveautés']); return (Array.isArray(n) ? n : n ? [n] : []).map(x => `<li>${esc(x)}</li>`).join(''); };
+  const relTag = pub ? `${a.id}-${lt.version}` : '';
+
+  el.innerHTML = `<a class="back" href="addons.html">← ${t('back')}</a>
+  <div class="dhead">${ico(a)}<div style="flex:1"><h1>${esc(a.nom || a.id)}</h1><p>${esc(P(a['résumé']))}</p><div class="tags"><span class="tag a">${catLabel(a['catégorie'])}</span>${gameTags(lt.jeux)}${Array.isArray(a.langues) && a.langues.length ? `<span class="tag">${langText(a)}</span>` : ''}</div></div>
+   <div class="dl">${pub ? `<a class="btn gold" id="dlBtn" href="${esc(safeUrl(lt.url))}" download data-name="${esc(zip)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>${t('dl')} v${esc(lt.version)}</a><small>${esc(zip)} · ${fmtSize(lt.taille)}</small>` : `<span class="btn" style="cursor:default">${t('soon')}</span>`}</div></div>
+  <div class="cols"><div>
+   <div class="tabs" id="tabs" role="tablist">${tabBtn('desc', 'tab_desc')}${shots.length ? tabBtn('shots', 'tab_shots') : ''}${tabBtn('rel', 'tab_rel')}${tabBtn('inst', 'tab_inst')}<span class="ink" id="ink"></span></div>
+   <div class="tp${tab === 'desc' ? ' on' : ''}" id="tp-desc"><p style="font-size:16px;color:var(--t);margin-top:0">${esc(P(a['résumé']))}</p>
+     <div class="feat">${feats.map(f => `<div><i>${esc(f.emoji || '•')}</i><span><b>${esc(f.titre)}</b><small>${esc(f.texte)}</small></span></div>`).join('') || `<div><i>🛠️</i><span>${t('wip')}</span></div>`}</div>
+     ${cmds.length ? `<h4 class="oz h4">${t('cmds').toUpperCase()}</h4><div class="rel">${cmds.map(c => `<div class="row cmd"><code>${esc(c.commande)}</code><span style="color:var(--t-mid)">${esc(P(c))}</span></div>`).join('')}</div>` : ''}</div>
+   ${shots.length ? `<div class="tp${tab === 'shots' ? ' on' : ''}" id="tp-shots"><div class="shots">${shots.map((s, i) => `<button class="shot" data-src="${esc(safeUrl(s.src))}"><img loading="lazy" alt="${esc(P(s['légende']))}" src="${esc(safeUrl(s.src))}"><span>${esc(P(s['légende']) || (t('tab_shots') + ' ' + (i + 1)))}</span></button>`).join('')}</div></div>` : ''}
+   <div class="tp${tab === 'rel' ? ' on' : ''}" id="tp-rel"><div class="rel">${rels.map((r, i) => `<div class="row"><div><b>v${esc(r.version)}</b> ${i === 0 && pub ? `<span class="tag g" style="margin-left:6px">${t('latest')}</span>` : ''}<small>${fmtDate(r.date, true)} · ${fmtSize(r.taille)}</small><ul>${news(r)}</ul></div><span class="tags">${gameTags(r.jeux)}</span><a class="mini" href="${esc(safeUrl(r.url))}" download data-name="${esc(a.id + '-' + r.version + '.zip')}">⬇ zip</a></div>`).join('') || `<div class="row">—</div>`}</div></div>
+   <div class="tp${tab === 'inst' ? ' on' : ''}" id="tp-inst"><p style="margin-top:0">${t('instShort')}</p><p><a href="install.html" style="color:var(--accent)">${t('fullGuide')} →</a></p></div>
+  </div>
+  <aside class="side"><div class="box"><h4>${t('info')}</h4>
+    <div class="kv"><span>${t('ver')}</span><b>${pub ? esc(lt.version) : '—'}</b></div><div class="kv"><span>${t('upd')}</span><b>${pub ? fmtDate(lt.date) : '—'}</b></div>
+    <div class="kv"><span>${t('game')}</span><b>${gameText(lt.jeux)}</b></div><div class="kv"><span>${t('langs')}</span><b>${langText(a)}</b></div>
+    <div class="kv"><span>${t('size')}</span><b>${pub ? fmtSize(lt.taille) : '—'}</b></div><div class="kv"><span>${t('lic')}</span><b>${esc(P(a.licence) || '© GUILDARKS')}</b></div></div>
+   ${pub && lt.sha256 ? `<div class="box"><h4>SHA-256</h4><p>${t('hashHint')}</p><p class="hash" id="sha">${esc(lt.sha256)}</p><div class="copy"><button class="mini" data-copy="sha">📋 ${t('copy')}</button></div></div>` : ''}
+   ${pub ? `<div class="box"><h4>GitHub</h4><a class="mini" href="${REPO}/releases/tag/${encodeURIComponent(relTag)}" rel="noopener">↗ ${t('relPage')}</a></div>` : ''}
+  </aside></div>`;
+  requestAnimationFrame(moveInk);
+}
+function moveInk() { const b = $('#tabs .on'), ink = $('#ink'); if (!b || !ink) return; ink.style.left = b.offsetLeft + 'px'; ink.style.width = b.offsetWidth + 'px'; }
+
+/* ---------- interactions communes ---------- */
+let tt;
+function toast(h) { const x = $('#toast'); if (!x) return; x.innerHTML = h; x.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => x.classList.remove('on'), 2200); }
+document.addEventListener('click', e => {
+  const tb = e.target.closest('#tabs button');
+  if (tb) {
+    tab = tb.dataset.t;
+    $$('#tabs button').forEach(x => { x.classList.toggle('on', x === tb); x.setAttribute('aria-selected', x === tb); });
+    $$('.tp').forEach(p => p.classList.toggle('on', p.id === 'tp-' + tab));
+    moveInk();
+  }
+  const ch = e.target.closest('#cats .chip');
+  if (ch) { cat = ch.dataset.c; $$('#cats .chip').forEach(x => { x.classList.toggle('on', x === ch); x.setAttribute('aria-pressed', x === ch); }); filter(); }
+  const s = e.target.closest('.shot');
+  if (s) { $('#lbImg').src = s.dataset.src; $('#lb').classList.add('on'); return; }
+  if (e.target.closest('#lb')) $('#lb').classList.remove('on');
+  const d = e.target.closest('a[download][data-name]');
+  if (d) toast(`⬇ ${t('dlstart')} <b style="color:var(--accent)">${esc(d.dataset.name)}</b>…`);
+  const c = e.target.closest('[data-copy]');
+  if (c) {
+    const src = document.getElementById(c.dataset.copy);
+    const txt = src ? src.textContent : '';
+    const ok = () => toast('📋 ' + t('copied')), ko = () => toast(t('copyFail'));
+    try { navigator.clipboard.writeText(txt).then(ok, ko); } catch (_) { ko(); }
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const lb = $('#lb'); if (lb) lb.classList.remove('on'); } });
+addEventListener('resize', moveInk);
+$('#burger').onclick = () => { const l = $('#links'); l.classList.toggle('open'); $('#burger').setAttribute('aria-expanded', l.classList.contains('open')); };
+$$('#links a').forEach(a => a.classList.toggle('on', a.dataset.r === (PAGE === 'addon' ? 'addons' : PAGE)));
+$('.gh').href = REPO;
+const q = $('#q');
+if (q) { q.value = params.get('q') || ''; q.addEventListener('input', filter); }
+
+/* ---------- rendu selon la langue ---------- */
+function renderPage() {
+  if (!DATA) return;
+  if (PAGE === 'home') renderHome();
+  else if (PAGE === 'addons') renderList();
+  else if (PAGE === 'addon') renderAddon();
+}
+function applyLang() {
+  document.documentElement.lang = L;
+  $('#lang').classList.toggle('en', L === 'en');
+  $$('#lang button').forEach(b => { b.classList.toggle('on', b.dataset.l === L); b.setAttribute('aria-pressed', b.dataset.l === L); });
+  $$('[data-i]').forEach(el => { el.innerHTML = t(el.dataset.i); });
+  $$('[data-ph]').forEach(el => { el.placeholder = t(el.dataset.ph); });
+  if (PAGE !== 'addon') document.title = t('title_' + PAGE);
+  renderPage();
+}
+$('#lang').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  L = b.dataset.l; try { localStorage.setItem('gd-lang', L); } catch (_) {}
+  applyLang();
+};
+
+applyLang();
+if (PAGE !== 'install') {
+  fetch('addons.json', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(d => { if (!d || !Array.isArray(d.addons)) throw new Error('addons.json : « addons » manquant'); DATA = d; renderPage(); })
+    .catch(err => {
+      const box = $('main .wrap');
+      const msg = location.protocol === 'file:' ? t('fileErr') : t('loadErr');
+      box.insertAdjacentHTML('beforeend', `<div class="err">${msg}<br><small>${esc(err && err.message)}</small></div>`);
+      console.error(err);
+    });
+}
+})();

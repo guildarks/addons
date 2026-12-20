@@ -1,0 +1,177 @@
+/* GUILDARKS Addons — style partagé par toutes les pages (rendu de maquettes/guildarks_addons_site.html). */
+@font-face{font-family:"Oswald TTG";src:url("fonts/Oswald-Regular.ttf") format("truetype");font-display:swap}
+:root{
+  --accent:#DEB870;--accent-dim:#AD853D;--accent-soft:rgba(222,184,112,.14);
+  --bg:#0b0b0e;--card:#131318;--card2:#181820;--line:rgba(255,255,255,.07);
+  --t-hi:#F2F2FA;--t:#D9D9E6;--t-mid:#A8A8BC;--t-lo:#74748a;--good:#7fd18b;--blue:#6aa6ff;
+  --spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,.8,.26,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.55 "Segoe UI","Trebuchet MS",Arial,sans-serif;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 80% -5%,rgba(222,184,112,.13),transparent 70%),radial-gradient(50% 40% at 0% 10%,rgba(120,90,200,.08),transparent 70%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.oz{font-family:"Oswald TTG","Oswald","Arial Narrow",sans-serif;letter-spacing:.03em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+main{flex:1;animation:pin .45s var(--ease)}
+@keyframes pin{from{opacity:0;transform:translateY(10px)}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(11,11,14,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand img{width:34px;height:34px}
+.brand b{font:500 20px "Oswald TTG",sans-serif;letter-spacing:.06em;color:var(--t-hi)}
+.brand b em{font-style:normal;color:var(--accent)}
+.links{display:flex;gap:4px}
+.links a{padding:7px 12px;border-radius:9px;color:var(--t-mid);font-size:14px;transition:color .2s,background .2s}
+.links a:hover{color:var(--t-hi);background:rgba(255,255,255,.04)}
+.links a.on{color:var(--accent);background:var(--accent-soft)}
+.sp{flex:1}
+.lang{display:flex;position:relative;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:3px;flex:none}
+.lang button{position:relative;z-index:1;border:0;background:none;padding:3px 11px;font:500 12.5px "Oswald TTG",sans-serif;letter-spacing:.06em;color:var(--t-mid);transition:color .25s}
+.lang button.on{color:#1a1306}
+.lang i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-dim));transition:transform .35s var(--spring)}
+.lang.en i{transform:translateX(100%)}
+.gh{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13.5px;color:var(--t);transition:border-color .2s}
+.gh:hover{border-color:var(--accent)}
+.burger{display:none;border:1px solid var(--line);background:none;border-radius:9px;width:38px;height:36px}
+
+/* accueil */
+.hero{padding:70px 0 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--accent);border:1px solid rgba(222,184,112,.35);background:var(--accent-soft);border-radius:20px;padding:4px 12px}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 8px var(--good)}
+.kick:empty{display:none}
+.hero h1{font:500 54px/1.05 "Oswald TTG",sans-serif;letter-spacing:.01em;color:var(--t-hi);margin:16px 0 14px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,#fff0c8,var(--accent) 50%,var(--accent-dim));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:17px;color:var(--t-mid);margin:0 0 24px;max-width:520px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:12px;padding:11px 18px;font-size:14.5px;transition:transform .25s var(--spring),border-color .2s,background .2s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.gold{background:linear-gradient(135deg,var(--accent),var(--accent-dim));color:#1a1306;border-color:transparent;font-weight:600;box-shadow:0 8px 24px rgba(222,184,112,.22)}
+.btn.gold:hover{box-shadow:0 12px 30px rgba(222,184,112,.35)}
+.btn svg{width:17px;height:17px}
+.heroart{position:relative;height:340px}
+.heroart .card{position:absolute;width:240px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.5);padding:14px;transition:transform .6s var(--ease)}
+.heroart .c1{left:0;top:30px;transform:rotate(-6deg)}
+.heroart .c2{left:120px;top:0;transform:rotate(4deg);z-index:2}
+.heroart .c3{left:60px;top:150px;transform:rotate(-1deg);z-index:3}
+.heroart:hover .c1{transform:rotate(-9deg) translate(-14px,-4px)}
+.heroart:hover .c2{transform:rotate(7deg) translate(14px,-8px)}
+.heroart:hover .c3{transform:rotate(0) translateY(10px)}
+.heroart .ico{width:44px;height:44px;border-radius:12px}.heroart .ico svg{width:24px;height:24px}
+.heroart .bar{margin-top:12px;height:8px;border-radius:4px;background:rgba(255,255,255,.06)}
+.heroart .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent-dim),var(--accent))}
+.heroart .bar2{margin-top:8px;height:8px;width:70%;border-radius:4px;background:rgba(255,255,255,.05)}
+.stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.stats div b{display:block;font:500 26px "Oswald TTG",sans-serif;color:var(--t-hi)}
+.stats div span{font-size:12.5px;color:var(--t-lo)}
+
+/* sections */
+h2.sec{font:500 26px "Oswald TTG",sans-serif;letter-spacing:.03em;color:var(--t-hi);margin:40px 0 6px}
+p.secd{color:var(--t-mid);margin:0 0 20px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.why b{display:block;color:var(--t-hi);margin:8px 0 4px;font-size:15.5px}
+.why span{font-size:13.5px;color:var(--t-mid)}
+.why i{font-style:normal;font-size:22px}
+
+/* grille d'addons */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 18px}
+.search{position:relative;flex:1;min-width:220px}
+.search input{width:100%;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--t-hi);padding:0 14px 0 40px;font-size:14.5px;outline:none;transition:border-color .2s,box-shadow .2s}
+.search input:focus{border-color:rgba(222,184,112,.6);box-shadow:0 0 0 3px rgba(222,184,112,.12)}
+.search svg{position:absolute;left:13px;top:13px;width:16px;height:16px;color:var(--t-lo)}
+.cats{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:7px 13px;font-size:13px;color:var(--t-mid);transition:all .2s}
+.chip:hover{color:var(--t-hi);border-color:rgba(222,184,112,.5)}
+.chip.on{color:#1a1306;background:var(--accent);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-bottom:50px}
+.ad{position:relative;display:flex;gap:14px;padding:16px;border-radius:18px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);transition:transform .3s var(--spring),border-color .25s,box-shadow .3s}
+.ad:hover{transform:translateY(-4px);border-color:rgba(222,184,112,.45);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(222,184,112,.1)}
+.ad[hidden]{display:none}
+.ico{width:58px;height:58px;flex:none;border-radius:15px;display:grid;place-items:center;background:radial-gradient(90% 90% at 30% 25%,color-mix(in srgb,var(--h) 55%,#1c1c22),#0e0e12 85%);border:1px solid color-mix(in srgb,var(--h) 45%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.ico svg{width:30px;height:30px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.ico img{width:70%;height:70%;object-fit:contain}
+.ico b{font:500 26px "Oswald TTG",sans-serif;color:#fff}
+.ad h3{margin:0;padding-right:56px;font:500 18px "Oswald TTG",sans-serif;letter-spacing:.03em;color:var(--t-hi)}
+.ad p{margin:3px 0 10px;font-size:13.5px;color:var(--t-mid);line-height:1.45}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:11.5px;border-radius:7px;padding:2px 8px;background:rgba(255,255,255,.05);color:var(--t-mid);border:1px solid var(--line)}
+.tag.g{color:var(--good);border-color:rgba(127,209,139,.3);background:rgba(127,209,139,.08)}
+.tag.b{color:var(--blue);border-color:rgba(106,166,255,.3);background:rgba(106,166,255,.08)}
+.tag.a{color:var(--accent);border-color:rgba(222,184,112,.3);background:var(--accent-soft)}
+.ad .ver{position:absolute;top:14px;right:14px;font:500 12px "Oswald TTG",sans-serif;color:var(--t-lo)}
+.empty{text-align:center;color:var(--t-lo);padding:40px 0}
+.empty[hidden]{display:none}
+.err{margin:40px 0;padding:18px;border-radius:14px;border:1px solid rgba(230,107,77,.45);background:rgba(230,107,77,.08);color:var(--t)}
+
+/* fiche */
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--t-mid);font-size:14px;margin:24px 0 14px;transition:color .2s}
+.back:hover{color:var(--accent)}
+.dhead{display:flex;gap:20px;align-items:center;padding:24px;border-radius:22px;background:linear-gradient(135deg,rgba(222,184,112,.10),transparent 60%),var(--card);border:1px solid var(--line);flex-wrap:wrap}
+.dhead .ico{width:84px;height:84px;border-radius:22px}.dhead .ico svg{width:44px;height:44px}
+.dhead h1{margin:0;font:500 34px "Oswald TTG",sans-serif;letter-spacing:.02em;color:var(--t-hi)}
+.dhead p{margin:4px 0 10px;color:var(--t-mid)}
+.dl{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.dl small{color:var(--t-lo);font-size:12px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;margin:20px 0 60px}
+.cols>*,.feat>div,.dhead>div{min-width:0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;position:relative;overflow-x:auto;scrollbar-width:none}
+.tabs button{border:0;background:none;padding:10px 14px;color:var(--t-mid);font-size:14.5px;white-space:nowrap;transition:color .2s}
+.tabs button.on{color:var(--t-hi)}
+.tabs .ink{position:absolute;bottom:-1px;height:2px;background:var(--accent);border-radius:2px;transition:left .35s var(--spring),width .35s var(--spring)}
+.tp{display:none;animation:pin .35s var(--ease)}.tp.on{display:block}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.feat div{display:flex;gap:10px;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.feat div i{font-style:normal;font-size:18px;flex:none}
+.feat b{color:var(--t-hi);font-weight:600}
+.feat small{display:block;color:var(--t-mid);font-size:14px}
+.h4{color:var(--t-lo);letter-spacing:.12em;font-weight:500;margin:22px 0 8px;font-size:15px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.shot{aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line);overflow:hidden;cursor:zoom-in;position:relative;background:#101016;padding:0;transition:transform .3s var(--spring),border-color .2s}
+.shot:hover{transform:scale(1.02);border-color:var(--accent)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot span{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--t);background:rgba(0,0,0,.55);border-radius:6px;padding:2px 8px}
+.rel{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rel .row{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);background:var(--card)}
+.rel .row:first-child{border-top:0}
+.rel .row.cmd{grid-template-columns:auto 1fr}
+.rel .row b{font:500 15px "Oswald TTG",sans-serif;color:var(--t-hi)}
+.rel .row small{display:block;color:var(--t-lo);font-size:12px}
+.rel .row ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--t-mid)}
+.mini{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:9px;padding:6px 10px;font-size:12.5px;display:inline-flex;gap:6px;align-items:center;transition:border-color .2s;white-space:nowrap}
+.mini:hover{border-color:var(--accent)}
+.steps{counter-reset:s;display:grid;gap:10px}
+.steps>div{position:relative;padding:14px 14px 14px 52px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.steps>div::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#1a1306;font:600 13px "Oswald TTG",sans-serif}
+.steps small{color:var(--t-lo)}
+h3.m{color:var(--accent);font-weight:500;margin:24px 0 10px}
+code{font:13px Consolas,monospace;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--t-hi)}
+.copy{display:flex;gap:8px;margin-top:8px}
+.copy code{flex:1;padding:8px 10px;overflow:auto;white-space:nowrap}
+.side{display:flex;flex-direction:column;gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.box h4{margin:0 0 10px;font:500 13px "Oswald TTG",sans-serif;letter-spacing:.12em;color:var(--t-lo);text-transform:uppercase}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13.5px;border-top:1px solid var(--line)}
+.kv:first-of-type{border-top:0}
+.kv span{color:var(--t-mid)}.kv b{color:var(--t-hi);font-weight:500;text-align:right}
+.hash{font:12px Consolas,monospace;color:var(--t-mid);word-break:break-all;margin:0}
+.box p{font-size:13px;color:var(--t-mid);margin:0 0 8px}
+
+/* agrandissement, toast */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.8);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:92vw;max-height:88vh;border-radius:16px;border:1px solid var(--line);transform:scale(.94);transition:transform .35s var(--spring)}
+.lb.on img{transform:none}
+.toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translate(-50%,30px);opacity:0;padding:11px 18px;border-radius:12px;background:rgba(18,18,24,.96);border:1px solid rgba(222,184,112,.45);color:var(--t-hi);box-shadow:0 14px 34px rgba(0,0,0,.5);transition:transform .4s var(--spring),opacity .3s;font-size:14px;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--t-lo);font-size:13px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px}.heroart{display:none}.hero h1{font-size:40px}.cols{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:1fr}.feat,.shots{grid-template-columns:1fr}}
+@media (max-width:700px){.links{display:none}.links.open{display:flex;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:rgba(11,11,14,.97);padding:10px 20px;border-bottom:1px solid var(--line)}.burger{display:block}.gh{display:none}.grid{grid-template-columns:minmax(0,1fr)}.dl{margin-left:0;align-items:flex-start}.rel .row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
