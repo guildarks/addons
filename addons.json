@@ -196,25 +196,44 @@
         }
       ],
       "latest": {
-        "version": "2.38.2",
+        "version": "2.39.0",
         "date": "2026-12-21",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_Bags-2.38.2/TTG_Bags-2.38.2.zip",
-        "sha256": "b7fed384b8990b5aea75054d32a474a19541efb9fb4e70d985d685c4a60d110f",
-        "taille": 431330,
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_Bags-2.39.0/TTG_Bags-2.39.0.zip",
+        "sha256": "0a63fb256a7a04fd88f18ee8d9118792171d043f06622f27095762dcfe1f8d8a",
+        "taille": 432949,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "Correction : l'addon ne se chargeait plus quand une police manquait ou était refusée (WoW Forever, zip public) — erreurs « Font not set » et « attempt to call a nil value »."
+            "Nouveau : page dans Échap > Options > Add-ons, avec un bouton qui ouvre les réglages de l'addon."
           ],
           "en": [
-            "Fix: the addon no longer loaded when a font was missing or refused (WoW Forever, public zip) — \"Font not set\" and \"attempt to call a nil value\" errors."
+            "New: a page in Esc > Options > AddOns, with a button that opens the addon's settings."
           ]
         }
       },
       "history": [
+        {
+          "version": "2.38.2",
+          "date": "2026-12-21",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_Bags-2.38.2/TTG_Bags-2.38.2.zip",
+          "sha256": "b7fed384b8990b5aea75054d32a474a19541efb9fb4e70d985d685c4a60d110f",
+          "taille": 431330,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "Correction : l'addon ne se chargeait plus quand une police manquait ou était refusée (WoW Forever, zip public) — erreurs « Font not set » et « attempt to call a nil value »."
+            ],
+            "en": [
+              "Fix: the addon no longer loaded when a font was missing or refused (WoW Forever, public zip) — \"Font not set\" and \"attempt to call a nil value\" errors."
+            ]
+          }
+        },
         {
           "version": "2.38.1",
           "date": "2026-12-18",
