@@ -548,12 +548,98 @@
       "catégorie": "combat",
       "couleur": "#ff8a5a",
       "icône": "bar",
-      "langues": [],
+      "langues": [
+        "fr",
+        "en"
+      ],
       "fonctions": {
-        "fr": [],
-        "en": []
+        "fr": [
+          {
+            "emoji": "⬡",
+            "titre": "Formes de boutons",
+            "texte": "Hexagones, losanges, octogones, ronds… 12 formes au choix."
+          },
+          {
+            "emoji": "✨",
+            "titre": "États animés",
+            "texte": "Halo des sorts prêts, portée, mana, recharges lisibles."
+          },
+          {
+            "emoji": "🧲",
+            "titre": "Déplacement aimanté",
+            "texte": "Glisse les barres, elles s'alignent toutes seules."
+          },
+          {
+            "emoji": "👁️",
+            "titre": "Masquage malin",
+            "texte": "Cachées hors combat ou sur monture, avec fondu."
+          },
+          {
+            "emoji": "⌨️",
+            "titre": "Tes raccourcis",
+            "texte": "Reprend tes raccourcis Blizzard, rien à refaire."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "Français et anglais",
+            "texte": "Autonome : aucun autre addon requis."
+          }
+        ],
+        "en": [
+          {
+            "emoji": "⬡",
+            "titre": "Button shapes",
+            "texte": "Hexagons, diamonds, octagons, circles… 12 shapes to pick from."
+          },
+          {
+            "emoji": "✨",
+            "titre": "Animated states",
+            "texte": "Glow on ready spells, range, mana, clear cooldowns."
+          },
+          {
+            "emoji": "🧲",
+            "titre": "Magnetic placement",
+            "texte": "Drag the bars, they snap into line."
+          },
+          {
+            "emoji": "👁️",
+            "titre": "Smart hiding",
+            "texte": "Hidden out of combat or when mounted, with a fade."
+          },
+          {
+            "emoji": "⌨️",
+            "titre": "Your keybindings",
+            "texte": "Reuses your Blizzard keybindings, nothing to redo."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "French and English",
+            "texte": "Standalone: no other addon needed."
+          }
+        ]
       },
-      "commandes": [],
+      "commandes": [
+        {
+          "commande": "/ttgab",
+          "fr": "ouvrir les réglages",
+          "en": "open the settings"
+        },
+        {
+          "commande": "/ttgab unlock",
+          "fr": "déplacer les barres",
+          "en": "move the bars"
+        },
+        {
+          "commande": "/ttgab lock",
+          "fr": "verrouiller les positions",
+          "en": "lock positions"
+        },
+        {
+          "commande": "/ttgab reset",
+          "fr": "tout réinitialiser",
+          "en": "reset everything"
+        }
+      ],
       "captures": [
         {
           "src": "captures/TTG_ActionBars/2.png",
