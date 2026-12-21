@@ -203,3 +203,5 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 #comments{padding-bottom:40px}
 #comments .giscus{min-height:120px}
+#comments .cmrep{margin:0 0 22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#comments .cmrep small{color:var(--t-lo)}

@@ -28,6 +28,7 @@ const T = {
   w2t: ['Léger et sans taint', 'Light and taint-free'], w2d: ['Pensés pour le combat : aucune action bloquée, peu de mémoire.', 'Built for combat: no blocked actions, low memory.'],
   w3t: ['Fichiers vérifiables', 'Verifiable files'], w3d: ['Chaque zip est publié sur GitHub avec son empreinte SHA-256.', 'Every zip is published on GitHub with its SHA-256 fingerprint.'],
   cmT: ['Commentaires', 'Comments'], cmD: ['Un souci, une idée, une question ? Écris-le ici (il faut un compte GitHub, gratuit). Pour un bug, donne ta version de l’addon et du jeu (Retail ou Forever).', 'A problem, an idea, a question? Write it here (a free GitHub account is needed). For a bug, give your addon version and your game (Retail or Forever).'],
+  cmRep: ['Signaler un problème sans compte', 'Report a problem, no account'], cmRepD: ['Formulaire privé : seul GUILDARKS le lit.', 'Private form: only GUILDARKS reads it.'],
   feat: ['À la une', 'Featured'], featd: ['Les derniers addons mis à jour.', 'The latest updated addons.'],
   all: ['Tous les addons', 'All addons'], alld: ['Clique sur un addon pour voir sa fiche et le télécharger.', 'Click an addon to see its page and download it.'],
   ph: ['Rechercher un addon…', 'Search an addon…'], none: ['Aucun addon ne correspond.', 'No addon matches.'],
@@ -289,10 +290,18 @@ function renderAddon() {
 
 /* ---------- commentaires : giscus, une Discussion GitHub par addon (clé = id) ---------- */
 /* Chargé UNE fois par page ; au changement de langue, on prévient l'iframe au lieu de la recréer. */
+const REPORT_URL = '';   // lien du formulaire Tally (https://tally.so/r/…) ; vide = bouton caché
 const GISCUS = { repo: 'guildarks/addons', 'repo-id': 'R_kgDOWa3cAw', category: 'Announcements', 'category-id': 'DIC_kwDOWa3cA84DOAwo' };
 function mountComments(a) {
   const box = $('#comments'); if (!box) return;
   box.hidden = false;
+  // Formulaire sans compte (Tally) : addon et version pré-remplis par ses champs cachés « addon » et « version ».
+  const rep = $('#cmRep');
+  if (rep && REPORT_URL) {
+    const u = new URL(REPORT_URL);
+    u.searchParams.set('addon', a.id); u.searchParams.set('version', (a.latest && a.latest.version) || '');
+    $('#cmRepBtn').href = u.href; rep.hidden = false;
+  }
   const fr = box.querySelector('iframe.giscus-frame');
   if (fr) { fr.contentWindow.postMessage({ giscus: { setConfig: { lang: L } } }, 'https://giscus.app'); return; }
   if (box.querySelector('script[data-repo]')) return;
