@@ -466,7 +466,57 @@
         "en": []
       },
       "commandes": [],
-      "captures": [],
+      "captures": [
+        {
+          "src": "captures/TTG_InfoBar/2.png",
+          "mini": "captures/TTG_InfoBar/miniatures/2.png.webp",
+          "largeur": 1920,
+          "hauteur": 62,
+          "empreinte": "ee0bbb376b0f342c"
+        },
+        {
+          "src": "captures/TTG_InfoBar/3.png",
+          "mini": "captures/TTG_InfoBar/miniatures/3.png.webp",
+          "largeur": 277,
+          "hauteur": 99,
+          "empreinte": "ce7e4d2aed92bcb8"
+        },
+        {
+          "src": "captures/TTG_InfoBar/4.png",
+          "mini": "captures/TTG_InfoBar/miniatures/4.png.webp",
+          "largeur": 225,
+          "hauteur": 205,
+          "empreinte": "64ba4b3ea19168b6"
+        },
+        {
+          "src": "captures/TTG_InfoBar/5.png",
+          "mini": "captures/TTG_InfoBar/miniatures/5.png.webp",
+          "largeur": 258,
+          "hauteur": 188,
+          "empreinte": "dc86ff4a2615514f"
+        },
+        {
+          "src": "captures/TTG_InfoBar/6.png",
+          "mini": "captures/TTG_InfoBar/miniatures/6.png.webp",
+          "largeur": 310,
+          "hauteur": 209,
+          "empreinte": "b032413aa40316fd"
+        },
+        {
+          "src": "captures/TTG_InfoBar/7.png",
+          "mini": "captures/TTG_InfoBar/miniatures/7.png.webp",
+          "largeur": 241,
+          "hauteur": 340,
+          "empreinte": "7bc69f0a24a7a052"
+        },
+        {
+          "src": "captures/TTG_InfoBar/8.png",
+          "mini": "captures/TTG_InfoBar/miniatures/8.png.webp",
+          "largeur": 259,
+          "hauteur": 204,
+          "empreinte": "6808b21802985f1f"
+        }
+      ],
       "latest": {
         "version": "0.18.2",
         "date": "2026-12-21",
