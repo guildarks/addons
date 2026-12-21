@@ -730,25 +730,44 @@
         }
       ],
       "latest": {
-        "version": "3.25.1",
+        "version": "3.25.2",
         "date": "2026-12-21",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_ActionBars-3.25.1/TTG_ActionBars-3.25.1.zip",
-        "sha256": "ab56549f7c08485c799d300ee8d027fb2a4e4f8d30fde1b8ed992fd7507ffc95",
-        "taille": 508747,
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_ActionBars-3.25.2/TTG_ActionBars-3.25.2.zip",
+        "sha256": "b1fae1c4e4338e1f9aeb12fea75381a6812a97a3d7a94e8808c0e0d914650f80",
+        "taille": 508865,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "Correction : la fenêtre d'options se construit en entier sur WoW Forever, même sans la police Expressway. Page dans Échap > Options > Add-ons."
+            "Une police introuvable n'est plus signalée qu'une seule fois dans le chat, pour toute la suite GUILDARKS (au lieu d'une fois par addon)."
           ],
           "en": [
-            "Fix: the options window is fully built on WoW Forever, even without the Expressway font. Page in Esc > Options > AddOns."
+            "A missing font is now reported only once in the chat for the whole GUILDARKS suite (instead of once per addon)."
           ]
         }
       },
       "history": [
+        {
+          "version": "3.25.1",
+          "date": "2026-12-21",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_ActionBars-3.25.1/TTG_ActionBars-3.25.1.zip",
+          "sha256": "ab56549f7c08485c799d300ee8d027fb2a4e4f8d30fde1b8ed992fd7507ffc95",
+          "taille": 508747,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "Correction : la fenêtre d'options se construit en entier sur WoW Forever, même sans la police Expressway. Page dans Échap > Options > Add-ons."
+            ],
+            "en": [
+              "Fix: the options window is fully built on WoW Forever, even without the Expressway font. Page in Esc > Options > AddOns."
+            ]
+          }
+        },
         {
           "version": "3.24.1",
           "date": "2026-12-21",
