@@ -254,7 +254,43 @@
         "en": []
       },
       "commandes": [],
-      "captures": [],
+      "captures": [
+        {
+          "src": "captures/TTG_Chat/2-png.png",
+          "mini": "captures/TTG_Chat/miniatures/2-png.png.webp",
+          "largeur": 441,
+          "hauteur": 251,
+          "empreinte": "0c99d940844e458c"
+        },
+        {
+          "src": "captures/TTG_Chat/3-png.png",
+          "mini": "captures/TTG_Chat/miniatures/3-png.png.webp",
+          "largeur": 596,
+          "hauteur": 746,
+          "empreinte": "84d8908282e55d77"
+        },
+        {
+          "src": "captures/TTG_Chat/4-png.png",
+          "mini": "captures/TTG_Chat/miniatures/4-png.png.webp",
+          "largeur": 441,
+          "hauteur": 727,
+          "empreinte": "0c8f495b47013635"
+        },
+        {
+          "src": "captures/TTG_Chat/5-png.png",
+          "mini": "captures/TTG_Chat/miniatures/5-png.png.webp",
+          "largeur": 743,
+          "hauteur": 749,
+          "empreinte": "abe68d9e7289f21c"
+        },
+        {
+          "src": "captures/TTG_Chat/6-png.png",
+          "mini": "captures/TTG_Chat/miniatures/6-png.png.webp",
+          "largeur": 448,
+          "hauteur": 840,
+          "empreinte": "762a976afa582b14"
+        }
+      ],
       "latest": {
         "version": "1.61.3",
         "date": "2026-12-21",
