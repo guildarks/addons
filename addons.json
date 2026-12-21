@@ -537,25 +537,44 @@
       "commandes": [],
       "captures": [],
       "latest": {
-        "version": "3.24.1",
+        "version": "3.25.1",
         "date": "2026-12-21",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_ActionBars-3.24.1/TTG_ActionBars-3.24.1.zip",
-        "sha256": "86ec2ac682b881c51eaef2a0d4932a397c49674c8f10f20fee7651ce895bf5c7",
-        "taille": 506983,
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_ActionBars-3.25.1/TTG_ActionBars-3.25.1.zip",
+        "sha256": "ab56549f7c08485c799d300ee8d027fb2a4e4f8d30fde1b8ed992fd7507ffc95",
+        "taille": 508747,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "Correction : l'addon ne se chargeait plus quand une police manquait ou était refusée (WoW Forever, zip public) — erreurs « Font not set » et « attempt to call a nil value »."
+            "Correction : la fenêtre d'options se construit en entier sur WoW Forever, même sans la police Expressway. Page dans Échap > Options > Add-ons."
           ],
           "en": [
-            "Fix: the addon no longer loaded when a font was missing or refused (WoW Forever, public zip) — \"Font not set\" and \"attempt to call a nil value\" errors."
+            "Fix: the options window is fully built on WoW Forever, even without the Expressway font. Page in Esc > Options > AddOns."
           ]
         }
       },
       "history": [
+        {
+          "version": "3.24.1",
+          "date": "2026-12-21",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_ActionBars-3.24.1/TTG_ActionBars-3.24.1.zip",
+          "sha256": "86ec2ac682b881c51eaef2a0d4932a397c49674c8f10f20fee7651ce895bf5c7",
+          "taille": 506983,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "Correction : l'addon ne se chargeait plus quand une police manquait ou était refusée (WoW Forever, zip public) — erreurs « Font not set » et « attempt to call a nil value »."
+            ],
+            "en": [
+              "Fix: the addon no longer loaded when a font was missing or refused (WoW Forever, public zip) — \"Font not set\" and \"attempt to call a nil value\" errors."
+            ]
+          }
+        },
         {
           "version": "3.24.0",
           "date": "2026-12-21",
