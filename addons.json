@@ -554,7 +554,50 @@
         "en": []
       },
       "commandes": [],
-      "captures": [],
+      "captures": [
+        {
+          "src": "captures/TTG_ActionBars/2.png",
+          "mini": "captures/TTG_ActionBars/miniatures/2.png.webp",
+          "largeur": 704,
+          "hauteur": 145,
+          "empreinte": "3c3bce731ccdf743"
+        },
+        {
+          "src": "captures/TTG_ActionBars/3.png",
+          "mini": "captures/TTG_ActionBars/miniatures/3.png.webp",
+          "largeur": 815,
+          "hauteur": 603,
+          "empreinte": "0666158664894255"
+        },
+        {
+          "src": "captures/TTG_ActionBars/4.png",
+          "mini": "captures/TTG_ActionBars/miniatures/4.png.webp",
+          "largeur": 1055,
+          "hauteur": 844,
+          "empreinte": "839d1844c72ca1c9"
+        },
+        {
+          "src": "captures/TTG_ActionBars/5.png",
+          "mini": "captures/TTG_ActionBars/miniatures/5.png.webp",
+          "largeur": 1052,
+          "hauteur": 843,
+          "empreinte": "0f2a96f9cf79b8d4"
+        },
+        {
+          "src": "captures/TTG_ActionBars/6.png",
+          "mini": "captures/TTG_ActionBars/miniatures/6.png.webp",
+          "largeur": 811,
+          "hauteur": 657,
+          "empreinte": "48e6d96d170c3d79"
+        },
+        {
+          "src": "captures/TTG_ActionBars/7.png",
+          "mini": "captures/TTG_ActionBars/miniatures/7.png.webp",
+          "largeur": 823,
+          "hauteur": 652,
+          "empreinte": "f6e26ca4040b6cc3"
+        }
+      ],
       "latest": {
         "version": "3.25.1",
         "date": "2026-12-21",
