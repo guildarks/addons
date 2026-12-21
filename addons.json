@@ -429,25 +429,44 @@
         }
       ],
       "latest": {
-        "version": "1.62.0",
+        "version": "1.62.1",
         "date": "2026-12-21",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_Chat-1.62.0/TTG_Chat-1.62.0.zip",
-        "sha256": "955781cd73621cdd5ed9043b11da950ae270e31ab1be91e35133ea286b2c97df",
-        "taille": 429421,
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_Chat-1.62.1/TTG_Chat-1.62.1.zip",
+        "sha256": "e2660ad45b2691cc5ec2b50822b3d2e8d3da09d03c797391603b9c1649ad2976",
+        "taille": 429546,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "Nouveau : page dans Échap > Options > Add-ons, avec un bouton qui ouvre les réglages de l'addon."
+            "Correction : la fenêtre d'options se construit en entier sur WoW Forever, même sans la police Expressway. Page dans Échap > Options > Add-ons."
           ],
           "en": [
-            "New: a page in Esc > Options > AddOns, with a button that opens the addon's settings."
+            "Fix: the options window is fully built on WoW Forever, even without the Expressway font. Page in Esc > Options > AddOns."
           ]
         }
       },
       "history": [
+        {
+          "version": "1.62.0",
+          "date": "2026-12-21",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_Chat-1.62.0/TTG_Chat-1.62.0.zip",
+          "sha256": "955781cd73621cdd5ed9043b11da950ae270e31ab1be91e35133ea286b2c97df",
+          "taille": 429421,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "Nouveau : page dans Échap > Options > Add-ons, avec un bouton qui ouvre les réglages de l'addon."
+            ],
+            "en": [
+              "New: a page in Esc > Options > AddOns, with a button that opens the addon's settings."
+            ]
+          }
+        },
         {
           "version": "1.61.3",
           "date": "2026-12-21",
