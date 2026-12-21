@@ -997,30 +997,49 @@
         }
       ],
       "latest": {
-        "version": "0.18.2",
+        "version": "0.18.3",
         "date": "2026-12-21",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_InfoBar-0.18.2/TTG_InfoBar-0.18.2.zip",
-        "sha256": "bbf6c32ef30fbdafe5acc57f1159e853ebd7a9e193cb6e72b23a7848af1131a5",
-        "taille": 408172,
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_InfoBar-0.18.3/TTG_InfoBar-0.18.3.zip",
+        "sha256": "2bf2db751e173c43e90a892940204125ad4bb4e7008bed12be94a0f8163c1818",
+        "taille": 408293,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "*Français**",
-            "Un joueur qui installe InfoBar seul démarre avec des réglages propres (les réglages de la guilde ne s'appliquent qu'avec TTG_Setup).",
-            "Police par défaut : Oswald.",
-            "Si une police est introuvable, le texte s'affiche avec la police du jeu au lieu de disparaître."
+            "Une police introuvable n'est plus signalée qu'une seule fois dans le chat, pour toute la suite GUILDARKS (au lieu d'une fois par addon)."
           ],
           "en": [
-            "Installing InfoBar on its own now starts with clean default settings (guild settings only apply with TTG_Setup).",
-            "Default font: Oswald.",
-            "If a font is missing, text falls back to the game font instead of disappearing."
+            "A missing font is now reported only once in the chat for the whole GUILDARKS suite (instead of once per addon)."
           ]
         }
       },
       "history": [
+        {
+          "version": "0.18.2",
+          "date": "2026-12-21",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_InfoBar-0.18.2/TTG_InfoBar-0.18.2.zip",
+          "sha256": "bbf6c32ef30fbdafe5acc57f1159e853ebd7a9e193cb6e72b23a7848af1131a5",
+          "taille": 408172,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "*Français**",
+              "Un joueur qui installe InfoBar seul démarre avec des réglages propres (les réglages de la guilde ne s'appliquent qu'avec TTG_Setup).",
+              "Police par défaut : Oswald.",
+              "Si une police est introuvable, le texte s'affiche avec la police du jeu au lieu de disparaître."
+            ],
+            "en": [
+              "Installing InfoBar on its own now starts with clean default settings (guild settings only apply with TTG_Setup).",
+              "Default font: Oswald.",
+              "If a font is missing, text falls back to the game font instead of disappearing."
+            ]
+          }
+        },
         {
           "version": "0.18.1",
           "date": "2026-12-21",
