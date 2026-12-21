@@ -9,7 +9,7 @@ Ce que fait le script, à chaque fois sur TOUT le dossier captures/ (il ne dépe
   1. accepte .png .jpg .jpeg .webp dans captures/<Addon>/ (un <Addon> de addons.json) ; refuse le
      reste, avec la raison, dans le résumé ;
   2. réduit à 1920 px de large une image plus large (et retire les métadonnées EXIF : position GPS…) ;
-  3. crée captures/<Addon>/miniatures/<fichier>.webp (480 px de large) et efface les miniatures
+  3. crée captures/<Addon>/miniatures/<fichier>.webp (960 px de large) et efface les miniatures
      dont l'image a disparu ;
   4. réécrit le champ « captures » de chaque addon : ordre = nom de fichier (01-…, 02-…). Une
      « légende » déjà écrite pour le même fichier est gardée. RIEN d'autre n'est touché dans
@@ -46,7 +46,10 @@ DOSSIER = "captures"
 MINI = "miniatures"
 EXTS = {".png": "PNG", ".jpg": "JPEG", ".jpeg": "JPEG", ".webp": "WEBP"}
 LARGEUR_MAX = 1920
-LARGEUR_MINI = 480
+LARGEUR_MINI = 960
+# Image de la carte (21/12/2026) : « carte.* » ou « 00-… », sinon la première. En dessous de cette
+# largeur à l'origine, le site ne la met pas sur la carte (floue) : avertissement dans le résumé.
+CARTE_MIN = 800
 # Caractères qu'un nom de fichier ne doit pas porter : ils cassent une adresse web.
 NOM_OK = re.compile(r'^[^\\/:*?"<>|#%&+]+$')
 IGNORES = {".gitkeep"}
@@ -178,6 +181,23 @@ def ouvrir(path, fmt_attendu):
     return img, fmt, len(exif) > 0
 
 
+def largeur_de(path):
+    """Largeur d'une miniature existante (None si illisible) : refaite si LARGEUR_MINI a changé."""
+    try:
+        with Image.open(path) as im:
+            return im.width
+    except Exception:
+        return None
+
+
+def image_de_carte(captures):
+    """Même choix que site.js (carteShot) : « carte.* », sinon « 00-… », sinon la première."""
+    nom = lambda c: str(c.get("src", "")).rsplit("/", 1)[-1].lower()
+    return (next((c for c in captures if nom(c).startswith("carte.")), None)
+            or next((c for c in captures if nom(c).startswith("00-")), None)
+            or (captures[0] if captures else None))
+
+
 def traiter_image(racine, aid, nom, fmt_attendu, ancienne, refus):
     """Rend (entrée de captures, fichiers écrits). Lève ValueError = image refusée."""
     p = dossier_sur(racine, aid)
@@ -204,7 +224,8 @@ def traiter_image(racine, aid, nom, fmt_attendu, ancienne, refus):
         refus.append(("{}/{}/{}/{}".format(DOSSIER, aid, MINI, mini_nom),
                       "fichier inconnu dans miniatures/ : ni écrasé ni effacé, à retirer à la main"))
     else:
-        if not os.path.isfile(mini) or (ancienne or {}).get("empreinte") != sig:
+        if (not os.path.isfile(mini) or (ancienne or {}).get("empreinte") != sig
+                or largeur_de(mini) != min(img.width, LARGEUR_MINI)):
             m = img.convert("RGB") if img.mode == "L" else img
             if m.width > LARGEUR_MINI:
                 m = m.resize((LARGEUR_MINI, max(1, round(m.height * LARGEUR_MINI / m.width))), Image.LANCZOS)
@@ -229,6 +250,7 @@ def traiter(racine):
     fiches = {a.get("id"): a for a in manifest.get("addons", []) if isinstance(a, dict) and a.get("id")}
 
     refus = []          # (chemin relatif, raison)
+    avertis = []        # (addon, chemin, largeur) : image de carte trop petite
     bilan = {}          # id -> nombre de captures
     touches = []        # fichiers d'image écrits ou effacés
 
@@ -299,6 +321,9 @@ def traiter(racine):
                    if isinstance(c, dict) and not str(c.get("src", "")).startswith(DOSSIER + "/")]
         fiche["captures"] = nouvelles + gardees
         bilan[aid] = len(nouvelles)
+        c = image_de_carte(fiche["captures"])
+        if c and isinstance(c.get("largeur"), int) and c["largeur"] < CARTE_MIN:
+            avertis.append((aid, c.get("src"), c["largeur"]))
 
     # Garde-fou : seul le champ « captures » des fiches a le droit de changer.
     def sans_captures(m):
@@ -314,7 +339,7 @@ def traiter(racine):
               if (a.get("captures") or []) != (anc[i].get("captures") or [])]
     if change:
         ecrire_manifeste(manifest, man_path)
-    return change, bilan, touches, refus
+    return change, bilan, touches, refus, avertis
 
 
 def main():
@@ -322,10 +347,10 @@ def main():
     lignes = ["## Captures d'écran", ""]
     code = 0
     try:
-        change, bilan, touches, refus = traiter(racine)
+        change, bilan, touches, refus, avertis = traiter(racine)
     except Arret as e:
         lignes.append("⛔ **Arrêt de sécurité** : {}. Rien n'a été publié : corrige le dépôt, puis relance.".format(e))
-        change, bilan, touches, refus, code = [], {}, [], [], 2
+        change, bilan, touches, refus, avertis, code = [], {}, [], [], [], 2
     if code == 0:
         if change:
             lignes.append("✅ Site mis à jour : " + ", ".join(
@@ -334,6 +359,11 @@ def main():
             lignes.append("✅ Images retouchées (réduites ou miniatures refaites).")
         else:
             lignes.append("Rien à changer : le site montre déjà ces captures.")
+    if avertis:
+        lignes += ["", "### ⚠️ Image de carte trop petite (pas d'image sur la carte, seulement dans la galerie)", "",
+                   "| Addon | Image | Largeur |", "|---|---|---|"]
+        lignes += ["| {} | `{}` | {} px (minimum {}) |".format(a, s, w, CARTE_MIN) for a, s, w in avertis]
+        lignes += ["", "Ajoute une capture d'au moins {} px de large nommée « carte.png » (ou « 00-… »).".format(CARTE_MIN)]
     if refus:
         lignes += ["", "### ❌ Fichiers refusés (pas sur le site)", "",
                    "| Fichier | Pourquoi |", "|---|---|"]

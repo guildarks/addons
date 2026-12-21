@@ -267,12 +267,123 @@
       "catégorie": "social",
       "couleur": "#6aa6ff",
       "icône": "chat",
-      "langues": [],
+      "langues": [
+        "fr",
+        "en"
+      ],
       "fonctions": {
-        "fr": [],
-        "en": []
+        "fr": [
+          {
+            "emoji": "💬",
+            "titre": "Fenêtres de conversation",
+            "texte": "Chuchotements et Battle.net dans leurs propres fenêtres."
+          },
+          {
+            "emoji": "🎨",
+            "titre": "Couleurs de classe",
+            "texte": "Les noms à la couleur de leur classe."
+          },
+          {
+            "emoji": "🔗",
+            "titre": "Liens lisibles",
+            "texte": "Objets, sorts et liens bien visibles."
+          },
+          {
+            "emoji": "🖥️",
+            "titre": "Deux écrans",
+            "texte": "Conversations sur le second écran (Offhand)."
+          },
+          {
+            "emoji": "🔔",
+            "titre": "Sons au choix",
+            "texte": "Son de notification parmi ceux du jeu."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "Français et anglais",
+            "texte": "Autonome : aucun autre addon requis."
+          }
+        ],
+        "en": [
+          {
+            "emoji": "💬",
+            "titre": "Conversation windows",
+            "texte": "Whispers and Battle.net in their own windows."
+          },
+          {
+            "emoji": "🎨",
+            "titre": "Class colors",
+            "texte": "Names in their class color."
+          },
+          {
+            "emoji": "🔗",
+            "titre": "Readable links",
+            "texte": "Items, spells and links that stand out."
+          },
+          {
+            "emoji": "🖥️",
+            "titre": "Two screens",
+            "texte": "Conversations on the second screen (Offhand)."
+          },
+          {
+            "emoji": "🔔",
+            "titre": "Sound of your choice",
+            "texte": "Notification sound picked from the game's sounds."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "French and English",
+            "texte": "Standalone: no other addon needed."
+          }
+        ]
       },
-      "commandes": [],
+      "commandes": [
+        {
+          "commande": "/ttgchat",
+          "fr": "ouvrir les réglages (aussi /ttgc)",
+          "en": "open the settings (also /ttgc)"
+        },
+        {
+          "commande": "/ttgchat copy",
+          "fr": "copier le texte du chat",
+          "en": "copy the chat text"
+        },
+        {
+          "commande": "/ttgchat contacts",
+          "fr": "panneau des contacts",
+          "en": "contacts panel"
+        },
+        {
+          "commande": "/ttgchat skin",
+          "fr": "habillage du chat oui / non",
+          "en": "chat skin on / off"
+        },
+        {
+          "commande": "/ttgchat time",
+          "fr": "horodatage oui / non",
+          "en": "timestamps on / off"
+        },
+        {
+          "commande": "/ttgchat bar",
+          "fr": "barre de boutons oui / non",
+          "en": "button bar on / off"
+        },
+        {
+          "commande": "/ttgchat lock",
+          "fr": "verrouiller le chat",
+          "en": "lock the chat"
+        },
+        {
+          "commande": "/ttgchat move",
+          "fr": "déplacer les fenêtres",
+          "en": "move the windows"
+        },
+        {
+          "commande": "/ttgchat resetpos",
+          "fr": "remettre les fenêtres à leur place",
+          "en": "reset window positions"
+        }
+      ],
       "captures": [
         {
           "src": "captures/TTG_Chat/2-png.png",
@@ -460,12 +571,123 @@
       "catégorie": "ui",
       "couleur": "#7fd18b",
       "icône": "info",
-      "langues": [],
+      "langues": [
+        "fr",
+        "en"
+      ],
       "fonctions": {
-        "fr": [],
-        "en": []
+        "fr": [
+          {
+            "emoji": "✨",
+            "titre": "Look verre",
+            "texte": "Fond verre et liseré doré, infobulles modernes."
+          },
+          {
+            "emoji": "📐",
+            "titre": "Barre ou dock",
+            "texte": "Pleine largeur ou dock flottant, hauteur normale ou compacte."
+          },
+          {
+            "emoji": "⚔️",
+            "titre": "Discrète en combat",
+            "texte": "S'atténue en combat, avec un liseré rouge."
+          },
+          {
+            "emoji": "🧭",
+            "titre": "Micro-menu",
+            "texte": "Survol doré, pastille quand des points de talents attendent."
+          },
+          {
+            "emoji": "⚒️",
+            "titre": "Métiers",
+            "texte": "Anneau de progression et gain animé."
+          },
+          {
+            "emoji": "🕒",
+            "titre": "Horloge",
+            "texte": "Date et prochaine réinitialisation au survol."
+          },
+          {
+            "emoji": "📶",
+            "titre": "Système",
+            "texte": "IPS et latence en couleur."
+          },
+          {
+            "emoji": "💰",
+            "titre": "Or",
+            "texte": "Pièces et compteur animé."
+          },
+          {
+            "emoji": "🏠",
+            "titre": "Pierre de foyer",
+            "texte": "Anneau de recharge."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "Français et anglais",
+            "texte": "Autonome : aucun autre addon requis."
+          }
+        ],
+        "en": [
+          {
+            "emoji": "✨",
+            "titre": "Glass look",
+            "texte": "Glass background, gold border, modern tooltips."
+          },
+          {
+            "emoji": "📐",
+            "titre": "Bar or dock",
+            "texte": "Full width or floating dock, normal or compact height."
+          },
+          {
+            "emoji": "⚔️",
+            "titre": "Quiet in combat",
+            "texte": "Fades in combat, with a red border."
+          },
+          {
+            "emoji": "🧭",
+            "titre": "Micro menu",
+            "texte": "Gold hover, badge when talent points are waiting."
+          },
+          {
+            "emoji": "⚒️",
+            "titre": "Professions",
+            "texte": "Progress ring and animated gains."
+          },
+          {
+            "emoji": "🕒",
+            "titre": "Clock",
+            "texte": "Date and next reset on hover."
+          },
+          {
+            "emoji": "📶",
+            "titre": "System",
+            "texte": "FPS and latency in color."
+          },
+          {
+            "emoji": "💰",
+            "titre": "Gold",
+            "texte": "Coins and an animated counter."
+          },
+          {
+            "emoji": "🏠",
+            "titre": "Hearthstone",
+            "texte": "Cooldown ring."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "French and English",
+            "texte": "Standalone: no other addon needed."
+          }
+        ]
       },
-      "commandes": [],
+      "commandes": [
+        {
+          "commande": "/ttgib",
+          "fr": "ouvrir les réglages",
+          "en": "open the settings"
+        }
+      ],
       "captures": [
         {
           "src": "captures/TTG_InfoBar/2.png",

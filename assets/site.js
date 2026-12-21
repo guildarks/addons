@@ -94,6 +94,15 @@ const imgUrl = u => { const s = safeUrl(u); return s === '#' || /^https:/i.test(
 /* Captures d'un addon (champ « captures », rempli par l'Action captures.yml) : miniature, sinon l'image. */
 const shotsOf = a => (Array.isArray(a.captures) ? a.captures.filter(s => s && s.src && safeUrl(s.src) !== '#') : []);
 const miniOf = s => imgUrl(s.mini && safeUrl(s.mini) !== '#' ? s.mini : s.src);
+/* Image de la carte : « carte.* » ou « 00-… », sinon la première capture. Moins de 800 px de large
+   à l'origine = trop petite pour rester nette : pas d'image sur la carte (seulement dans la galerie). */
+const CARTE_MIN = 800;
+const nomShot = s => String(s.src).split('/').pop().toLowerCase();
+function carteShot(a) {
+  const l = shotsOf(a);
+  const s = l.find(x => /^carte\./.test(nomShot(x))) || l.find(x => nomShot(x).startsWith('00-')) || l[0];
+  return s && Number.isInteger(s.largeur) && s.largeur >= CARTE_MIN ? s : null;
+}
 const dimAttr = s => (Number.isInteger(s.largeur) && Number.isInteger(s.hauteur) && s.largeur > 0 && s.hauteur > 0 ? ` width="${s.largeur}" height="${s.hauteur}"` : '');
 
 /* ---------- icônes dessinées (clé « icône » du manifeste) ---------- */
@@ -153,8 +162,10 @@ const ficheUrl = a => 'addon.html?id=' + encodeURIComponent(a.id);
 
 function card(a) {
   const v = published(a) ? `<span class="ver">v${esc(a.latest.version)}</span>` : `<span class="soon">${t('soon')}</span>`;
-  const s = shotsOf(a)[0];   // première capture = image de la carte
-  return `<a class="ad${s ? ' has-shot' : ''}" href="${ficheUrl(a)}" data-id="${esc(a.id)}">${s ? `<img class="adimg" loading="lazy" decoding="async" alt="" src="${esc(miniOf(s))}">` : ''}${ico(a)}
+  const s = carteShot(a);
+  // Image ENTIÈRE (contain) posée sur un fond flou de la même image : jamais coupée ni agrandie.
+  const img = s ? `<div class="adimg"><img class="adbg" aria-hidden="true" loading="lazy" decoding="async" alt="" src="${esc(miniOf(s))}"><img class="adfg" loading="lazy" decoding="async" alt="" src="${esc(miniOf(s))}"></div>` : '';
+  return `<a class="ad${s ? ' has-shot' : ''}" href="${ficheUrl(a)}" data-id="${esc(a.id)}">${img}${ico(a)}
   <div><h3>${esc(a.nom || a.id)}</h3><p>${esc(P(a['résumé']))}</p><div class="tags"><span class="tag a">${catLabel(a['catégorie'])}</span>${gameTags((a.latest || {}).jeux)}${Array.isArray(a.langues) && a.langues.length ? `<span class="tag">${langText(a)}</span>` : ''}</div></div>${v}</a>`;
 }
 
@@ -258,7 +269,7 @@ function renderAddon() {
   <div class="cols"><div>
    <div class="tabs" id="tabs" role="tablist">${tabBtn('desc', 'tab_desc')}${shots.length ? tabBtn('shots', 'tab_shots') : ''}${pub ? tabBtn('rel', 'tab_rel') + tabBtn('inst', 'tab_inst') : ''}<span class="ink" id="ink"></span></div>
    <div class="tp${tab === 'desc' ? ' on' : ''}" id="tp-desc"><p style="font-size:16px;color:var(--t);margin-top:0">${esc(P(a['résumé']))}</p>
-     <div class="feat">${feats.map(f => `<div><i>${esc(f.emoji || '•')}</i><span><b>${esc(f.titre)}</b><small>${esc(f.texte)}</small></span></div>`).join('') || `<div><i>🛠️</i><span>${t('wip')}</span></div>`}</div>
+     <div class="feat">${feats.map(f => `<div><i>${esc(f.emoji || '•')}</i><span><b>${esc(f.titre)}</b><small>${esc(f.texte)}</small></span></div>`).join('') || (pub ? '' : `<div><i>🛠️</i><span>${t('wip')}</span></div>`)}</div>
      ${cmds.length ? `<h4 class="oz h4">${t('cmds').toUpperCase()}</h4><div class="rel">${cmds.map(c => `<div class="row cmd"><code>${esc(c.commande)}</code><span style="color:var(--t-mid)">${esc(P(c))}</span></div>`).join('')}</div>` : ''}</div>
    ${shots.length ? `<div class="tp${tab === 'shots' ? ' on' : ''}" id="tp-shots"><div class="shots">${shots.map((s, i) => `<button class="shot" data-n="${i}" aria-label="${esc(LB.list[i].cap)}"><img loading="lazy" decoding="async" alt=""${dimAttr(s)} src="${esc(miniOf(s))}">${P(s['légende']) ? `<span>${esc(P(s['légende']))}</span>` : ''}</button>`).join('')}</div></div>` : ''}
    <div class="tp${tab === 'rel' ? ' on' : ''}" id="tp-rel"><div class="rel">${rels.map((r, i) => `<div class="row"><div><b>v${esc(r.version)}</b> ${i === 0 && pub ? `<span class="tag g" style="margin-left:6px">${t('latest')}</span>` : ''}<small>${fmtDate(r.date, true)} · ${fmtSize(r.taille)}</small><ul>${news(r)}</ul></div><span class="tags">${gameTags(r.jeux)}</span><a class="mini" href="${esc(safeUrl(r.url))}" download data-name="${esc(a.id + '-' + r.version + '.zip')}">⬇ zip</a></div>`).join('') || `<div class="row">—</div>`}</div></div>

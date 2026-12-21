@@ -13,7 +13,10 @@ name: Captures d'écran du site
 on:
   push:
     branches: [main]
-    paths: ['captures/**']
+    # captures.py aussi (21/12/2026) : un changement de traitement (miniatures 480 -> 960 px) refait
+    # les miniatures dès qu'il arrive sur main, sans attendre une nouvelle capture.
+    paths: ['captures/**', '.github/scripts/captures.py']
+  workflow_dispatch:    # relance à la main : onglet Actions -> « Captures d'écran du site » -> Run workflow
 
 permissions:
   contents: write

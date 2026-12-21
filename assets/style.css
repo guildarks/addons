@@ -115,11 +115,14 @@ p.secd{color:var(--t-mid);margin:0 0 20px}
 .ad .soon{position:absolute;top:12px;right:12px;font-size:11px;color:#1a1306;background:var(--t-mid);border-radius:7px;padding:1px 7px}
 /* carte avec capture : l'image en tête, sur toute la largeur ; la version passe en pastille sur l'image */
 .ad.has-shot{flex-wrap:wrap}
-.adimg{flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#101016;display:block}
+.adimg{position:relative;flex:0 0 100%;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#101016;display:block}
+.adimg img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.adimg .adbg{object-fit:cover;filter:blur(16px) brightness(.5) saturate(1.1);transform:scale(1.15)}
+.adimg .adfg{object-fit:contain}
 .ad.has-shot .ver{top:24px;right:24px;color:var(--t-hi);background:rgba(0,0,0,.62);border-radius:7px;padding:1px 8px}
 .ad.has-shot .soon{top:24px;right:24px}
 .ad.has-shot h3{padding-right:0}
-.ad.has-shot > div:not(.ico){flex:1;min-width:0}
+.ad.has-shot > div:not(.ico):not(.adimg){flex:1;min-width:0}
 .empty{text-align:center;color:var(--t-lo);padding:40px 0}
 .empty[hidden]{display:none}
 .err{margin:40px 0;padding:18px;border-radius:14px;border:1px solid rgba(230,107,77,.45);background:rgba(230,107,77,.08);color:var(--t)}
