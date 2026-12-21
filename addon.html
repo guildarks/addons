@@ -19,7 +19,12 @@
 </div></nav>
 
 <main id="p-addon"><div class="wrap" id="detail"></div></main>
-<div class="lb" id="lb"><img id="lbImg" alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lbCap">
+  <button class="lbx" id="lbClose" aria-label="Fermer">✕</button>
+  <button class="lbn prev" id="lbPrev" aria-label="Capture précédente">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lbn next" id="lbNext" aria-label="Capture suivante">›</button>
+</div>
 
 <footer><div class="wrap"><span>© 2026 GUILDARKS — <span data-i="rights">Tous droits réservés.</span></span><span data-i="foot">World of Warcraft est une marque de Blizzard Entertainment. Site non affilié à Blizzard.</span></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -113,6 +113,13 @@ p.secd{color:var(--t-mid);margin:0 0 20px}
 .tag.a{color:var(--accent);border-color:rgba(222,184,112,.3);background:var(--accent-soft)}
 .ad .ver{position:absolute;top:14px;right:14px;font:500 12px "Oswald TTG",sans-serif;color:var(--t-lo)}
 .ad .soon{position:absolute;top:12px;right:12px;font-size:11px;color:#1a1306;background:var(--t-mid);border-radius:7px;padding:1px 7px}
+/* carte avec capture : l'image en tête, sur toute la largeur ; la version passe en pastille sur l'image */
+.ad.has-shot{flex-wrap:wrap}
+.adimg{flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#101016;display:block}
+.ad.has-shot .ver{top:24px;right:24px;color:var(--t-hi);background:rgba(0,0,0,.62);border-radius:7px;padding:1px 8px}
+.ad.has-shot .soon{top:24px;right:24px}
+.ad.has-shot h3{padding-right:0}
+.ad.has-shot > div:not(.ico){flex:1;min-width:0}
 .empty{text-align:center;color:var(--t-lo);padding:40px 0}
 .empty[hidden]{display:none}
 .err{margin:40px 0;padding:18px;border-radius:14px;border:1px solid rgba(230,107,77,.45);background:rgba(230,107,77,.08);color:var(--t)}
@@ -173,8 +180,15 @@ code{font:13px Consolas,monospace;background:rgba(255,255,255,.07);border:1px so
 /* agrandissement, toast */
 .lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.8);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s}
 .lb.on{opacity:1;pointer-events:auto}
-.lb img{max-width:92vw;max-height:88vh;border-radius:16px;border:1px solid var(--line);transform:scale(.94);transition:transform .35s var(--spring)}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.lb img{max-width:86vw;max-height:82vh;border-radius:16px;border:1px solid var(--line);transform:scale(.94);transition:transform .35s var(--spring)}
 .lb.on img{transform:none}
+.lb figcaption{font-size:13.5px;color:var(--t);text-align:center}
+.lbn,.lbx{position:fixed;display:grid;place-items:center;border:1px solid var(--line);background:rgba(18,18,24,.85);color:var(--t-hi);cursor:pointer;transition:border-color .2s,color .2s}
+.lbn:hover,.lbx:hover{border-color:var(--accent);color:var(--accent)}
+.lbn{top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;font-size:30px;line-height:1}
+.lbn.prev{left:2vw}.lbn.next{right:2vw}.lbn[hidden]{display:none}
+.lbx{top:18px;right:18px;width:40px;height:40px;border-radius:12px;font-size:18px}
 .toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translate(-50%,30px);opacity:0;padding:11px 18px;border-radius:12px;background:rgba(18,18,24,.96);border:1px solid rgba(222,184,112,.45);color:var(--t-hi);box-shadow:0 14px 34px rgba(0,0,0,.5);transition:transform .4s var(--spring),opacity .3s;font-size:14px;pointer-events:none}
 .toast.on{transform:translate(-50%,0);opacity:1}
 

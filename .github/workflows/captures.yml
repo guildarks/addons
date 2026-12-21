@@ -1,0 +1,71 @@
+# Captures d'écran du site : déposer des images dans captures/<Addon>/ sur le site de GitHub
+# (« Add file » → « Upload files »). Ce workflow les vérifie, réduit celles de plus de 1920 px,
+# fabrique les miniatures et met à jour le champ « captures » de addons.json, puis commite sur main.
+# GitHub Pages remet alors le site à jour. Détail : docs/deploy.md du dossier guildarks-dist.
+#
+# Pas de boucle : un push fait avec GITHUB_TOKEN ne déclenche AUCUN workflow (règle de GitHub) ;
+# la condition sur l'acteur ci-dessous est une ceinture de plus.
+# Aucune action tierce (rien à épingler) ; Pillow est installé par pip avec version ET empreintes
+# fixées (.github/scripts/captures-requirements.txt). Seul secret : GITHUB_TOKEN, « contents: write ».
+# Même reprise que release.yml si main a bougé pendant le run (pas de « concurrency »).
+name: Captures d'écran du site
+
+on:
+  push:
+    branches: [main]
+    paths: ['captures/**']
+
+permissions:
+  contents: write
+
+jobs:
+  captures:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Récupérer main (git seul, sans action tierce)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: git clone --depth 1 --branch main "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+
+      - name: Installer Pillow (version et empreintes épinglées)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --disable-pip-version-check --no-deps \
+            --only-binary :all: --require-hashes -r repo/.github/scripts/captures-requirements.txt
+
+      - name: Traiter les captures, mettre à jour addons.json et le committer sur main
+        working-directory: repo
+        env:
+          RESUME: ${{ runner.temp }}/resume.md
+          COMMIT_MSG: ${{ runner.temp }}/message.txt
+          REFUS: ${{ runner.temp }}/refus
+        run: |
+          git config user.name "GUILDARKS"
+          git config user.email "230199296+guildarks@users.noreply.github.com"
+          fin() {
+            cat "$RESUME" >> "$GITHUB_STEP_SUMMARY"
+            # Des fichiers refusés : run ROUGE pour qu'on le voie, même si le reste est publié.
+            if [ -e "$REFUS" ]; then exit 1; fi
+            exit 0
+          }
+          for i in 1 2 3 4 5; do
+            if [ "$i" -gt 1 ]; then
+              sleep $((i * 4))
+              git fetch -q --depth 1 origin main
+              git reset -q --hard origin/main
+            fi
+            rm -f "$REFUS"
+            # Arrêt de sécurité (code 2) ou panne : rien n'est commité, la raison va dans le résumé.
+            if ! "$RUNNER_TEMP/venv/bin/python" .github/scripts/captures.py .; then
+              cat "$RESUME" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null
+              exit 1
+            fi
+            git add -A captures addons.json
+            if git diff --cached --quiet; then fin; fi
+            git commit -q -F "$COMMIT_MSG"
+            if git push -q origin HEAD:main; then fin; fi
+          done
+          echo "❌ **Push impossible après 5 essais** : le site n'a pas changé. Relance ce run (« Re-run all jobs »)." >> "$GITHUB_STEP_SUMMARY"
+          exit 1

@@ -70,6 +70,7 @@ const T = {
   foot: ['World of Warcraft est une marque de Blizzard Entertainment. Site non affilié à Blizzard.', 'World of Warcraft is a trademark of Blizzard Entertainment. This site is not affiliated with Blizzard.'],
   back: ['Tous les addons', 'All addons'], dl: ['Télécharger', 'Download'], soon: ['Bientôt', 'Soon'],
   tab_desc: ['Description', 'Description'], tab_shots: ['Captures', 'Screenshots'], tab_rel: ['Versions', 'Releases'], tab_inst: ['Installation', 'Install'],
+  shot: ['Capture', 'Screenshot'], lbPrev: ['Capture précédente', 'Previous screenshot'], lbNext: ['Capture suivante', 'Next screenshot'], lbClose: ['Fermer', 'Close'],
   info: ['Infos', 'Info'], ver: ['Version', 'Version'], upd: ['Mise à jour', 'Updated'], game: ['Jeu', 'Game'], langs: ['Langues', 'Languages'],
   size: ['Taille', 'Size'], lic: ['Licence', 'License'], latest: ['Dernière', 'Latest'],
   cmds: ['Commandes', 'Commands'], dlstart: ['Téléchargement de', 'Downloading'], cat_all: ['Tout', 'All'],
@@ -88,6 +89,12 @@ const P = o => (o == null ? '' : typeof o === 'string' || Array.isArray(o) ? o :
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /* Seulement https:// ou un chemin relatif sans « : » ni « / » ou « \ » en tête (pas de javascript:, data:, //autre-site…). */
 const safeUrl = u => { u = String(u || '').trim(); return /^https:\/\//i.test(u) || (u && !u.includes(':') && !/^[\\/]/.test(u)) ? u : '#'; };
+/* Image : chemin relatif encodé morceau par morceau (espaces, accents dans un nom de capture). */
+const imgUrl = u => { const s = safeUrl(u); return s === '#' || /^https:/i.test(s) ? s : s.split('/').map(encodeURIComponent).join('/'); };
+/* Captures d'un addon (champ « captures », rempli par l'Action captures.yml) : miniature, sinon l'image. */
+const shotsOf = a => (Array.isArray(a.captures) ? a.captures.filter(s => s && s.src && safeUrl(s.src) !== '#') : []);
+const miniOf = s => imgUrl(s.mini && safeUrl(s.mini) !== '#' ? s.mini : s.src);
+const dimAttr = s => (Number.isInteger(s.largeur) && Number.isInteger(s.hauteur) && s.largeur > 0 && s.hauteur > 0 ? ` width="${s.largeur}" height="${s.hauteur}"` : '');
 
 /* ---------- icônes dessinées (clé « icône » du manifeste) ---------- */
 const G = {
@@ -146,7 +153,8 @@ const ficheUrl = a => 'addon.html?id=' + encodeURIComponent(a.id);
 
 function card(a) {
   const v = published(a) ? `<span class="ver">v${esc(a.latest.version)}</span>` : `<span class="soon">${t('soon')}</span>`;
-  return `<a class="ad" href="${ficheUrl(a)}" data-id="${esc(a.id)}">${ico(a)}
+  const s = shotsOf(a)[0];   // première capture = image de la carte
+  return `<a class="ad${s ? ' has-shot' : ''}" href="${ficheUrl(a)}" data-id="${esc(a.id)}">${s ? `<img class="adimg" loading="lazy" decoding="async" alt="" src="${esc(miniOf(s))}">` : ''}${ico(a)}
   <div><h3>${esc(a.nom || a.id)}</h3><p>${esc(P(a['résumé']))}</p><div class="tags"><span class="tag a">${catLabel(a['catégorie'])}</span>${gameTags((a.latest || {}).jeux)}${Array.isArray(a.langues) && a.langues.length ? `<span class="tag">${langText(a)}</span>` : ''}</div></div>${v}</a>`;
 }
 
@@ -236,7 +244,8 @@ function renderAddon() {
   const zip = pub ? `${a.id}-${lt.version}.zip` : '';
   const feats = Array.isArray(P(a.fonctions)) ? P(a.fonctions) : [];
   const cmds = Array.isArray(a.commandes) ? a.commandes : [];
-  const shots = Array.isArray(a.captures) ? a.captures.filter(s => s && s.src) : [];
+  const shots = shotsOf(a);
+  LB.list = shots.map((s, i) => ({ src: imgUrl(s.src), leg: P(s['légende']) || '', cap: P(s['légende']) || (t('shot') + ' ' + (i + 1)) }));
   const rels = (pub ? [lt] : []).concat(Array.isArray(a.history) ? a.history : []).filter(r => r && r.version);
   if ((tab === 'shots' && !shots.length) || (!pub && (tab === 'rel' || tab === 'inst'))) tab = 'desc';
   const tabBtn = (k, label) => `<button class="${tab === k ? 'on' : ''}" data-t="${k}" role="tab" aria-selected="${tab === k}">${t(label)}</button>`;
@@ -251,7 +260,7 @@ function renderAddon() {
    <div class="tp${tab === 'desc' ? ' on' : ''}" id="tp-desc"><p style="font-size:16px;color:var(--t);margin-top:0">${esc(P(a['résumé']))}</p>
      <div class="feat">${feats.map(f => `<div><i>${esc(f.emoji || '•')}</i><span><b>${esc(f.titre)}</b><small>${esc(f.texte)}</small></span></div>`).join('') || `<div><i>🛠️</i><span>${t('wip')}</span></div>`}</div>
      ${cmds.length ? `<h4 class="oz h4">${t('cmds').toUpperCase()}</h4><div class="rel">${cmds.map(c => `<div class="row cmd"><code>${esc(c.commande)}</code><span style="color:var(--t-mid)">${esc(P(c))}</span></div>`).join('')}</div>` : ''}</div>
-   ${shots.length ? `<div class="tp${tab === 'shots' ? ' on' : ''}" id="tp-shots"><div class="shots">${shots.map((s, i) => `<button class="shot" data-src="${esc(safeUrl(s.src))}"><img loading="lazy" alt="${esc(P(s['légende']))}" src="${esc(safeUrl(s.src))}"><span>${esc(P(s['légende']) || (t('tab_shots') + ' ' + (i + 1)))}</span></button>`).join('')}</div></div>` : ''}
+   ${shots.length ? `<div class="tp${tab === 'shots' ? ' on' : ''}" id="tp-shots"><div class="shots">${shots.map((s, i) => `<button class="shot" data-n="${i}" aria-label="${esc(LB.list[i].cap)}"><img loading="lazy" decoding="async" alt=""${dimAttr(s)} src="${esc(miniOf(s))}">${P(s['légende']) ? `<span>${esc(P(s['légende']))}</span>` : ''}</button>`).join('')}</div></div>` : ''}
    <div class="tp${tab === 'rel' ? ' on' : ''}" id="tp-rel"><div class="rel">${rels.map((r, i) => `<div class="row"><div><b>v${esc(r.version)}</b> ${i === 0 && pub ? `<span class="tag g" style="margin-left:6px">${t('latest')}</span>` : ''}<small>${fmtDate(r.date, true)} · ${fmtSize(r.taille)}</small><ul>${news(r)}</ul></div><span class="tags">${gameTags(r.jeux)}</span><a class="mini" href="${esc(safeUrl(r.url))}" download data-name="${esc(a.id + '-' + r.version + '.zip')}">⬇ zip</a></div>`).join('') || `<div class="row">—</div>`}</div></div>
    <div class="tp${tab === 'inst' ? ' on' : ''}" id="tp-inst"><p style="margin-top:0">${t('instShort')}</p><p><a href="install.html" style="color:var(--accent)">${t('fullGuide')} →</a></p></div>
   </div>
@@ -265,6 +274,32 @@ function renderAddon() {
   requestAnimationFrame(moveInk);
 }
 function moveInk() { const b = $('#tabs .on'), ink = $('#ink'); if (!b || !ink) return; ink.style.left = b.offsetLeft + 'px'; ink.style.width = b.offsetWidth + 'px'; }
+
+/* ---------- galerie : grande image, flèches ← →, Échap ---------- */
+const LB = { list: [], i: 0, back: null };
+function lbShow() {
+  const it = LB.list[LB.i]; if (!it) return;
+  const img = $('#lbImg');
+  img.src = it.src; img.alt = it.cap;
+  // Légende écrite, sinon seulement la position (« 2 / 5 ») : pas de « Capture 2 — 2 / 5 ».
+  const pos = LB.list.length > 1 ? `${LB.i + 1} / ${LB.list.length}` : '';
+  $('#lbCap').textContent = it.leg ? it.leg + (pos ? ' — ' + pos : '') : pos;
+  $$('#lb .lbn').forEach(b => { b.hidden = LB.list.length < 2; });
+  // Les voisines sont chargées d'avance : la flèche affiche tout de suite.
+  [1, -1].forEach(d => { const n = LB.list[(LB.i + d + LB.list.length) % LB.list.length]; if (n) new Image().src = n.src; });
+}
+function lbOpen(i) {
+  if (!LB.list.length || !$('#lb')) return;
+  LB.i = Math.min(Math.max(i, 0), LB.list.length - 1); LB.back = document.activeElement;
+  $('#lbPrev').setAttribute('aria-label', t('lbPrev')); $('#lbNext').setAttribute('aria-label', t('lbNext')); $('#lbClose').setAttribute('aria-label', t('lbClose'));
+  lbShow(); $('#lb').classList.add('on'); $('#lb').setAttribute('aria-hidden', 'false'); $('#lbClose').focus();
+}
+function lbClose() {
+  const lb = $('#lb'); if (!lb || !lb.classList.contains('on')) return;
+  lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true');
+  if (LB.back && LB.back.focus) LB.back.focus();
+}
+const lbGo = d => { LB.i = (LB.i + d + LB.list.length) % LB.list.length; lbShow(); };
 
 /* ---------- interactions communes ---------- */
 let tt;
@@ -280,8 +315,10 @@ document.addEventListener('click', e => {
   const ch = e.target.closest('#cats .chip');
   if (ch) { cat = ch.dataset.c; $$('#cats .chip').forEach(x => { x.classList.toggle('on', x === ch); x.setAttribute('aria-pressed', x === ch); }); filter(); }
   const s = e.target.closest('.shot');
-  if (s) { $('#lbImg').src = s.dataset.src; $('#lb').classList.add('on'); return; }
-  if (e.target.closest('#lb')) $('#lb').classList.remove('on');
+  if (s) { lbOpen(+s.dataset.n || 0); return; }
+  if (e.target.closest('#lbPrev')) { lbGo(-1); return; }
+  if (e.target.closest('#lbNext')) { lbGo(1); return; }
+  if (e.target.closest('#lb') && !e.target.closest('#lbImg')) { lbClose(); return; }
   const d = e.target.closest('a[download][data-name]');
   if (d) toast(`⬇ ${t('dlstart')} <b style="color:var(--accent)">${esc(d.dataset.name)}</b>…`);
   const c = e.target.closest('[data-copy]');
@@ -292,7 +329,17 @@ document.addEventListener('click', e => {
     try { navigator.clipboard.writeText(txt).then(ok, ko); } catch (_) { ko(); }
   }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { const lb = $('#lb'); if (lb) lb.classList.remove('on'); } });
+document.addEventListener('keydown', e => {
+  const lb = $('#lb'); if (!lb || !lb.classList.contains('on')) return;
+  if (e.key === 'Escape') lbClose();
+  else if (e.key === 'ArrowLeft' && LB.list.length > 1) { e.preventDefault(); lbGo(-1); }
+  else if (e.key === 'ArrowRight' && LB.list.length > 1) { e.preventDefault(); lbGo(1); }
+  else if (e.key === 'Tab') {   // le focus reste dans la visionneuse (fenêtre modale)
+    const f = $$('#lb button:not([hidden])'); if (!f.length) return;
+    const i = f.indexOf(document.activeElement);
+    e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }
+});
 addEventListener('resize', moveInk);
 $('#burger').onclick = () => { const l = $('#links'); l.classList.toggle('open'); $('#burger').setAttribute('aria-expanded', l.classList.contains('open')); };
 $$('#links a').forEach(a => a.classList.toggle('on', a.dataset.r === (PAGE === 'addon' ? 'addons' : PAGE)));
