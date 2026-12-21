@@ -1288,7 +1288,6 @@
     {
       "id": "TTG_Plaques",
       "nom": "TTG_Plaques",
-      "status": "soon",
       "résumé": {
         "fr": "Plaques de nom modernes, lisibles en combat : vie, incantations, auras, menace et objectifs de quête, avec une page d'options et son aperçu cliquable.",
         "en": "Modern nameplates, readable in combat: health, casts, auras, threat and quest objectives, with an options page and its clickable preview."
@@ -1414,7 +1413,25 @@
         }
       ],
       "captures": [],
-      "latest": null,
+      "latest": {
+        "version": "0.26.0",
+        "date": "2026-12-21",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_Plaques-0.26.0/TTG_Plaques-0.26.0.zip",
+        "sha256": "43dca40b72c21bd587f183698212d0749eb16710684f1e9c0605b87549f282d0",
+        "taille": 192439,
+        "jeux": [
+          "retail",
+          "forever"
+        ],
+        "nouveautés": {
+          "fr": [
+            "Première version publique : plaques de nom modernes, lisibles en combat (vie, absorption, exécution, incantations, auras, cible, focus, marques, menace, objectifs de quête, amicaux). Page d'options avec aperçu cliquable (/ttgpq, menu des addons, Échap > Options > Add-ons), profil à partager par un code. Addon autonome, en français et en anglais (/ttgpq lang). Retail et WoW Forever."
+          ],
+          "en": [
+            "First public release: modern nameplates, readable in combat (health, absorbs, execute, casts, auras, target, focus, raid marks, threat, quest objectives, friendly plates). Options page with a clickable preview (/ttgpq, addons menu, Esc > Options > AddOns), profile sharing by code. Standalone addon, in French and English (/ttgpq lang). Retail and WoW Forever."
+          ]
+        }
+      },
       "history": []
     },
     {
