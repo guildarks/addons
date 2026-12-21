@@ -292,25 +292,44 @@
         }
       ],
       "latest": {
-        "version": "1.61.3",
+        "version": "1.62.0",
         "date": "2026-12-21",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_Chat-1.61.3/TTG_Chat-1.61.3.zip",
-        "sha256": "80b2d5352b2d4539d27dc18a2112bb5a1d33339d94bd182be275722e7790d3d7",
-        "taille": 427798,
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_Chat-1.62.0/TTG_Chat-1.62.0.zip",
+        "sha256": "955781cd73621cdd5ed9043b11da950ae270e31ab1be91e35133ea286b2c97df",
+        "taille": 429421,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "Correction : l'addon ne se chargeait plus quand une police manquait ou était refusée (WoW Forever, zip public) — erreur « Font not set »."
+            "Nouveau : page dans Échap > Options > Add-ons, avec un bouton qui ouvre les réglages de l'addon."
           ],
           "en": [
-            "Fix: the addon no longer loaded when a font was missing or refused (WoW Forever, public zip) — \"Font not set\" error."
+            "New: a page in Esc > Options > AddOns, with a button that opens the addon's settings."
           ]
         }
       },
       "history": [
+        {
+          "version": "1.61.3",
+          "date": "2026-12-21",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_Chat-1.61.3/TTG_Chat-1.61.3.zip",
+          "sha256": "80b2d5352b2d4539d27dc18a2112bb5a1d33339d94bd182be275722e7790d3d7",
+          "taille": 427798,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "Correction : l'addon ne se chargeait plus quand une police manquait ou était refusée (WoW Forever, zip public) — erreur « Font not set »."
+            ],
+            "en": [
+              "Fix: the addon no longer loaded when a font was missing or refused (WoW Forever, public zip) — \"Font not set\" error."
+            ]
+          }
+        },
         {
           "version": "1.61.2",
           "date": "2026-12-21",
