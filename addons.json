@@ -596,6 +596,13 @@
           "largeur": 823,
           "hauteur": 652,
           "empreinte": "f6e26ca4040b6cc3"
+        },
+        {
+          "src": "captures/TTG_ActionBars/carte.png",
+          "mini": "captures/TTG_ActionBars/miniatures/carte.png.webp",
+          "largeur": 960,
+          "hauteur": 540,
+          "empreinte": "b5f87cf87f28240a"
         }
       ],
       "latest": {
