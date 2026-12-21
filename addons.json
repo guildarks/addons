@@ -1101,7 +1101,6 @@
     {
       "id": "TTG_Compagnon",
       "nom": "TTG_Compagnon",
-      "status": "soon",
       "résumé": {
         "fr": "Un petit compagnon qui t'accompagne : niveaux, sorts à apprendre, munitions, combat.",
         "en": "A little companion: level ups, spells to learn, ammo, combat."
@@ -1116,7 +1115,25 @@
       },
       "commandes": [],
       "captures": [],
-      "latest": null,
+      "latest": {
+        "version": "0.15.0",
+        "date": "2026-12-21",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_Compagnon-0.15.0/TTG_Compagnon-0.15.0.zip",
+        "sha256": "62e63ae0df7274beeed86136e250d1b7d944aeb4536b2b476f76a0f510b8920b",
+        "taille": 459480,
+        "jeux": [
+          "retail",
+          "forever"
+        ],
+        "nouveautés": {
+          "fr": [
+            "Première version publique, pour WoW Forever : à chaque niveau, les sorts à apprendre chez ton maître de classe (et où il est), les métiers prêts pour le rang suivant et les munitions qui baissent. Addon autonome, en français et en anglais (/ttgcomp lang)."
+          ],
+          "en": [
+            "First public release, for WoW Forever: at each level-up, the spells to learn from your class trainer (and where they are), professions ready for the next rank and ammo running low. Standalone addon, in French and English (/ttgcomp lang)."
+          ]
+        }
+      },
       "history": []
     },
     {
