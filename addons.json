@@ -1220,7 +1220,50 @@
           "en": "Addon language."
         }
       ],
-      "captures": [],
+      "captures": [
+        {
+          "src": "captures/TTG_Compagnon/01-compagnon.png",
+          "mini": "captures/TTG_Compagnon/miniatures/01-compagnon.png.webp",
+          "largeur": 284,
+          "hauteur": 204,
+          "empreinte": "ee0cd95d54f54be2"
+        },
+        {
+          "src": "captures/TTG_Compagnon/02-options.png",
+          "mini": "captures/TTG_Compagnon/miniatures/02-options.png.webp",
+          "largeur": 787,
+          "hauteur": 514,
+          "empreinte": "319f65aaa5720588"
+        },
+        {
+          "src": "captures/TTG_Compagnon/03-options-carte.png",
+          "mini": "captures/TTG_Compagnon/miniatures/03-options-carte.png.webp",
+          "largeur": 784,
+          "hauteur": 473,
+          "empreinte": "112a5185cef99b31"
+        },
+        {
+          "src": "captures/TTG_Compagnon/04-options-essais.png",
+          "mini": "captures/TTG_Compagnon/miniatures/04-options-essais.png.webp",
+          "largeur": 782,
+          "hauteur": 547,
+          "empreinte": "2eb632d0cf782e2a"
+        },
+        {
+          "src": "captures/TTG_Compagnon/05-options-munitions.png",
+          "mini": "captures/TTG_Compagnon/miniatures/05-options-munitions.png.webp",
+          "largeur": 785,
+          "hauteur": 353,
+          "empreinte": "9f3139aa5e83f12f"
+        },
+        {
+          "src": "captures/TTG_Compagnon/carte.png",
+          "mini": "captures/TTG_Compagnon/miniatures/carte.png.webp",
+          "largeur": 821,
+          "hauteur": 514,
+          "empreinte": "8c5ca8f6822fb2b4"
+        }
+      ],
       "latest": {
         "version": "0.15.0",
         "date": "2026-12-21",
