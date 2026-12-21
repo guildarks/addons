@@ -201,7 +201,7 @@ function renderHome() {
   $('#stN').textContent = addons().length;
   $('#stL').textContent = countLabel(addons().length, list.length);
   $('#kick').innerHTML = list.length ? `<i></i><span>${t('kick_new')} ${esc(list[0].nom || list[0].id)} ${esc(list[0].latest.version)}</span>` : '';
-  $('#featGrid').innerHTML = list.slice(0, 4).map(card).join('');
+  $('#featGrid').innerHTML = list.concat(soon).slice(0, 6).map(card).join('');
   // Toujours 3 cartes : les publiés d'abord (les plus récents), complétés par des « à venir ».
   $('#heroart').innerHTML = list.concat(soon).slice(0, 3).map((a, i) => { const pub = published(a); return `<div class="card c${i + 1}"><div style="display:flex;gap:10px;align-items:center">${ico(a)}<div><b class="oz" style="color:var(--t-hi);font-weight:500">${esc(a.nom || a.id)}</b><div style="font-size:12px;color:var(--t-lo)">${pub ? 'v' + esc(a.latest.version) : t('soon')}</div></div></div><div class="bar"><i style="width:${pub ? 60 + i * 12 : 18 + i * 8}%"></i></div><div class="bar2"></div></div>`; }).join('');
 }
