@@ -1290,18 +1290,129 @@
       "nom": "TTG_Plaques",
       "status": "soon",
       "résumé": {
-        "fr": "Plaques de nom modernes, lisibles en combat.",
-        "en": "Modern nameplates, readable in combat."
+        "fr": "Plaques de nom modernes, lisibles en combat : vie, incantations, auras, menace et objectifs de quête, avec une page d'options et son aperçu cliquable.",
+        "en": "Modern nameplates, readable in combat: health, casts, auras, threat and quest objectives, with an options page and its clickable preview."
       },
       "catégorie": "combat",
       "couleur": "#c07aff",
       "icône": "plate",
-      "langues": [],
+      "langues": [
+        "fr",
+        "en"
+      ],
       "fonctions": {
-        "fr": [],
-        "en": []
+        "fr": [
+          {
+            "emoji": "❤️",
+            "titre": "Vie et absorption",
+            "texte": "Barre de vie, texte au choix, boucliers d'absorption et seuil d'exécution."
+          },
+          {
+            "emoji": "⚡",
+            "titre": "Incantations",
+            "texte": "Barre d'incantation avec nom du sort, cible et sorts à interrompre bien visibles."
+          },
+          {
+            "emoji": "✨",
+            "titre": "Auras",
+            "texte": "Tes affaiblissements et les effets importants des ennemis, triés et lisibles."
+          },
+          {
+            "emoji": "🎯",
+            "titre": "Cible, focus et marques",
+            "texte": "Ta cible et ton focus ressortent ; marques de raid et menace d'un coup d'œil."
+          },
+          {
+            "emoji": "📜",
+            "titre": "Objectifs de quête",
+            "texte": "Les ennemis utiles à tes quêtes sont signalés sur leur plaque."
+          },
+          {
+            "emoji": "👥",
+            "titre": "Amicaux et comportement",
+            "texte": "Noms des alliés, distances et empilement des plaques réglables."
+          },
+          {
+            "emoji": "🖱️",
+            "titre": "Aperçu cliquable",
+            "texte": "Clique sur une partie de l'aperçu pour aller droit à son réglage ; profil à partager par un code."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "Français et anglais",
+            "texte": "Autonome : aucun autre addon requis. Retail et WoW Forever."
+          }
+        ],
+        "en": [
+          {
+            "emoji": "❤️",
+            "titre": "Health and absorbs",
+            "texte": "Health bar, text of your choice, absorb shields and execute threshold."
+          },
+          {
+            "emoji": "⚡",
+            "titre": "Casts",
+            "texte": "Cast bar with spell name, target, and interruptible spells that stand out."
+          },
+          {
+            "emoji": "✨",
+            "titre": "Auras",
+            "texte": "Your debuffs and the enemies' important effects, sorted and readable."
+          },
+          {
+            "emoji": "🎯",
+            "titre": "Target, focus and marks",
+            "texte": "Your target and focus stand out; raid marks and threat at a glance."
+          },
+          {
+            "emoji": "📜",
+            "titre": "Quest objectives",
+            "texte": "Enemies you need for your quests are flagged on their plate."
+          },
+          {
+            "emoji": "👥",
+            "titre": "Friendly plates and behavior",
+            "texte": "Friendly names, distances and plate stacking, all adjustable."
+          },
+          {
+            "emoji": "🖱️",
+            "titre": "Clickable preview",
+            "texte": "Click any part of the preview to jump to its setting; share your profile with a code."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "French and English",
+            "texte": "Standalone: no other addon required. Retail and WoW Forever."
+          }
+        ]
       },
-      "commandes": [],
+      "commandes": [
+        {
+          "commande": "/ttgpq options",
+          "fr": "La page d'options (aussi dans le menu des addons et Échap > Options > Add-ons).",
+          "en": "The options page (also in the addons menu and Esc > Options > AddOns)."
+        },
+        {
+          "commande": "/ttgpq set <clé> <valeur>",
+          "fr": "Change un réglage (ex. /ttgpq set hpText both).",
+          "en": "Changes a setting (e.g. /ttgpq set hpText both)."
+        },
+        {
+          "commande": "/ttgpq liste",
+          "fr": "Réglages et valeurs actuelles.",
+          "en": "Current settings and values (/ttgpq list)."
+        },
+        {
+          "commande": "/ttgpq reset",
+          "fr": "Remet le profil aux valeurs par défaut.",
+          "en": "Resets the profile to defaults."
+        },
+        {
+          "commande": "/ttgpq lang fr|en|auto",
+          "fr": "Langue de l'addon.",
+          "en": "Addon language."
+        }
+      ],
       "captures": [],
       "latest": null,
       "history": []
