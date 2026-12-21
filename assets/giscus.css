@@ -1,0 +1,19 @@
+/* Thème giscus GUILDARKS : le thème sombre transparent de giscus, en or sur noir (palette du site). */
+@import url("https://giscus.app/themes/transparent_dark.css");
+main{
+  --color-accent-fg:#DEB870;
+  --color-accent-emphasis:#AD853D;
+  --color-accent-muted:rgba(222,184,112,.4);
+  --color-accent-subtle:rgba(222,184,112,.14);
+  --color-btn-primary-text:#0b0b0e;
+  --color-btn-primary-bg:#DEB870;
+  --color-btn-primary-border:rgba(222,184,112,.6);
+  --color-btn-primary-hover-bg:#F0D99E;
+  --color-btn-primary-hover-border:#F0D99E;
+  --color-btn-primary-selected-bg:#AD853D;
+  --color-btn-primary-disabled-text:rgba(11,11,14,.6);
+  --color-btn-primary-disabled-bg:rgba(222,184,112,.45);
+  --color-canvas-subtle:rgba(255,255,255,.03);
+  --color-border-default:rgba(255,255,255,.09);
+  --color-border-muted:rgba(255,255,255,.07);
+}

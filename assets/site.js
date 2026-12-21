@@ -27,6 +27,7 @@ const T = {
   w1t: ['Prends seulement ce qu\'il te faut', 'Take only what you need'], w1d: ['Chaque addon est autonome. Pas de gros pack obligatoire.', 'Every addon is standalone. No big mandatory pack.'],
   w2t: ['Léger et sans taint', 'Light and taint-free'], w2d: ['Pensés pour le combat : aucune action bloquée, peu de mémoire.', 'Built for combat: no blocked actions, low memory.'],
   w3t: ['Fichiers vérifiables', 'Verifiable files'], w3d: ['Chaque zip est publié sur GitHub avec son empreinte SHA-256.', 'Every zip is published on GitHub with its SHA-256 fingerprint.'],
+  cmT: ['Commentaires', 'Comments'], cmD: ['Un souci, une idée, une question ? Écris-le ici (il faut un compte GitHub, gratuit). Pour un bug, donne ta version de l’addon et du jeu (Retail ou Forever).', 'A problem, an idea, a question? Write it here (a free GitHub account is needed). For a bug, give your addon version and your game (Retail or Forever).'],
   feat: ['À la une', 'Featured'], featd: ['Les derniers addons mis à jour.', 'The latest updated addons.'],
   all: ['Tous les addons', 'All addons'], alld: ['Clique sur un addon pour voir sa fiche et le télécharger.', 'Click an addon to see its page and download it.'],
   ph: ['Rechercher un addon…', 'Search an addon…'], none: ['Aucun addon ne correspond.', 'No addon matches.'],
@@ -283,6 +284,25 @@ function renderAddon() {
    ${pub ? `<div class="box"><h4>GitHub</h4><a class="mini" href="${REPO}/releases/tag/${encodeURIComponent(relTag)}" rel="noopener">↗ ${t('relPage')}</a></div>` : ''}
   </aside></div>`;
   requestAnimationFrame(moveInk);
+  mountComments(a);
+}
+
+/* ---------- commentaires : giscus, une Discussion GitHub par addon (clé = id) ---------- */
+/* Chargé UNE fois par page ; au changement de langue, on prévient l'iframe au lieu de la recréer. */
+const GISCUS = { repo: 'guildarks/addons', 'repo-id': 'R_kgDOWa3cAw', category: 'Announcements', 'category-id': 'DIC_kwDOWa3cA84DOAwo' };
+function mountComments(a) {
+  const box = $('#comments'); if (!box) return;
+  box.hidden = false;
+  const fr = box.querySelector('iframe.giscus-frame');
+  if (fr) { fr.contentWindow.postMessage({ giscus: { setConfig: { lang: L } } }, 'https://giscus.app'); return; }
+  if (box.querySelector('script[data-repo]')) return;
+  // Thème doré servi par le site (CORS ouvert sur GitHub Pages) ; en local (file://), thème sombre de giscus.
+  const theme = location.protocol === 'https:' ? new URL('assets/giscus.css', location.href).href : 'transparent_dark';
+  const s = document.createElement('script');
+  s.src = 'https://giscus.app/client.js'; s.async = true; s.crossOrigin = 'anonymous';
+  Object.entries(Object.assign({}, GISCUS, { mapping: 'specific', term: a.id, strict: '1', 'reactions-enabled': '1',
+    'emit-metadata': '0', 'input-position': 'top', theme, lang: L, loading: 'lazy' })).forEach(([k, v]) => s.setAttribute('data-' + k, v));
+  box.appendChild(s);
 }
 function moveInk() { const b = $('#tabs .on'), ink = $('#ink'); if (!b || !ink) return; ink.style.left = b.offsetLeft + 'px'; ink.style.width = b.offsetWidth + 'px'; }
 

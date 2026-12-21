@@ -201,3 +201,5 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 @media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px}.heroart{display:none}.hero h1{font-size:40px}.cols{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:1fr}.feat,.shots{grid-template-columns:1fr}}
 @media (max-width:700px){.links{display:none}.links.open{display:flex;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:rgba(11,11,14,.97);padding:10px 20px;border-bottom:1px solid var(--line)}.burger{display:block}.gh{display:none}.grid{grid-template-columns:minmax(0,1fr)}.dl{margin-left:0;align-items:flex-start}.rel .row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+#comments{padding-bottom:40px}
+#comments .giscus{min-height:120px}
