@@ -1412,7 +1412,22 @@
           "en": "Addon language."
         }
       ],
-      "captures": [],
+      "captures": [
+        {
+          "src": "captures/TTG_Plaques/01-options.png",
+          "mini": "captures/TTG_Plaques/miniatures/01-options.png.webp",
+          "largeur": 822,
+          "hauteur": 595,
+          "empreinte": "62a5ee1c7f2e869b"
+        },
+        {
+          "src": "captures/TTG_Plaques/02-plaque.png",
+          "mini": "captures/TTG_Plaques/miniatures/02-plaque.png.webp",
+          "largeur": 365,
+          "hauteur": 128,
+          "empreinte": "1533b6315c874398"
+        }
+      ],
       "latest": {
         "version": "0.26.0",
         "date": "2026-12-21",
