@@ -130,7 +130,71 @@
           "en": "language (fr / en)"
         }
       ],
-      "captures": [],
+      "captures": [
+        {
+          "src": "captures/TTG_Bags/10.png",
+          "mini": "captures/TTG_Bags/miniatures/10.png.webp",
+          "largeur": 801,
+          "hauteur": 653,
+          "empreinte": "34f77af602c0f900"
+        },
+        {
+          "src": "captures/TTG_Bags/11.png",
+          "mini": "captures/TTG_Bags/miniatures/11.png.webp",
+          "largeur": 1684,
+          "hauteur": 638,
+          "empreinte": "2a589bc207cf00c0"
+        },
+        {
+          "src": "captures/TTG_Bags/12.png",
+          "mini": "captures/TTG_Bags/miniatures/12.png.webp",
+          "largeur": 812,
+          "hauteur": 615,
+          "empreinte": "95f8eadcf6146549"
+        },
+        {
+          "src": "captures/TTG_Bags/13.png",
+          "mini": "captures/TTG_Bags/miniatures/13.png.webp",
+          "largeur": 770,
+          "hauteur": 503,
+          "empreinte": "0b6abfee34bdf0ad"
+        },
+        {
+          "src": "captures/TTG_Bags/14.png",
+          "mini": "captures/TTG_Bags/miniatures/14.png.webp",
+          "largeur": 776,
+          "hauteur": 502,
+          "empreinte": "7baffda2c88becbe"
+        },
+        {
+          "src": "captures/TTG_Bags/15.png",
+          "mini": "captures/TTG_Bags/miniatures/15.png.webp",
+          "largeur": 772,
+          "hauteur": 534,
+          "empreinte": "efcacd6e0623ccd6"
+        },
+        {
+          "src": "captures/TTG_Bags/16.png",
+          "mini": "captures/TTG_Bags/miniatures/16.png.webp",
+          "largeur": 813,
+          "hauteur": 564,
+          "empreinte": "42a13caec3ebe8ef"
+        },
+        {
+          "src": "captures/TTG_Bags/17.png",
+          "mini": "captures/TTG_Bags/miniatures/17.png.webp",
+          "largeur": 819,
+          "hauteur": 615,
+          "empreinte": "c4da23ceeccceccb"
+        },
+        {
+          "src": "captures/TTG_Bags/18.png",
+          "mini": "captures/TTG_Bags/miniatures/18.png.webp",
+          "largeur": 800,
+          "hauteur": 609,
+          "empreinte": "3242471297458bfe"
+        }
+      ],
       "latest": {
         "version": "2.38.1",
         "date": "2026-12-18",
