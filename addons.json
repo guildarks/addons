@@ -199,7 +199,6 @@
     {
       "id": "TTG_InfoBar",
       "nom": "TTG_InfoBar",
-      "status": "soon",
       "résumé": {
         "fr": "Une barre d'infos en bas de l'écran : micro-menu, métiers, heure, IPS, or, pierre de foyer.",
         "en": "An info bar at the bottom: micro menu, professions, clock, FPS, gold, hearthstone."
@@ -214,7 +213,41 @@
       },
       "commandes": [],
       "captures": [],
-      "latest": null,
+      "latest": {
+        "version": "0.18.0",
+        "date": "2026-12-21",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_InfoBar-0.18.0/TTG_InfoBar-0.18.0.zip",
+        "sha256": "38e176a624290ce936698452d6408adbbbb4cc79569286fcd08fe55219879a53",
+        "taille": 405768,
+        "jeux": [
+          "retail",
+          "forever"
+        ],
+        "nouveautés": {
+          "fr": [
+            "Première version publiée sur le site GUILDARKS.",
+            "Nouveau look : fond en verre sombre, liseré doré, barre pleine largeur ou dock flottant, hauteur normale ou compacte.",
+            "En combat, la barre s'atténue avec un liseré rouge ; survole un module pour la rendre nette.",
+            "Nouvelles infobulles modernes pour tous les modules.",
+            "Micro-menu : icônes qui montent et deviennent dorées au survol, pastille quand il reste des points de talent.",
+            "Métiers : anneau de progression, valeur au survol, « +X » animé quand tu gagnes des points.",
+            "Horloge : date et temps avant le reset au survol.",
+            "Or : pièces or, argent et cuivre, compteur qui défile et « +X pa » quand tu en gagnes.",
+            "Français / anglais au choix dans les options. Fonctionne seul."
+          ],
+          "en": [
+            "First release on the GUILDARKS site.",
+            "New look: dark glass background, gold line, full-width bar or floating dock, normal or compact height.",
+            "In combat, the bar dims with a red line; hover a module to make it sharp again.",
+            "New modern tooltips for every module.",
+            "Micro menu: icons lift and turn gold on hover, badge when you have talent points to spend.",
+            "Professions: progress ring, value on hover, animated \"+X\" when you gain points.",
+            "Clock: date and time until reset on hover.",
+            "Gold: gold, silver and copper coins, rolling counter and \"+X s\" when you earn money.",
+            "English / French in the options. Works on its own."
+          ]
+        }
+      },
       "history": []
     },
     {
