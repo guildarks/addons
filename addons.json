@@ -419,6 +419,13 @@
           "largeur": 448,
           "hauteur": 840,
           "empreinte": "762a976afa582b14"
+        },
+        {
+          "src": "captures/TTG_Chat/carte.png",
+          "mini": "captures/TTG_Chat/miniatures/carte.png.webp",
+          "largeur": 960,
+          "hauteur": 540,
+          "empreinte": "bfbf3fe33dcfecf3"
         }
       ],
       "latest": {
