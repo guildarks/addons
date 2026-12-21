@@ -290,7 +290,7 @@ function renderAddon() {
 
 /* ---------- commentaires : giscus, une Discussion GitHub par addon (clé = id) ---------- */
 /* Chargé UNE fois par page ; au changement de langue, on prévient l'iframe au lieu de la recréer. */
-const REPORT_URL = '';   // lien du formulaire Tally (https://tally.so/r/…) ; vide = bouton caché
+const REPORT_URL = 'https://tally.so/r/5X2BaM';   // lien du formulaire Tally (https://tally.so/r/…) ; vide = bouton caché
 const GISCUS = { repo: 'guildarks/addons', 'repo-id': 'R_kgDOWa3cAw', category: 'Announcements', 'category-id': 'DIC_kwDOWa3cA84DOAwo' };
 function mountComments(a) {
   const box = $('#comments'); if (!box) return;
