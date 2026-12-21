@@ -1102,18 +1102,124 @@
       "id": "TTG_Compagnon",
       "nom": "TTG_Compagnon",
       "résumé": {
-        "fr": "Un petit compagnon qui t'accompagne : niveaux, sorts à apprendre, munitions, combat.",
-        "en": "A little companion: level ups, spells to learn, ammo, combat."
+        "fr": "Un petit compagnon pour WoW Forever : à chaque niveau, les sorts à apprendre, tes métiers et tes munitions.",
+        "en": "A little companion for WoW Forever: at each level-up, spells to learn, your professions and your ammo."
       },
       "catégorie": "ui",
       "couleur": "#f6f4ee",
       "icône": "egg",
-      "langues": [],
+      "langues": [
+        "fr",
+        "en"
+      ],
       "fonctions": {
-        "fr": [],
-        "en": []
+        "fr": [
+          {
+            "emoji": "🥚",
+            "titre": "Un compagnon à l'écran",
+            "texte": "Il vit en bas de l'écran, cligne des yeux, s'étire, fredonne et s'endort quand tu es ABS."
+          },
+          {
+            "emoji": "🎉",
+            "titre": "Carte de passage de niveau",
+            "texte": "Les sorts et quêtes de classe à apprendre, leur prix et ce qu'il te manque."
+          },
+          {
+            "emoji": "🧭",
+            "titre": "Guide vers ton maître",
+            "texte": "Le maître de classe le plus proche, et un point sur la carte en un clic."
+          },
+          {
+            "emoji": "⚒️",
+            "titre": "Métiers",
+            "texte": "Te prévient quand un métier peut passer Compagnon, Expert ou Artisan."
+          },
+          {
+            "emoji": "🏹",
+            "titre": "Munitions",
+            "texte": "Alerte et bandeau quand tes flèches ou balles baissent, avec le fournisseur le plus proche."
+          },
+          {
+            "emoji": "⚔️",
+            "titre": "Mode combat",
+            "texte": "Bandeau rouge, poings levés : il se bat à tes côtés."
+          },
+          {
+            "emoji": "🔗",
+            "titre": "Partage des relevés",
+            "texte": "Échange tes relevés de maîtres et de sorts avec la guilde par un code."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "Français et anglais",
+            "texte": "Autonome : aucun autre addon requis."
+          }
+        ],
+        "en": [
+          {
+            "emoji": "🥚",
+            "titre": "An on-screen companion",
+            "texte": "It lives at the bottom of the screen, blinks, stretches, hums and falls asleep when you're AFK."
+          },
+          {
+            "emoji": "🎉",
+            "titre": "Level-up card",
+            "texte": "Class spells and quests to learn, their cost and how much gold you're missing."
+          },
+          {
+            "emoji": "🧭",
+            "titre": "Guide to your trainer",
+            "texte": "Your nearest class trainer, and a map waypoint in one click."
+          },
+          {
+            "emoji": "⚒️",
+            "titre": "Professions",
+            "texte": "Tells you when a profession can move up to Journeyman, Expert or Artisan."
+          },
+          {
+            "emoji": "🏹",
+            "titre": "Ammo",
+            "texte": "Alert and bar when your arrows or bullets run low, with the nearest vendor."
+          },
+          {
+            "emoji": "⚔️",
+            "titre": "Combat mode",
+            "texte": "Red headband, fists up: it fights by your side."
+          },
+          {
+            "emoji": "🔗",
+            "titre": "Shared records",
+            "texte": "Swap your trainer and spell records with your guild through a code."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "French and English",
+            "texte": "Standalone: no other addon required."
+          }
+        ]
       },
-      "commandes": [],
+      "commandes": [
+        {
+          "commande": "/ttgcomp options",
+          "fr": "Les réglages du compagnon.",
+          "en": "The companion's settings."
+        },
+        {
+          "commande": "/ttgcomp carte",
+          "fr": "Rouvre le dernier passage de niveau.",
+          "en": "Reopens the last level-up."
+        },
+        {
+          "commande": "/ttgcomp test",
+          "fr": "Aperçu de la carte, des métiers et des munitions.",
+          "en": "Preview of the card, professions and ammo."
+        },
+        {
+          "commande": "/ttgcomp lang fr|en",
+          "fr": "Langue de l'addon.",
+          "en": "Addon language."
+        }
+      ],
       "captures": [],
       "latest": {
         "version": "0.15.0",
