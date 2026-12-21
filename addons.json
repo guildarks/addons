@@ -221,7 +221,6 @@
     {
       "id": "TTG_Chat",
       "nom": "TTG_Chat",
-      "status": "soon",
       "résumé": {
         "fr": "Un chat moderne : onglets, fenêtres de chuchotement et Battle.net, liens et émotes.",
         "en": "A modern chat: tabs, whisper and Battle.net windows, links and emotes."
@@ -236,7 +235,37 @@
       },
       "commandes": [],
       "captures": [],
-      "latest": null,
+      "latest": {
+        "version": "1.61.2",
+        "date": "2026-12-21",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_Chat-1.61.2/TTG_Chat-1.61.2.zip",
+        "sha256": "846b88bf0987d0300c99e795691d3023a0c7f61c905f8940d06413a2a28e0709",
+        "taille": 427658,
+        "jeux": [
+          "retail",
+          "forever"
+        ],
+        "nouveautés": {
+          "fr": [
+            "Première version publiée sur le site GUILDARKS.",
+            "Un chat moderne et lisible : fond en verre sombre, onglets clairs, noms aux couleurs de classe.",
+            "Fenêtres séparées pour les chuchotements et les messages Battle.net, qui glissent à l'écran à l'arrivée d'un message.",
+            "Liens d'objets, de sorts et de quêtes plus lisibles, émotes bien mises en forme.",
+            "Compatible deux écrans (Offhand) : les fenêtres s'ouvrent sur l'écran principal.",
+            "Sons de notification du jeu, au choix dans les options.",
+            "Fonctionne seul, en français ou en anglais (bouton FR | EN). Police par défaut : Oswald."
+          ],
+          "en": [
+            "First release on the GUILDARKS site.",
+            "A modern, readable chat: dark glass background, clear tabs, names in class colors.",
+            "Separate windows for whispers and Battle.net messages, sliding in when a message arrives.",
+            "Clearer item, spell and quest links, nicely formatted emotes.",
+            "Dual-screen ready (Offhand): windows open on your main screen.",
+            "Game notification sounds, selectable in the options.",
+            "Works on its own, in English or French (FR | EN button). Default font: Oswald."
+          ]
+        }
+      },
       "history": []
     },
     {
