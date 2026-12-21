@@ -214,41 +214,63 @@
       "commandes": [],
       "captures": [],
       "latest": {
-        "version": "0.18.0",
+        "version": "0.18.1",
         "date": "2026-12-21",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_InfoBar-0.18.0/TTG_InfoBar-0.18.0.zip",
-        "sha256": "38e176a624290ce936698452d6408adbbbb4cc79569286fcd08fe55219879a53",
-        "taille": 405768,
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_InfoBar-0.18.1/TTG_InfoBar-0.18.1.zip",
+        "sha256": "c05b77578ef0f2098620b50cf56a1ecbb9f0f267cbd6e2e9ec2a1f46a0e75a5e",
+        "taille": 407882,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "Première version publiée sur le site GUILDARKS.",
-            "Nouveau look : fond en verre sombre, liseré doré, barre pleine largeur ou dock flottant, hauteur normale ou compacte.",
-            "En combat, la barre s'atténue avec un liseré rouge ; survole un module pour la rendre nette.",
-            "Nouvelles infobulles modernes pour tous les modules.",
-            "Micro-menu : icônes qui montent et deviennent dorées au survol, pastille quand il reste des points de talent.",
-            "Métiers : anneau de progression, valeur au survol, « +X » animé quand tu gagnes des points.",
-            "Horloge : date et temps avant le reset au survol.",
-            "Or : pièces or, argent et cuivre, compteur qui défile et « +X pa » quand tu en gagnes.",
-            "Français / anglais au choix dans les options. Fonctionne seul."
+            "Un joueur qui installe InfoBar seul démarre avec des réglages propres (les réglages de la guilde ne s'appliquent qu'avec TTG_Setup).",
+            "Police par défaut : Oswald."
           ],
           "en": [
-            "First release on the GUILDARKS site.",
-            "New look: dark glass background, gold line, full-width bar or floating dock, normal or compact height.",
-            "In combat, the bar dims with a red line; hover a module to make it sharp again.",
-            "New modern tooltips for every module.",
-            "Micro menu: icons lift and turn gold on hover, badge when you have talent points to spend.",
-            "Professions: progress ring, value on hover, animated \"+X\" when you gain points.",
-            "Clock: date and time until reset on hover.",
-            "Gold: gold, silver and copper coins, rolling counter and \"+X s\" when you earn money.",
-            "English / French in the options. Works on its own."
+            "Installing InfoBar on its own now starts with clean default settings (guild settings only apply with TTG_Setup).",
+            "Default font: Oswald."
           ]
         }
       },
-      "history": []
+      "history": [
+        {
+          "version": "0.18.0",
+          "date": "2026-12-21",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_InfoBar-0.18.0/TTG_InfoBar-0.18.0.zip",
+          "sha256": "38e176a624290ce936698452d6408adbbbb4cc79569286fcd08fe55219879a53",
+          "taille": 405768,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "Première version publiée sur le site GUILDARKS.",
+              "Nouveau look : fond en verre sombre, liseré doré, barre pleine largeur ou dock flottant, hauteur normale ou compacte.",
+              "En combat, la barre s'atténue avec un liseré rouge ; survole un module pour la rendre nette.",
+              "Nouvelles infobulles modernes pour tous les modules.",
+              "Micro-menu : icônes qui montent et deviennent dorées au survol, pastille quand il reste des points de talent.",
+              "Métiers : anneau de progression, valeur au survol, « +X » animé quand tu gagnes des points.",
+              "Horloge : date et temps avant le reset au survol.",
+              "Or : pièces or, argent et cuivre, compteur qui défile et « +X pa » quand tu en gagnes.",
+              "Français / anglais au choix dans les options. Fonctionne seul."
+            ],
+            "en": [
+              "First release on the GUILDARKS site.",
+              "New look: dark glass background, gold line, full-width bar or floating dock, normal or compact height.",
+              "In combat, the bar dims with a red line; hover a module to make it sharp again.",
+              "New modern tooltips for every module.",
+              "Micro menu: icons lift and turn gold on hover, badge when you have talent points to spend.",
+              "Professions: progress ring, value on hover, animated \"+X\" when you gain points.",
+              "Clock: date and time until reset on hover.",
+              "Gold: gold, silver and copper coins, rolling counter and \"+X s\" when you earn money.",
+              "English / French in the options. Works on its own."
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "TTG_Compagnon",
