@@ -306,35 +306,55 @@
       "commandes": [],
       "captures": [],
       "latest": {
-        "version": "3.24.0",
+        "version": "3.24.1",
         "date": "2026-12-21",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_ActionBars-3.24.0/TTG_ActionBars-3.24.0.zip",
-        "sha256": "2d732e43c00cc046e7f4a4dd4973a1ed97859cd5a0dc8bef362d8ee4bc830e1c",
-        "taille": 506886,
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_ActionBars-3.24.1/TTG_ActionBars-3.24.1.zip",
+        "sha256": "86ec2ac682b881c51eaef2a0d4932a397c49674c8f10f20fee7651ce895bf5c7",
+        "taille": 506983,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "Première version publiée sur le site GUILDARKS.",
-            "Barres d'action modernes, avec plusieurs formes de boutons au choix (carré, cercle, hexagone, losange…).",
-            "Recharges, procs, portée et mana lisibles directement sur les boutons.",
-            "Halo au survol, barres visibles au survol ou seulement en combat, tiroirs de sorts animés.",
-            "Mode déplacement pour placer chaque barre où tu veux.",
-            "Fonctionne seul, en français ou en anglais. Police par défaut : Oswald."
+            "Correction : l'addon ne se chargeait plus quand une police manquait ou était refusée (WoW Forever, zip public) — erreurs « Font not set » et « attempt to call a nil value »."
           ],
           "en": [
-            "First release on the GUILDARKS site.",
-            "Modern action bars with several button shapes to choose from (square, circle, hexagon, diamond…).",
-            "Cooldowns, procs, range and mana shown clearly on the buttons.",
-            "Hover glow, bars shown on mouseover or only in combat, animated spell flyouts.",
-            "Unlock mode to place each bar wherever you want.",
-            "Works on its own, in English or French. Default font: Oswald."
+            "Fix: the addon no longer loaded when a font was missing or refused (WoW Forever, public zip) — \"Font not set\" and \"attempt to call a nil value\" errors."
           ]
         }
       },
-      "history": []
+      "history": [
+        {
+          "version": "3.24.0",
+          "date": "2026-12-21",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_ActionBars-3.24.0/TTG_ActionBars-3.24.0.zip",
+          "sha256": "2d732e43c00cc046e7f4a4dd4973a1ed97859cd5a0dc8bef362d8ee4bc830e1c",
+          "taille": 506886,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "Première version publiée sur le site GUILDARKS.",
+              "Barres d'action modernes, avec plusieurs formes de boutons au choix (carré, cercle, hexagone, losange…).",
+              "Recharges, procs, portée et mana lisibles directement sur les boutons.",
+              "Halo au survol, barres visibles au survol ou seulement en combat, tiroirs de sorts animés.",
+              "Mode déplacement pour placer chaque barre où tu veux.",
+              "Fonctionne seul, en français ou en anglais. Police par défaut : Oswald."
+            ],
+            "en": [
+              "First release on the GUILDARKS site.",
+              "Modern action bars with several button shapes to choose from (square, circle, hexagon, diamond…).",
+              "Cooldowns, procs, range and mana shown clearly on the buttons.",
+              "Hover glow, bars shown on mouseover or only in combat, animated spell flyouts.",
+              "Unlock mode to place each bar wherever you want.",
+              "Works on its own, in English or French. Default font: Oswald."
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "TTG_InfoBar",
