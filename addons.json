@@ -1450,6 +1450,153 @@
       "history": []
     },
     {
+      "id": "TTG_SuiviQuetes",
+      "nom": "TTG_SuiviQuetes",
+      "status": "soon",
+      "résumé": {
+        "fr": "Un suivi de quêtes moderne : celles à rendre d'abord, puis ta zone, avec la distance et une flèche vers la quête choisie.",
+        "en": "A modern quest tracker: quests to turn in first, then your zone, with distances and an arrow to the quest you pick."
+      },
+      "catégorie": "quest",
+      "couleur": "#f2c14e",
+      "icône": "map",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "fonctions": {
+        "fr": [
+          {
+            "emoji": "✅",
+            "titre": "À rendre d'abord",
+            "texte": "Les quêtes finies en tête, puis ta zone, puis les autres. Sections repliables."
+          },
+          {
+            "emoji": "🧭",
+            "titre": "Quête épinglée",
+            "texte": "Un clic : flèche, distance, objectif en cours et barre de progression en haut du suivi."
+          },
+          {
+            "emoji": "🔎",
+            "titre": "Filtres et tri",
+            "texte": "Toutes, Ici ou À rendre ; tri par distance, niveau ou dernière progression."
+          },
+          {
+            "emoji": "🎒",
+            "titre": "Objets de quête",
+            "texte": "Des boutons à côté du suivi, utilisables en combat, et un raccourci clavier."
+          },
+          {
+            "emoji": "📣",
+            "titre": "Annonces",
+            "texte": "Un bandeau court : quête acceptée, objectifs terminés, quête terminée."
+          },
+          {
+            "emoji": "⚔️",
+            "titre": "Discret en combat",
+            "texte": "Peut se replier pendant les combats et revenir après."
+          },
+          {
+            "emoji": "📐",
+            "titre": "Trois affichages",
+            "texte": "Complet, serré ou titres seuls ; largeur, texte et fond réglables."
+          },
+          {
+            "emoji": "🖱️",
+            "titre": "Clic droit et bulle",
+            "texte": "Voir sur la carte, partager, abandonner ; détails et récompense au survol."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "Français et anglais",
+            "texte": "Aucun autre addon requis. Le nom du PNJ à qui rendre la quête demande TTG_QuestData (facultatif)."
+          }
+        ],
+        "en": [
+          {
+            "emoji": "✅",
+            "titre": "Turn-ins first",
+            "texte": "Finished quests on top, then your zone, then the rest. Collapsible sections."
+          },
+          {
+            "emoji": "🧭",
+            "titre": "Pinned quest",
+            "texte": "One click: arrow, distance, current objective and progress bar at the top of the tracker."
+          },
+          {
+            "emoji": "🔎",
+            "titre": "Filters and sorting",
+            "texte": "All, Here or Ready; sort by distance, level or latest progress."
+          },
+          {
+            "emoji": "🎒",
+            "titre": "Quest items",
+            "texte": "Buttons next to the tracker, usable in combat, plus a keybinding."
+          },
+          {
+            "emoji": "📣",
+            "titre": "Announcements",
+            "texte": "A short banner: quest accepted, objectives done, quest completed."
+          },
+          {
+            "emoji": "⚔️",
+            "titre": "Quiet in combat",
+            "texte": "Can fold during fights and come back afterwards."
+          },
+          {
+            "emoji": "📐",
+            "titre": "Three layouts",
+            "texte": "Full, compact or titles only; adjustable width, text and background."
+          },
+          {
+            "emoji": "🖱️",
+            "titre": "Right-click and tooltip",
+            "texte": "Show on map, share, abandon; details and rewards on hover."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "French and English",
+            "texte": "No other addon required. The name of the turn-in NPC needs TTG_QuestData (optional)."
+          }
+        ]
+      },
+      "commandes": [
+        {
+          "commande": "/ttgsq",
+          "fr": "montrer / cacher le suivi",
+          "en": "show / hide the tracker"
+        },
+        {
+          "commande": "/ttgsq options",
+          "fr": "ouvrir les réglages",
+          "en": "open the settings"
+        },
+        {
+          "commande": "/ttgsq blizzard",
+          "fr": "remplacer ou remontrer le suivi de Blizzard",
+          "en": "replace or restore Blizzard's tracker"
+        },
+        {
+          "commande": "/ttgsq combat",
+          "fr": "replier ou non pendant les combats",
+          "en": "fold or not during fights"
+        },
+        {
+          "commande": "/ttgsq place",
+          "fr": "remettre le suivi à sa place",
+          "en": "reset the tracker's position"
+        },
+        {
+          "commande": "/ttgsq lang fr|en|auto",
+          "fr": "langue de l'addon",
+          "en": "addon language"
+        }
+      ],
+      "captures": [],
+      "latest": null,
+      "history": []
+    },
+    {
       "id": "TTG_Carte",
       "nom": "TTG_Carte",
       "status": "soon",
