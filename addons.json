@@ -1473,7 +1473,6 @@
     {
       "id": "TTG_CastBar",
       "nom": "TTG_CastBar",
-      "status": "soon",
       "résumé": {
         "fr": "La barre d'incantation de ta cible, claire et animée : tu vois d'un coup d'œil si tu peux interrompre le sort.",
         "en": "Your target's cast bar, clear and animated: see at a glance whether you can interrupt the spell."
@@ -1652,7 +1651,25 @@
           "empreinte": "db0b978706fe4dd1"
         }
       ],
-      "latest": null,
+      "latest": {
+        "version": "1.16.0",
+        "date": "2026-12-22",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_CastBar-1.16.0/TTG_CastBar-1.16.0.zip",
+        "sha256": "2182fa1468c333dbd7566bcfef95da6910348df277151790a0b6eb44de2f4627",
+        "taille": 378566,
+        "jeux": [
+          "retail",
+          "forever"
+        ],
+        "nouveautés": {
+          "fr": [
+            "Première version publique : la barre d'incantation de ta cible, claire et animée, en six formes. Vert : tu peux interrompre ; rouge avec rayures et bouclier : sort protégé ; orange : ton interruption recharge. Son au choix, aperçu en direct dans les réglages (/ttgcast), jeu de couleurs daltonien. Addon autonome, en français et en anglais. Retail et WoW Forever."
+          ],
+          "en": [
+            "First public release: your target's cast bar, clear and animated, in six shapes. Green: you can interrupt; red with stripes and a shield: protected spell; orange: your interrupt is on cooldown. Sound of your choice, live preview in the settings (/ttgcast), colorblind color set. Standalone addon, in French and English. Retail and WoW Forever."
+          ]
+        }
+      },
       "history": []
     }
   ],
