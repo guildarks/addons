@@ -1475,18 +1475,139 @@
       "nom": "TTG_CastBar",
       "status": "soon",
       "résumé": {
-        "fr": "La barre d'incantation de ta cible, claire et animée.",
-        "en": "Your target's cast bar, clear and animated."
+        "fr": "La barre d'incantation de ta cible, claire et animée : tu vois d'un coup d'œil si tu peux interrompre le sort.",
+        "en": "Your target's cast bar, clear and animated: see at a glance whether you can interrupt the spell."
       },
       "catégorie": "combat",
       "couleur": "#ffd36b",
       "icône": "cast",
-      "langues": [],
+      "langues": [
+        "fr",
+        "en"
+      ],
       "fonctions": {
-        "fr": [],
-        "en": []
+        "fr": [
+          {
+            "emoji": "🎨",
+            "titre": "Six formes",
+            "texte": "Verre, Capsule, Bloc, Ligne, Anneau ou Classique, à choisir sur des vignettes."
+          },
+          {
+            "emoji": "🛡️",
+            "titre": "Interrompre ou pas",
+            "texte": "Vert : tu peux interrompre. Rouge, avec rayures et bouclier : sort protégé."
+          },
+          {
+            "emoji": "⏱️",
+            "titre": "Ton interruption suivie",
+            "texte": "Orange pendant sa recharge ; un trait montre quand elle revient."
+          },
+          {
+            "emoji": "💥",
+            "titre": "Fin du sort animée",
+            "texte": "Un sort interrompu fige la barre, qui affiche « Interrompu »."
+          },
+          {
+            "emoji": "🔔",
+            "titre": "Alerte sonore",
+            "texte": "Un son au choix quand le sort de ta cible peut être interrompu."
+          },
+          {
+            "emoji": "👁️",
+            "titre": "Aperçu en direct",
+            "texte": "Chaque réglage se voit tout de suite, en haut de la page."
+          },
+          {
+            "emoji": "🌈",
+            "titre": "Tes couleurs",
+            "texte": "Couleurs réglables et jeu daltonien (bleu et orange) tout prêt."
+          },
+          {
+            "emoji": "🧲",
+            "titre": "Déplacement facile",
+            "texte": "Glisse la barre, tire son coin pour la taille ; elle s'aimante au milieu de l'écran."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "Français et anglais",
+            "texte": "Autonome : aucun autre addon requis. Retail et WoW Forever."
+          }
+        ],
+        "en": [
+          {
+            "emoji": "🎨",
+            "titre": "Six shapes",
+            "texte": "Glass, Capsule, Block, Line, Ring or Classic, picked from thumbnails."
+          },
+          {
+            "emoji": "🛡️",
+            "titre": "Kick it or not",
+            "texte": "Green: you can interrupt. Red, with stripes and a shield: protected spell."
+          },
+          {
+            "emoji": "⏱️",
+            "titre": "Tracks your interrupt",
+            "texte": "Orange while it's on cooldown; a mark shows when it comes back."
+          },
+          {
+            "emoji": "💥",
+            "titre": "Animated cast end",
+            "texte": "An interrupted spell freezes the bar, which shows \"Interrupted\"."
+          },
+          {
+            "emoji": "🔔",
+            "titre": "Sound alert",
+            "texte": "A sound of your choice when your target's spell can be interrupted."
+          },
+          {
+            "emoji": "👁️",
+            "titre": "Live preview",
+            "texte": "See every setting right away at the top of the page."
+          },
+          {
+            "emoji": "🌈",
+            "titre": "Your colors",
+            "texte": "Adjustable colors and a ready-made colorblind set (blue and orange)."
+          },
+          {
+            "emoji": "🧲",
+            "titre": "Easy placement",
+            "texte": "Drag the bar, pull its corner to resize; it snaps to the middle of the screen."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "French and English",
+            "texte": "Standalone: no other addon required. Retail and WoW Forever."
+          }
+        ]
       },
-      "commandes": [],
+      "commandes": [
+        {
+          "commande": "/ttgcast",
+          "fr": "ouvrir les réglages",
+          "en": "open the settings"
+        },
+        {
+          "commande": "/ttgcast unlock",
+          "fr": "déplacer la barre",
+          "en": "move the bar"
+        },
+        {
+          "commande": "/ttgcast lock",
+          "fr": "verrouiller la barre",
+          "en": "lock the bar"
+        },
+        {
+          "commande": "/ttgcast center",
+          "fr": "recentrer la barre",
+          "en": "recenter the bar"
+        },
+        {
+          "commande": "/ttgcast reset",
+          "fr": "tout réinitialiser",
+          "en": "reset everything"
+        }
+      ],
       "captures": [],
       "latest": null,
       "history": []
