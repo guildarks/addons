@@ -1592,7 +1592,43 @@
           "en": "addon language"
         }
       ],
-      "captures": [],
+      "captures": [
+        {
+          "src": "captures/TTG_SuiviQuetes/01-suivi.png",
+          "mini": "captures/TTG_SuiviQuetes/miniatures/01-suivi.png.webp",
+          "largeur": 282,
+          "hauteur": 512,
+          "empreinte": "82d8e635738c3c19"
+        },
+        {
+          "src": "captures/TTG_SuiviQuetes/02-affichage.png",
+          "mini": "captures/TTG_SuiviQuetes/miniatures/02-affichage.png.webp",
+          "largeur": 807,
+          "hauteur": 611,
+          "empreinte": "8b36787cd8bba859"
+        },
+        {
+          "src": "captures/TTG_SuiviQuetes/03-comportement.png",
+          "mini": "captures/TTG_SuiviQuetes/miniatures/03-comportement.png.webp",
+          "largeur": 810,
+          "hauteur": 608,
+          "empreinte": "ed5d52a3fd10ac90"
+        },
+        {
+          "src": "captures/TTG_SuiviQuetes/04-general.png",
+          "mini": "captures/TTG_SuiviQuetes/miniatures/04-general.png.webp",
+          "largeur": 816,
+          "hauteur": 607,
+          "empreinte": "56198ca5ebc6fc72"
+        },
+        {
+          "src": "captures/TTG_SuiviQuetes/carte.png",
+          "mini": "captures/TTG_SuiviQuetes/miniatures/carte.png.webp",
+          "largeur": 960,
+          "hauteur": 540,
+          "empreinte": "c400d7dae7b75102"
+        }
+      ],
       "latest": null,
       "history": []
     },
