@@ -1452,7 +1452,6 @@
     {
       "id": "TTG_SuiviQuetes",
       "nom": "TTG_SuiviQuetes",
-      "status": "soon",
       "résumé": {
         "fr": "Un suivi de quêtes moderne : celles à rendre d'abord, puis ta zone, avec la distance et une flèche vers la quête choisie.",
         "en": "A modern quest tracker: quests to turn in first, then your zone, with distances and an arrow to the quest you pick."
@@ -1629,7 +1628,25 @@
           "empreinte": "c400d7dae7b75102"
         }
       ],
-      "latest": null,
+      "latest": {
+        "version": "0.6.0",
+        "date": "2026-12-22",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_SuiviQuetes-0.6.0/TTG_SuiviQuetes-0.6.0.zip",
+        "sha256": "2634f9117dbc3a0e2972ae79a7df501626e3a34b8799fb871f9afe6d160d720f",
+        "taille": 329544,
+        "jeux": [
+          "retail",
+          "forever"
+        ],
+        "nouveautés": {
+          "fr": [
+            "Première version publique : un suivi de quêtes moderne. Les quêtes à rendre d'abord, puis ta zone ; un clic épingle une quête avec sa flèche, sa distance et sa barre. Filtres, tri, trois affichages, boutons d'objets de quête, annonces, repli en combat. Réglages : /ttgsq options. En français et en anglais, sans autre addon requis (le nom du PNJ à qui rendre la quête demande TTG_QuestData, facultatif). Retail et WoW Forever."
+          ],
+          "en": [
+            "First public release: a modern quest tracker. Quests to turn in first, then your zone; one click pins a quest with its arrow, distance and bar. Filters, sorting, three layouts, quest item buttons, announcements, combat folding. Settings: /ttgsq options. In French and English, no other addon required (the name of the turn-in NPC needs TTG_QuestData, optional). Retail and WoW Forever."
+          ]
+        }
+      },
       "history": []
     },
     {
