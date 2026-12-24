@@ -467,25 +467,48 @@
         }
       ],
       "latest": {
-        "version": "1.62.2",
-        "date": "2026-12-21",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_Chat-1.62.2/TTG_Chat-1.62.2.zip",
-        "sha256": "c5fe6ded018ead96e5f536099afe6777897c3b8848041a49a06396d7142e3453",
-        "taille": 429659,
+        "version": "1.63.0",
+        "date": "2026-12-24",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_Chat-1.63.0/TTG_Chat-1.63.0.zip",
+        "sha256": "089fcc45050065cff579c87a47120b384dee61dfe3314a5b901dada16c427122",
+        "taille": 432409,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "Une police introuvable n'est plus signalée qu'une seule fois dans le chat, pour toute la suite GUILDARKS (au lieu d'une fois par addon)."
+            "Nouveau bouton « Inviter » dans le panneau Contacts : amis du jeu, amis Battle.net et membres de la guilde.",
+            "Fenêtre d'amis du jeu : si l'invitation ne part pas parce que les infos de l'ami manquent encore, TTG_Chat retente.",
+            "Les listes déroulantes s'affichent au-dessus de la fenêtre ouverte par Échap > Options."
           ],
           "en": [
-            "A missing font is now reported only once in the chat for the whole GUILDARKS suite (instead of once per addon)."
+            "New \"Invite\" button in the Contacts panel: game friends, Battle.net friends and guild members.",
+            "Game friends window: if an invite isn't sent because the friend's info is still missing, TTG_Chat tries again.",
+            "Dropdown lists now show above the window opened from Esc > Options."
           ]
         }
       },
       "history": [
+        {
+          "version": "1.62.2",
+          "date": "2026-12-21",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_Chat-1.62.2/TTG_Chat-1.62.2.zip",
+          "sha256": "c5fe6ded018ead96e5f536099afe6777897c3b8848041a49a06396d7142e3453",
+          "taille": 429659,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "Une police introuvable n'est plus signalée qu'une seule fois dans le chat, pour toute la suite GUILDARKS (au lieu d'une fois par addon)."
+            ],
+            "en": [
+              "A missing font is now reported only once in the chat for the whole GUILDARKS suite (instead of once per addon)."
+            ]
+          }
+        },
         {
           "version": "1.62.1",
           "date": "2026-12-21",
