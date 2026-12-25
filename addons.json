@@ -1917,6 +1917,11 @@
             "texte": "Verre, Capsule, Bloc, Ligne ou Crans, à choisir sur des vignettes."
           },
           {
+            "emoji": "🌈",
+            "titre": "Tes couleurs",
+            "texte": "Progression en dégradé, repos, quêtes et fond : chaque couleur se règle, avec un jeu doré tout prêt."
+          },
+          {
             "emoji": "✨",
             "titre": "Gains d'XP animés",
             "texte": "La barre se remplit en douceur, avec le « +XP » gagné et la part du bonus de repos."
@@ -1952,6 +1957,11 @@
             "texte": "Glisse la barre : elle s'aimante au milieu et ne sort jamais de l'écran."
           },
           {
+            "emoji": "🔤",
+            "titre": "Textes au choix",
+            "texte": "Affiche seulement ce qui t'intéresse autour de la barre, avec la police et la taille que tu veux."
+          },
+          {
             "emoji": "🌍",
             "titre": "Français et anglais",
             "texte": "Autonome : aucun autre addon requis. Retail et WoW Forever."
@@ -1962,6 +1972,11 @@
             "emoji": "🎨",
             "titre": "Five shapes",
             "texte": "Glass, Capsule, Block, Line or Notches, picked from thumbnails."
+          },
+          {
+            "emoji": "🌈",
+            "titre": "Your colors",
+            "texte": "Gradient progress, rested XP, quests and background: every color is adjustable, with a ready-made gold set."
           },
           {
             "emoji": "✨",
@@ -1997,6 +2012,11 @@
             "emoji": "🧲",
             "titre": "Easy placement",
             "texte": "Drag the bar: it snaps to the middle and never leaves the screen."
+          },
+          {
+            "emoji": "🔤",
+            "titre": "Pick your texts",
+            "texte": "Show only what matters to you around the bar, in the font and size you want."
           },
           {
             "emoji": "🌍",
