@@ -1875,25 +1875,45 @@
         }
       ],
       "latest": {
-        "version": "1.16.0",
-        "date": "2026-12-22",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_CastBar-1.16.0/TTG_CastBar-1.16.0.zip",
-        "sha256": "2182fa1468c333dbd7566bcfef95da6910348df277151790a0b6eb44de2f4627",
-        "taille": 378566,
+        "version": "1.16.1",
+        "date": "2026-12-25",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_CastBar-1.16.1/TTG_CastBar-1.16.1.zip",
+        "sha256": "09ffdf28c61fed067ac4c17246abd0d175f613a5d5bd20558142ac36e04c504b",
+        "taille": 378833,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "Première version publique : la barre d'incantation de ta cible, claire et animée, en six formes. Vert : tu peux interrompre ; rouge avec rayures et bouclier : sort protégé ; orange : ton interruption recharge. Son au choix, aperçu en direct dans les réglages (/ttgcast), jeu de couleurs daltonien. Addon autonome, en français et en anglais. Retail et WoW Forever."
+            "Corrigé : la barre pouvait devenir toute blanche et cacher le nom du sort. C'était l'éclair de fin de sort qui restait allumé."
           ],
           "en": [
-            "First public release: your target's cast bar, clear and animated, in six shapes. Green: you can interrupt; red with stripes and a shield: protected spell; orange: your interrupt is on cooldown. Sound of your choice, live preview in the settings (/ttgcast), colorblind color set. Standalone addon, in French and English. Retail and WoW Forever."
+            "Fixed: the bar could turn completely white and hide the spell name. The end-of-cast flash was staying on."
           ]
         }
       },
-      "history": []
+      "history": [
+        {
+          "version": "1.16.0",
+          "date": "2026-12-22",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_CastBar-1.16.0/TTG_CastBar-1.16.0.zip",
+          "sha256": "2182fa1468c333dbd7566bcfef95da6910348df277151790a0b6eb44de2f4627",
+          "taille": 378566,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "Première version publique : la barre d'incantation de ta cible, claire et animée, en six formes. Vert : tu peux interrompre ; rouge avec rayures et bouclier : sort protégé ; orange : ton interruption recharge. Son au choix, aperçu en direct dans les réglages (/ttgcast), jeu de couleurs daltonien. Addon autonome, en français et en anglais. Retail et WoW Forever."
+            ],
+            "en": [
+              "First public release: your target's cast bar, clear and animated, in six shapes. Green: you can interrupt; red with stripes and a shield: protected spell; orange: your interrupt is on cooldown. Sound of your choice, live preview in the settings (/ttgcast), colorblind color set. Standalone addon, in French and English. Retail and WoW Forever."
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "TTG_ExpBar",
