@@ -1894,6 +1894,151 @@
         }
       },
       "history": []
+    },
+    {
+      "id": "TTG_ExpBar",
+      "nom": "TTG_ExpBar",
+      "résumé": {
+        "fr": "Ta barre d'expérience, claire et animée : progression, quêtes à rendre, repos et une vraie fête à chaque niveau.",
+        "en": "Your experience bar, clear and animated: progress, quests to turn in, rested XP and a proper celebration every level."
+      },
+      "catégorie": "ui",
+      "couleur": "#DEB870",
+      "icône": "cast",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "fonctions": {
+        "fr": [
+          {
+            "emoji": "🎨",
+            "titre": "Cinq formes",
+            "texte": "Verre, Capsule, Bloc, Ligne ou Crans, à choisir sur des vignettes."
+          },
+          {
+            "emoji": "✨",
+            "titre": "Gains d'XP animés",
+            "texte": "La barre se remplit en douceur, avec le « +XP » gagné et la part du bonus de repos."
+          },
+          {
+            "emoji": "🎉",
+            "titre": "Montée de niveau",
+            "texte": "La barre se remplit, un flash, le médaillon change, avec le logo +1UP et un son."
+          },
+          {
+            "emoji": "📜",
+            "titre": "Quêtes et repos",
+            "texte": "L'XP des quêtes prêtes à rendre et le bonus de repos se voient sur la barre."
+          },
+          {
+            "emoji": "⏱️",
+            "titre": "Ta progression",
+            "texte": "XP par heure, temps avant le prochain niveau, temps de jeu et niveaux gagnés."
+          },
+          {
+            "emoji": "🔎",
+            "titre": "Bulle au survol",
+            "texte": "XP restante et nombre de monstres comme le dernier pour finir le niveau."
+          },
+          {
+            "emoji": "🤫",
+            "titre": "Discrète si tu veux",
+            "texte": "Après 5 secondes sans XP, elle devient une ligne fine. À activer dans les réglages."
+          },
+          {
+            "emoji": "🧲",
+            "titre": "Déplacement facile",
+            "texte": "Glisse la barre : elle s'aimante au milieu et ne sort jamais de l'écran."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "Français et anglais",
+            "texte": "Autonome : aucun autre addon requis. Retail et WoW Forever."
+          }
+        ],
+        "en": [
+          {
+            "emoji": "🎨",
+            "titre": "Five shapes",
+            "texte": "Glass, Capsule, Block, Line or Notches, picked from thumbnails."
+          },
+          {
+            "emoji": "✨",
+            "titre": "Animated XP gains",
+            "texte": "The bar fills smoothly, showing the XP you gained and how much came from rested XP."
+          },
+          {
+            "emoji": "🎉",
+            "titre": "Level-up",
+            "texte": "The bar fills up, flashes and the badge changes, with a +1UP logo and a sound."
+          },
+          {
+            "emoji": "📜",
+            "titre": "Quests and rested XP",
+            "texte": "XP from quests ready to turn in and your rested bonus show on the bar."
+          },
+          {
+            "emoji": "⏱️",
+            "titre": "Your progress",
+            "texte": "XP per hour, time to next level, time played and levels gained."
+          },
+          {
+            "emoji": "🔎",
+            "titre": "Hover tooltip",
+            "texte": "Remaining XP and how many monsters like the last one finish the level."
+          },
+          {
+            "emoji": "🤫",
+            "titre": "Discreet if you like",
+            "texte": "After 5 seconds without XP, it becomes a thin line. Turn it on in the settings."
+          },
+          {
+            "emoji": "🧲",
+            "titre": "Easy placement",
+            "texte": "Drag the bar: it snaps to the middle and never leaves the screen."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "French and English",
+            "texte": "Standalone: no other addon required. Retail and WoW Forever."
+          }
+        ]
+      },
+      "commandes": [
+        {
+          "commande": "/ttgexp",
+          "fr": "ouvrir les réglages",
+          "en": "open the settings"
+        },
+        {
+          "commande": "/ttgexp test",
+          "fr": "voir l'effet de montée de niveau",
+          "en": "preview the level-up effect"
+        },
+        {
+          "commande": "/ttgexp test gains",
+          "fr": "voir des gains d'XP",
+          "en": "preview XP gains"
+        },
+        {
+          "commande": "/ttgexp reset",
+          "fr": "recentrer la barre",
+          "en": "re-center the bar"
+        },
+        {
+          "commande": "/ttgexp native",
+          "fr": "masquer ou afficher la barre du jeu",
+          "en": "hide or show the game's own bar"
+        },
+        {
+          "commande": "/ttgexp minimap",
+          "fr": "bouton de la minicarte",
+          "en": "minimap button"
+        }
+      ],
+      "latest": null,
+      "history": []
     }
   ],
   "updater": {
