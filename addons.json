@@ -2037,7 +2037,25 @@
           "en": "minimap button"
         }
       ],
-      "latest": null,
+      "latest": {
+        "version": "0.11.0",
+        "date": "2026-12-25",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_ExpBar-0.11.0/TTG_ExpBar-0.11.0.zip",
+        "sha256": "4053935c2796937cb3532d7e42701a372c65916392573fdab97493989da6c562",
+        "taille": 610333,
+        "jeux": [
+          "retail",
+          "forever"
+        ],
+        "nouveautés": {
+          "fr": [
+            "Première version publique : une barre d'expérience claire et animée, en cinq formes. Quêtes prêtes à rendre, bonus de repos, XP par heure, bulle au survol, mode discret et scène de montée de niveau. Réglages : /ttgexp. Addon autonome, en français et en anglais. Retail et WoW Forever."
+          ],
+          "en": [
+            "First public release: a clear, animated experience bar in five shapes. Quests ready to turn in, rested bonus, XP per hour, hover tooltip, discreet mode and a level-up scene. Settings: /ttgexp. Standalone addon, in French and English. Retail and WoW Forever."
+          ]
+        }
+      },
       "history": []
     }
   ],
