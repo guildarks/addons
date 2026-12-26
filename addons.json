@@ -1724,9 +1724,9 @@
             "texte": "Autonome : aucun autre addon requis. Retail et WoW Forever."
           },
           {
-            "emoji": "🤝",
-            "titre": "Merci à MelloCro",
-            "texte": "Routes, vols et transports de WoW Forever : données de MelloUI. Tous les crédits sont dans l'addon."
+            "emoji": "📜",
+            "titre": "Crédits",
+            "texte": "Routes à pied de WoW Forever : MelloUI, par MelloCro (licence MIT). Vols et transports : tables du jeu. Tous les crédits sont dans l'addon."
           }
         ],
         "en": [
@@ -1766,9 +1766,9 @@
             "texte": "Standalone: no other addon required. Retail and WoW Forever."
           },
           {
-            "emoji": "🤝",
-            "titre": "Thanks to MelloCro",
-            "texte": "WoW Forever roads, flights and transports: data from MelloUI. Full credits are in the addon."
+            "emoji": "📜",
+            "titre": "Credits",
+            "texte": "WoW Forever walking roads: MelloUI, by MelloCro (MIT license). Flights and transports: the game's own tables. Full credits are in the addon."
           }
         ]
       },
