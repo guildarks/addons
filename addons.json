@@ -1819,7 +1819,57 @@
           "en": "help"
         }
       ],
-      "captures": [],
+      "captures": [
+        {
+          "src": "captures/TTG_Carte/01-detail-et-trajet.png",
+          "mini": "captures/TTG_Carte/miniatures/01-detail-et-trajet.png.webp",
+          "largeur": 1008,
+          "hauteur": 641,
+          "empreinte": "79b7904fe1269e4f"
+        },
+        {
+          "src": "captures/TTG_Carte/02-filtres.png",
+          "mini": "captures/TTG_Carte/miniatures/02-filtres.png.webp",
+          "largeur": 1008,
+          "hauteur": 635,
+          "empreinte": "d09d3e8c126043db"
+        },
+        {
+          "src": "captures/TTG_Carte/03-reglages-rapides.png",
+          "mini": "captures/TTG_Carte/miniatures/03-reglages-rapides.png.webp",
+          "largeur": 1008,
+          "hauteur": 641,
+          "empreinte": "51fd5be944deabb0"
+        },
+        {
+          "src": "captures/TTG_Carte/04-carte-seule.png",
+          "mini": "captures/TTG_Carte/miniatures/04-carte-seule.png.webp",
+          "largeur": 1008,
+          "hauteur": 641,
+          "empreinte": "17d467e63b22e175"
+        },
+        {
+          "src": "captures/TTG_Carte/05-choix-de-la-zone.png",
+          "mini": "captures/TTG_Carte/miniatures/05-choix-de-la-zone.png.webp",
+          "largeur": 1004,
+          "hauteur": 640,
+          "empreinte": "264fd08a47976338"
+        },
+        {
+          "src": "captures/TTG_Carte/06-petite-carte.png",
+          "mini": "captures/TTG_Carte/miniatures/06-petite-carte.png.webp",
+          "largeur": 320,
+          "hauteur": 249,
+          "empreinte": "3d251e4faf6654f8"
+        },
+        {
+          "src": "captures/TTG_Carte/carte.png",
+          "mini": "captures/TTG_Carte/miniatures/carte.png.webp",
+          "largeur": 1008,
+          "hauteur": 436,
+          "empreinte": "0c9fd745787efd73"
+        }
+      ],
       "latest": {
         "version": "2.62.2",
         "date": "2026-12-26",
