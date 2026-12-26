@@ -1676,8 +1676,8 @@
       "id": "TTG_Carte",
       "nom": "TTG_Carte",
       "résumé": {
-        "fr": "Carte du monde et journal des quêtes : recherche, filtres, trajet à pied et en vol, petite carte.",
-        "en": "World map and quest log: search, filters, route on foot and in flight, small map."
+        "fr": "Ta carte du monde et ton journal des quêtes en une seule fenêtre : recherche, filtres, trajet à pied ou en vol, petite carte.",
+        "en": "Your world map and quest log in one window: search, filters, route on foot or in flight, small map."
       },
       "catégorie": "quest",
       "couleur": "#5ad6c0",
@@ -1691,17 +1691,32 @@
           {
             "emoji": "🔎",
             "titre": "Recherche",
-            "texte": "Un panneau à droite pour trouver une quête ou un lieu."
+            "texte": "Un panneau à droite pour trouver une quête, un lieu ou un donjon. Il se replie pour laisser toute la place à la carte."
           },
           {
-            "emoji": "🎛️",
-            "titre": "Filtres en icônes",
-            "texte": "Quêtes, vols, donjons, trésors, rares : affiche seulement ce que tu veux."
+            "emoji": "📖",
+            "titre": "Détail des quêtes",
+            "texte": "Objectifs, description et récompenses à côté de la carte. Suis, partage ou abandonne la quête sans changer de fenêtre."
           },
           {
             "emoji": "🧭",
             "titre": "Trajet",
-            "texte": "Le chemin jusqu'à ta quête ou ton repère, à pied ou en vol, avec le temps restant."
+            "texte": "« M'y emmener » trace le chemin et compare le temps à pied et en vol. Le vol est proposé si tu connais les maîtres de vol."
+          },
+          {
+            "emoji": "🎛️",
+            "titre": "Filtres en icônes",
+            "texte": "Mes quêtes, à prendre, maîtres de vol, donjons, trésors, rares : un clic cache ou montre, avec le nombre de chaque."
+          },
+          {
+            "emoji": "📍",
+            "titre": "Changer de zone",
+            "texte": "Clique sur le nom de la zone, en haut : la liste du continent s'ouvre et indique où tu as des quêtes."
+          },
+          {
+            "emoji": "🗺️",
+            "titre": "Petite carte",
+            "texte": "Dans un coin de l'écran, elle te suit et montre le trajet avec le temps restant. Un bouton sur la carte l'ouvre ; elle se déplace et se zoome."
           },
           {
             "emoji": "👣",
@@ -1709,9 +1724,9 @@
             "texte": "La carte s'efface quand tu marches et revient à l'arrêt."
           },
           {
-            "emoji": "🗺️",
-            "titre": "Petite carte",
-            "texte": "Une carte dans un coin de l'écran, qui te suit. À activer dans les réglages."
+            "emoji": "⚙️",
+            "titre": "Réglages rapides",
+            "texte": "Taille des pastilles, opacité, zones des objectifs, coordonnées, position verrouillée : tout se règle sur la carte."
           },
           {
             "emoji": "🧩",
@@ -1721,7 +1736,7 @@
           {
             "emoji": "🌍",
             "titre": "Français et anglais",
-            "texte": "Autonome : aucun autre addon requis. Retail et WoW Forever."
+            "texte": "Un bouton sur la carte change la langue. Autonome : aucun autre addon requis. Retail et WoW Forever."
           },
           {
             "emoji": "📜",
@@ -1733,17 +1748,32 @@
           {
             "emoji": "🔎",
             "titre": "Search",
-            "texte": "A panel on the right to find a quest or a place."
+            "texte": "A panel on the right to find a quest, a place or a dungeon. It folds away to leave the map all the room."
           },
           {
-            "emoji": "🎛️",
-            "titre": "Icon filters",
-            "texte": "Quests, flights, dungeons, treasures, rares: show only what you want."
+            "emoji": "📖",
+            "titre": "Quest details",
+            "texte": "Objectives, description and rewards next to the map. Track, share or abandon the quest without leaving the window."
           },
           {
             "emoji": "🧭",
             "titre": "Route",
-            "texte": "The way to your quest or waypoint, on foot or in flight, with the time left."
+            "texte": "“Take me there” draws the way and compares the time on foot and in flight. Flights are offered if you know the flight masters."
+          },
+          {
+            "emoji": "🎛️",
+            "titre": "Icon filters",
+            "texte": "My quests, available quests, flight masters, dungeons, treasures, rares: one click hides or shows them, with a count for each."
+          },
+          {
+            "emoji": "📍",
+            "titre": "Change zone",
+            "texte": "Click the zone name at the top: the continent's list opens and shows where you have quests."
+          },
+          {
+            "emoji": "🗺️",
+            "titre": "Small map",
+            "texte": "In a corner of the screen, it follows you and shows the route with the time left. A button on the map opens it; you can move and zoom it."
           },
           {
             "emoji": "👣",
@@ -1751,9 +1781,9 @@
             "texte": "The map fades while you walk and comes back when you stop."
           },
           {
-            "emoji": "🗺️",
-            "titre": "Small map",
-            "texte": "A map in a corner of the screen that follows you. Turn it on in the settings."
+            "emoji": "⚙️",
+            "titre": "Quick settings",
+            "texte": "Pin size, opacity, objective areas, coordinates, locked position: adjust it all right on the map."
           },
           {
             "emoji": "🧩",
@@ -1763,7 +1793,7 @@
           {
             "emoji": "🌍",
             "titre": "French and English",
-            "texte": "Standalone: no other addon required. Retail and WoW Forever."
+            "texte": "A button on the map switches the language. Standalone: no other addon required. Retail and WoW Forever."
           },
           {
             "emoji": "📜",
