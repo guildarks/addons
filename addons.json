@@ -1676,18 +1676,119 @@
       "id": "TTG_Carte",
       "nom": "TTG_Carte",
       "résumé": {
-        "fr": "Carte du monde habillée, compatible avec les autres addons de carte.",
-        "en": "A dressed-up world map, compatible with other map addons."
+        "fr": "Carte du monde et journal des quêtes : recherche, filtres, trajet à pied et en vol, petite carte.",
+        "en": "World map and quest log: search, filters, route on foot and in flight, small map."
       },
       "catégorie": "quest",
       "couleur": "#5ad6c0",
       "icône": "map",
-      "langues": [],
+      "langues": [
+        "fr",
+        "en"
+      ],
       "fonctions": {
-        "fr": [],
-        "en": []
+        "fr": [
+          {
+            "emoji": "🔎",
+            "titre": "Recherche",
+            "texte": "Un panneau à droite pour trouver une quête ou un lieu."
+          },
+          {
+            "emoji": "🎛️",
+            "titre": "Filtres en icônes",
+            "texte": "Quêtes, vols, donjons, trésors, rares : affiche seulement ce que tu veux."
+          },
+          {
+            "emoji": "🧭",
+            "titre": "Trajet",
+            "texte": "Le chemin jusqu'à ta quête ou ton repère, à pied ou en vol, avec le temps restant."
+          },
+          {
+            "emoji": "👣",
+            "titre": "Transparente en marchant",
+            "texte": "La carte s'efface quand tu marches et revient à l'arrêt."
+          },
+          {
+            "emoji": "🗺️",
+            "titre": "Petite carte",
+            "texte": "Une carte dans un coin de l'écran, qui te suit. À activer dans les réglages."
+          },
+          {
+            "emoji": "🧩",
+            "titre": "Avec tes autres addons",
+            "texte": "Prend en charge HandyNotes, RareScanner, TomTom et Questie s'ils sont installés."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "Français et anglais",
+            "texte": "Autonome : aucun autre addon requis. Retail et WoW Forever."
+          },
+          {
+            "emoji": "🤝",
+            "titre": "Merci à MelloCro",
+            "texte": "Routes, vols et transports de WoW Forever : données de MelloUI. Tous les crédits sont dans l'addon."
+          }
+        ],
+        "en": [
+          {
+            "emoji": "🔎",
+            "titre": "Search",
+            "texte": "A panel on the right to find a quest or a place."
+          },
+          {
+            "emoji": "🎛️",
+            "titre": "Icon filters",
+            "texte": "Quests, flights, dungeons, treasures, rares: show only what you want."
+          },
+          {
+            "emoji": "🧭",
+            "titre": "Route",
+            "texte": "The way to your quest or waypoint, on foot or in flight, with the time left."
+          },
+          {
+            "emoji": "👣",
+            "titre": "See-through while walking",
+            "texte": "The map fades while you walk and comes back when you stop."
+          },
+          {
+            "emoji": "🗺️",
+            "titre": "Small map",
+            "texte": "A map in a corner of the screen that follows you. Turn it on in the settings."
+          },
+          {
+            "emoji": "🧩",
+            "titre": "With your other addons",
+            "texte": "Supports HandyNotes, RareScanner, TomTom and Questie when installed."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "French and English",
+            "texte": "Standalone: no other addon required. Retail and WoW Forever."
+          },
+          {
+            "emoji": "🤝",
+            "titre": "Thanks to MelloCro",
+            "texte": "WoW Forever roads, flights and transports: data from MelloUI. Full credits are in the addon."
+          }
+        ]
       },
-      "commandes": [],
+      "commandes": [
+        {
+          "commande": "/ttgca carte",
+          "fr": "ouvrir / fermer la carte",
+          "en": "open / close the map"
+        },
+        {
+          "commande": "/ttgca petite",
+          "fr": "petite carte",
+          "en": "small map"
+        },
+        {
+          "commande": "/ttgca",
+          "fr": "aide",
+          "en": "help"
+        }
+      ],
       "captures": [],
       "latest": {
         "version": "2.62.1",
