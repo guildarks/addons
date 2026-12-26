@@ -1791,31 +1791,51 @@
       ],
       "captures": [],
       "latest": {
-        "version": "2.62.1",
+        "version": "2.62.2",
         "date": "2026-12-26",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_Carte-2.62.1/TTG_Carte-2.62.1.zip",
-        "sha256": "e0d70f411833ceb9db442ddaca20fc43645f6ef27cc3a0c82078e9be17ff5430",
-        "taille": 5400611,
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_Carte-2.62.2/TTG_Carte-2.62.2.zip",
+        "sha256": "12a5545ec7c753ba7f66f617f48663042cc3ecea13f5b4dadb19ed415530ca58",
+        "taille": 5400285,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "Carte refaite : panneau de recherche, filtres en icônes, trajet à pied et en vol, petite carte.",
-            "Français et anglais, bouton FR | EN sur la carte.",
-            "Marche seul, sans autre addon GUILDARKS.",
-            "Routes, vols et transports de WoW Forever : données de MelloUI, par MelloCro. Merci !"
+            "Vols, bateaux, zeppelins, portail et tram de WoW Forever refaits à partir des tables du jeu."
           ],
           "en": [
-            "Redesigned map: search panel, icon filters, route on foot and in flight, small map.",
-            "French and English, FR | EN button on the map.",
-            "Works on its own, no other GUILDARKS addon needed.",
-            "WoW Forever roads, flights and transports: data from MelloUI, by MelloCro. Thank you!"
+            "WoW Forever flights, boats, zeppelins, portal and tram rebuilt from the game's own tables."
           ]
         }
       },
-      "history": []
+      "history": [
+        {
+          "version": "2.62.1",
+          "date": "2026-12-26",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_Carte-2.62.1/TTG_Carte-2.62.1.zip",
+          "sha256": "e0d70f411833ceb9db442ddaca20fc43645f6ef27cc3a0c82078e9be17ff5430",
+          "taille": 5400611,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "Carte refaite : panneau de recherche, filtres en icônes, trajet à pied et en vol, petite carte.",
+              "Français et anglais, bouton FR | EN sur la carte.",
+              "Marche seul, sans autre addon GUILDARKS.",
+              "Routes, vols et transports de WoW Forever : données de MelloUI, par MelloCro. Merci !"
+            ],
+            "en": [
+              "Redesigned map: search panel, icon filters, route on foot and in flight, small map.",
+              "French and English, FR | EN button on the map.",
+              "Works on its own, no other GUILDARKS addon needed.",
+              "WoW Forever roads, flights and transports: data from MelloUI, by MelloCro. Thank you!"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "TTG_CastBar",
