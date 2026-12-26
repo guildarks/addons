@@ -1675,7 +1675,6 @@
     {
       "id": "TTG_Carte",
       "nom": "TTG_Carte",
-      "status": "soon",
       "résumé": {
         "fr": "Carte du monde habillée, compatible avec les autres addons de carte.",
         "en": "A dressed-up world map, compatible with other map addons."
@@ -1690,7 +1689,31 @@
       },
       "commandes": [],
       "captures": [],
-      "latest": null,
+      "latest": {
+        "version": "2.62.1",
+        "date": "2026-12-26",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_Carte-2.62.1/TTG_Carte-2.62.1.zip",
+        "sha256": "e0d70f411833ceb9db442ddaca20fc43645f6ef27cc3a0c82078e9be17ff5430",
+        "taille": 5400611,
+        "jeux": [
+          "retail",
+          "forever"
+        ],
+        "nouveautés": {
+          "fr": [
+            "Carte refaite : panneau de recherche, filtres en icônes, trajet à pied et en vol, petite carte.",
+            "Français et anglais, bouton FR | EN sur la carte.",
+            "Marche seul, sans autre addon GUILDARKS.",
+            "Routes, vols et transports de WoW Forever : données de MelloUI, par MelloCro. Merci !"
+          ],
+          "en": [
+            "Redesigned map: search panel, icon filters, route on foot and in flight, small map.",
+            "French and English, FR | EN button on the map.",
+            "Works on its own, no other GUILDARKS addon needed.",
+            "WoW Forever roads, flights and transports: data from MelloUI, by MelloCro. Thank you!"
+          ]
+        }
+      },
       "history": []
     },
     {
