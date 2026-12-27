@@ -1970,27 +1970,46 @@
         }
       ],
       "latest": {
-        "version": "2.62.4",
+        "version": "2.62.5",
         "date": "2026-12-27",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_Carte-2.62.4/TTG_Carte-2.62.4.zip",
-        "sha256": "ebd70e3d63b64d4aed8b27bd2a27d05b83b937e90260fa83ceaabb15e01dd2a9",
-        "taille": 5586428,
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_Carte-2.62.5/TTG_Carte-2.62.5.zip",
+        "sha256": "18a6b0c9465757fe9ed02f340a6cbd7275314c943f952967e55b9676b28c2c21",
+        "taille": 5586647,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "« M'y emmener » et « Aller ici » : le trajet s'affiche presque aussitôt, au lieu d'une dizaine de secondes au premier trajet sur WoW Forever.",
-            "Minicarte plus large que haute : le trajet s'arrête au bord visible de la carte."
+            "La barre « Recherche RareScanner » n'apparaît plus, coupée et inutilisable, sous les noms de zones. Pour chercher un rare ou un trésor de la carte affichée, utilise le champ de recherche du panneau."
           ],
           "en": [
-            "\"Take me there\" and \"Go here\": the route shows almost at once, instead of about ten seconds for the first route on WoW Forever.",
-            "Minimap wider than tall: the route stops at the visible edge of the map."
+            "The RareScanner search bar no longer shows up, cut off and unusable, under the zone names. To find a rare or treasure on the current map, use the panel's search field."
           ]
         }
       },
       "history": [
+        {
+          "version": "2.62.4",
+          "date": "2026-12-27",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_Carte-2.62.4/TTG_Carte-2.62.4.zip",
+          "sha256": "ebd70e3d63b64d4aed8b27bd2a27d05b83b937e90260fa83ceaabb15e01dd2a9",
+          "taille": 5586428,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "« M'y emmener » et « Aller ici » : le trajet s'affiche presque aussitôt, au lieu d'une dizaine de secondes au premier trajet sur WoW Forever.",
+              "Minicarte plus large que haute : le trajet s'arrête au bord visible de la carte."
+            ],
+            "en": [
+              "\"Take me there\" and \"Go here\": the route shows almost at once, instead of about ten seconds for the first route on WoW Forever.",
+              "Minimap wider than tall: the route stops at the visible edge of the map."
+            ]
+          }
+        },
         {
           "version": "2.62.2",
           "date": "2026-12-26",
