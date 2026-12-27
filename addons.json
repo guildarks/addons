@@ -1970,25 +1970,44 @@
         }
       ],
       "latest": {
-        "version": "2.62.5",
+        "version": "2.62.6",
         "date": "2026-12-27",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_Carte-2.62.5/TTG_Carte-2.62.5.zip",
-        "sha256": "18a6b0c9465757fe9ed02f340a6cbd7275314c943f952967e55b9676b28c2c21",
-        "taille": 5586647,
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_Carte-2.62.6/TTG_Carte-2.62.6.zip",
+        "sha256": "b226a5bd8d275144526f47f67dfdb563a20a5c28cec24563442867446a7969bf",
+        "taille": 5587225,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "La barre « Recherche RareScanner » n'apparaît plus, coupée et inutilisable, sous les noms de zones. Pour chercher un rare ou un trésor de la carte affichée, utilise le champ de recherche du panneau."
+            "WoW Forever : correction visant l'erreur « ADDON BLOCKED: Button:SetPassThroughButtons() » en combat. La carte du jeu change maintenant de zone par le code du jeu."
           ],
           "en": [
-            "The RareScanner search bar no longer shows up, cut off and unusable, under the zone names. To find a rare or treasure on the current map, use the panel's search field."
+            "WoW Forever: fix aimed at the “ADDON BLOCKED: Button:SetPassThroughButtons()” error in combat. The game's map now changes zone through the game's own code."
           ]
         }
       },
       "history": [
+        {
+          "version": "2.62.5",
+          "date": "2026-12-27",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_Carte-2.62.5/TTG_Carte-2.62.5.zip",
+          "sha256": "18a6b0c9465757fe9ed02f340a6cbd7275314c943f952967e55b9676b28c2c21",
+          "taille": 5586647,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "La barre « Recherche RareScanner » n'apparaît plus, coupée et inutilisable, sous les noms de zones. Pour chercher un rare ou un trésor de la carte affichée, utilise le champ de recherche du panneau."
+            ],
+            "en": [
+              "The RareScanner search bar no longer shows up, cut off and unusable, under the zone names. To find a rare or treasure on the current map, use the panel's search field."
+            ]
+          }
+        },
         {
           "version": "2.62.4",
           "date": "2026-12-27",
