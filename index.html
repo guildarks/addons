@@ -4,19 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GUILDARKS Addons</title>
-<meta name="description" content="Addons World of Warcraft GUILDARKS : autonomes, en français et en anglais, pour Retail et WoW Forever.">
+<meta name="description" content="Des addons World of Warcraft qui marchent chacun tout seul, en français et en anglais, sur Retail et WoW Forever.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GUILDARKS Addons">
+<meta property="og:title" content="GUILDARKS Addons">
+<meta property="og:description" content="Des addons World of Warcraft qui marchent chacun tout seul, en français et en anglais, sur Retail et WoW Forever.">
+<meta property="og:url" content="https://guildarks.github.io/addons/">
+<meta property="og:image" content="https://guildarks.github.io/addons/assets/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090b12">
 <link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
+<!-- blocking="render" : la page s'affiche déjà dans la bonne langue, et la carte peut glisser vers sa fiche. -->
+<script src="assets/site.js" defer blocking="render"></script>
 </head>
 <body data-page="home">
-<nav class="top"><div class="wrap">
-  <a class="brand" href="index.html"><img alt="" src="assets/logo.png" width="34" height="34"><b>GUILDARKS <em>Addons</em></b></a>
-  <div class="links" id="links"><a href="index.html" data-r="home" data-i="nav_home">Accueil</a><a href="addons.html" data-r="addons" data-i="nav_addons">Addons</a><a href="install.html" data-r="install" data-i="nav_install">Installation</a></div>
+<nav class="nav">
+  <a class="brand" href="index.html"><img src="assets/logo.png" width="34" height="34" alt=""><span>GUILDARKS <em>Addons</em></span></a>
+  <div class="lks"><a class="lk on" href="index.html" data-i="nav_home" aria-current="page">Accueil</a><a class="lk" href="addons.html" data-i="nav_addons">Addons</a><a class="lk" href="install.html" data-i="nav_install">Installation</a></div>
   <span class="sp"></span>
-  <div class="lang" id="lang"><i></i><button class="on" data-l="fr" aria-pressed="true">FR</button><button data-l="en" aria-pressed="false">EN</button></div>
-  <a class="gh" href="https://github.com/guildarks/addons" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .8.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 015 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg><span>GitHub</span></a>
-  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
-</div></nav>
+  <button class="kb" id="kb" type="button" data-al="find" aria-label="Rechercher" aria-haspopup="dialog" aria-keyshortcuts="Control+K"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span data-i="find">Rechercher</span><kbd>Ctrl K</kbd></button>
+  <a class="gh" href="https://github.com/guildarks/addons" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .8.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 015 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg><span>GitHub</span></a>
+  <div class="lg" id="lang"><button type="button" data-l="fr" lang="fr" aria-label="Français" aria-pressed="true" class="on">FR</button><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+</nav>
 
 <main id="p-home"><div class="wrap">
   <section class="hero">
@@ -39,10 +52,9 @@
   <h2 class="sec" data-i="feat">À la une</h2>
   <p class="secd" data-i="featd">Les derniers addons mis à jour.</p>
   <div class="grid" id="featGrid"></div>
-</div></main>
+</div><div class="wrap" id="msg"></div></main>
 
-<footer><div class="wrap"><span>© 2026 GUILDARKS — <span data-i="rights">Tous droits réservés.</span></span><span data-i="foot">World of Warcraft est une marque de Blizzard Entertainment. Site non affilié à Blizzard.</span></div></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/site.js"></script>
+<footer class="ft"><div class="w"><span>© 2026 GUILDARKS. <span data-i="rights">Tous droits réservés.</span></span><a href="https://github.com/guildarks/addons" rel="noopener">GitHub</a><a id="ftRep" href="https://tally.so/r/5X2BaM" target="_blank" rel="noopener" data-i="rep">Signaler un problème</a><span data-i="foot">World of Warcraft est une marque de Blizzard Entertainment. Site non affilié à Blizzard.</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
 </body>
 </html>
