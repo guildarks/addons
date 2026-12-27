@@ -1060,25 +1060,44 @@
         }
       ],
       "latest": {
-        "version": "0.18.3",
-        "date": "2026-12-21",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_InfoBar-0.18.3/TTG_InfoBar-0.18.3.zip",
-        "sha256": "2bf2db751e173c43e90a892940204125ad4bb4e7008bed12be94a0f8163c1818",
-        "taille": 408293,
+        "version": "0.18.5",
+        "date": "2026-12-27",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_InfoBar-0.18.5/TTG_InfoBar-0.18.5.zip",
+        "sha256": "9376a184cd44d38b9df2036ea671a7e9e73f3d2be8b37c039f1bdf5e7da6d55f",
+        "taille": 408623,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "Une police introuvable n'est plus signalée qu'une seule fois dans le chat, pour toute la suite GUILDARKS (au lieu d'une fois par addon)."
+            "Les listes déroulantes des réglages s'affichent bien au-dessus de la fenêtre ouverte depuis Échap > Options. WoW Forever : une police absente ne bloque plus l'affichage des réglages."
           ],
           "en": [
-            "A missing font is now reported only once in the chat for the whole GUILDARKS suite (instead of once per addon)."
+            "Dropdown lists in the settings now show above the window opened from Esc > Options. WoW Forever: a missing font no longer breaks the settings page."
           ]
         }
       },
       "history": [
+        {
+          "version": "0.18.3",
+          "date": "2026-12-21",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_InfoBar-0.18.3/TTG_InfoBar-0.18.3.zip",
+          "sha256": "2bf2db751e173c43e90a892940204125ad4bb4e7008bed12be94a0f8163c1818",
+          "taille": 408293,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "Une police introuvable n'est plus signalée qu'une seule fois dans le chat, pour toute la suite GUILDARKS (au lieu d'une fois par addon)."
+            ],
+            "en": [
+              "A missing font is now reported only once in the chat for the whole GUILDARKS suite (instead of once per addon)."
+            ]
+          }
+        },
         {
           "version": "0.18.2",
           "date": "2026-12-21",
