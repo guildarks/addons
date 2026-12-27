@@ -2531,6 +2531,168 @@
           "empreinte": "51a51b73c36d6090"
         }
       ]
+    },
+    {
+      "id": "TTG_Minimap",
+      "nom": "TTG_Minimap",
+      "status": "soon",
+      "résumé": {
+        "fr": "Ta minicarte, à ta façon : quatre formes, des textes bien rangés, le courrier en un coup d'œil et une barre d'outils au survol.",
+        "en": "Your minimap, your way: four shapes, tidy texts, mail at a glance and a toolbar on hover."
+      },
+      "catégorie": "ui",
+      "couleur": "#e58b4a",
+      "icône": "map",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "fonctions": {
+        "fr": [
+          {
+            "emoji": "🗺️",
+            "titre": "Quatre formes",
+            "texte": "Arrondie, Ronde, Carrée ou Octogone, à choisir sur des vignettes. Largeur et hauteur libres."
+          },
+          {
+            "emoji": "✨",
+            "titre": "Liseré au choix",
+            "texte": "Verre, Moderne, Simple ou aucun, avec ta couleur et ton épaisseur. Il suit exactement la forme."
+          },
+          {
+            "emoji": "📍",
+            "titre": "Textes bien rangés",
+            "texte": "Nom de zone, coordonnées et heure : dans la carte, en bandeau dessous, au survol ou placés librement."
+          },
+          {
+            "emoji": "✉️",
+            "titre": "Courrier",
+            "texte": "Une icône animée et une pastille avec le nombre de lettres. Compte exact après un passage à la boîte ; « 3+ » veut dire au moins trois."
+          },
+          {
+            "emoji": "🧭",
+            "titre": "Repère du nord",
+            "texte": "Un « N » au bord de la carte, qui tourne avec elle."
+          },
+          {
+            "emoji": "🖱️",
+            "titre": "Barre au survol",
+            "texte": "Zoom, pistage, calendrier, grande carte et agrandissement, seulement quand tu passes la souris."
+          },
+          {
+            "emoji": "👥",
+            "titre": "Difficulté du donjon",
+            "texte": "Une icône à côté de la carte ; sur WoW Forever, elle donne le nombre de joueurs du donjon."
+          },
+          {
+            "emoji": "🧲",
+            "titre": "Déplacement facile",
+            "texte": "Glisse la carte : elle s'aimante aux quatre coins. Tire le coin doré pour changer sa taille."
+          },
+          {
+            "emoji": "🤫",
+            "titre": "Discrète en combat",
+            "texte": "La carte peut s'effacer à moitié pendant les combats. À activer dans les réglages."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "Français et anglais",
+            "texte": "Autonome : aucun autre addon requis. Retail et WoW Forever."
+          }
+        ],
+        "en": [
+          {
+            "emoji": "🗺️",
+            "titre": "Four shapes",
+            "texte": "Rounded, Round, Square or Octagon, picked from thumbnails. Any width and height."
+          },
+          {
+            "emoji": "✨",
+            "titre": "Your border",
+            "texte": "Glass, Modern, Simple or none, in your color and thickness. It follows the shape exactly."
+          },
+          {
+            "emoji": "📍",
+            "titre": "Tidy texts",
+            "texte": "Zone name, coordinates and clock: inside the map, in a strip below, on hover or placed freely."
+          },
+          {
+            "emoji": "✉️",
+            "titre": "Mail",
+            "texte": "An animated icon and a badge with the number of letters. Exact after a visit to the mailbox; “3+” means at least three."
+          },
+          {
+            "emoji": "🧭",
+            "titre": "North marker",
+            "texte": "An “N” on the edge of the map that turns with it."
+          },
+          {
+            "emoji": "🖱️",
+            "titre": "Hover bar",
+            "texte": "Zoom, tracking, calendar, world map and enlarge, only when you hover the map."
+          },
+          {
+            "emoji": "👥",
+            "titre": "Dungeon difficulty",
+            "texte": "An icon next to the map; on WoW Forever it shows the dungeon's player count."
+          },
+          {
+            "emoji": "🧲",
+            "titre": "Easy placement",
+            "texte": "Drag the map: it snaps to the four corners. Pull the gold corner to resize it."
+          },
+          {
+            "emoji": "🤫",
+            "titre": "Discreet in combat",
+            "texte": "The map can fade to half during fights. Turn it on in the settings."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "French and English",
+            "texte": "Standalone: no other addon required. Retail and WoW Forever."
+          }
+        ]
+      },
+      "commandes": [
+        {
+          "commande": "/ttgmm",
+          "fr": "ouvrir les réglages",
+          "en": "open the settings"
+        },
+        {
+          "commande": "/ttgmm unlock",
+          "fr": "déplacer la carte",
+          "en": "move the map"
+        },
+        {
+          "commande": "/ttgmm lock",
+          "fr": "verrouiller la carte",
+          "en": "lock the map"
+        },
+        {
+          "commande": "/ttgmm centre",
+          "fr": "ramener une carte perdue au milieu de l'écran",
+          "en": "bring a lost map back to the middle of the screen"
+        },
+        {
+          "commande": "/ttgmm off",
+          "fr": "rendre la minicarte au jeu (« on » : la reprendre)",
+          "en": "give the minimap back to the game (“on” to take it back)"
+        },
+        {
+          "commande": "/ttgmm lang en",
+          "fr": "changer de langue : fr, en ou auto",
+          "en": "change language: fr, en or auto"
+        },
+        {
+          "commande": "/ttgmm reset",
+          "fr": "revenir aux réglages par défaut",
+          "en": "restore the default settings"
+        }
+      ],
+      "captures": [],
+      "latest": null,
+      "history": []
     }
   ],
   "updater": {
