@@ -1912,25 +1912,46 @@
         }
       ],
       "latest": {
-        "version": "2.62.2",
-        "date": "2026-12-26",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_Carte-2.62.2/TTG_Carte-2.62.2.zip",
-        "sha256": "12a5545ec7c753ba7f66f617f48663042cc3ecea13f5b4dadb19ed415530ca58",
-        "taille": 5400285,
+        "version": "2.62.4",
+        "date": "2026-12-27",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_Carte-2.62.4/TTG_Carte-2.62.4.zip",
+        "sha256": "ebd70e3d63b64d4aed8b27bd2a27d05b83b937e90260fa83ceaabb15e01dd2a9",
+        "taille": 5586428,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "Vols, bateaux, zeppelins, portail et tram de WoW Forever refaits à partir des tables du jeu."
+            "« M'y emmener » et « Aller ici » : le trajet s'affiche presque aussitôt, au lieu d'une dizaine de secondes au premier trajet sur WoW Forever.",
+            "Minicarte plus large que haute : le trajet s'arrête au bord visible de la carte."
           ],
           "en": [
-            "WoW Forever flights, boats, zeppelins, portal and tram rebuilt from the game's own tables."
+            "\"Take me there\" and \"Go here\": the route shows almost at once, instead of about ten seconds for the first route on WoW Forever.",
+            "Minimap wider than tall: the route stops at the visible edge of the map."
           ]
         }
       },
       "history": [
+        {
+          "version": "2.62.2",
+          "date": "2026-12-26",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_Carte-2.62.2/TTG_Carte-2.62.2.zip",
+          "sha256": "12a5545ec7c753ba7f66f617f48663042cc3ecea13f5b4dadb19ed415530ca58",
+          "taille": 5400285,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "Vols, bateaux, zeppelins, portail et tram de WoW Forever refaits à partir des tables du jeu."
+            ],
+            "en": [
+              "WoW Forever flights, boats, zeppelins, portal and tram rebuilt from the game's own tables."
+            ]
+          }
+        },
         {
           "version": "2.62.1",
           "date": "2026-12-26",
