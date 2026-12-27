@@ -774,25 +774,44 @@
         }
       ],
       "latest": {
-        "version": "3.25.2",
-        "date": "2026-12-21",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_ActionBars-3.25.2/TTG_ActionBars-3.25.2.zip",
-        "sha256": "b1fae1c4e4338e1f9aeb12fea75381a6812a97a3d7a94e8808c0e0d914650f80",
-        "taille": 508865,
+        "version": "3.25.3",
+        "date": "2026-12-27",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_ActionBars-3.25.3/TTG_ActionBars-3.25.3.zip",
+        "sha256": "03d4d76726a8f1a84fa1370ffcc991bcf902c44eb4f9890810820d3f2255bda9",
+        "taille": 509081,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "Une police introuvable n'est plus signalée qu'une seule fois dans le chat, pour toute la suite GUILDARKS (au lieu d'une fois par addon)."
+            "Les listes déroulantes des réglages s'affichent bien au-dessus de la fenêtre ouverte depuis Échap > Options."
           ],
           "en": [
-            "A missing font is now reported only once in the chat for the whole GUILDARKS suite (instead of once per addon)."
+            "Dropdown lists in the settings now show above the window opened from Esc > Options."
           ]
         }
       },
       "history": [
+        {
+          "version": "3.25.2",
+          "date": "2026-12-21",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_ActionBars-3.25.2/TTG_ActionBars-3.25.2.zip",
+          "sha256": "b1fae1c4e4338e1f9aeb12fea75381a6812a97a3d7a94e8808c0e0d914650f80",
+          "taille": 508865,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "Une police introuvable n'est plus signalée qu'une seule fois dans le chat, pour toute la suite GUILDARKS (au lieu d'une fois par addon)."
+            ],
+            "en": [
+              "A missing font is now reported only once in the chat for the whole GUILDARKS suite (instead of once per addon)."
+            ]
+          }
+        },
         {
           "version": "3.25.1",
           "date": "2026-12-21",
