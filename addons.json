@@ -2690,7 +2690,57 @@
           "en": "restore the default settings"
         }
       ],
-      "captures": [],
+      "captures": [
+        {
+          "src": "captures/TTG_Minimap/01-minicarte.png",
+          "mini": "captures/TTG_Minimap/miniatures/01-minicarte.png.webp",
+          "largeur": 267,
+          "hauteur": 274,
+          "empreinte": "c8e9689f84ef5ecb"
+        },
+        {
+          "src": "captures/TTG_Minimap/02-forme.png",
+          "mini": "captures/TTG_Minimap/miniatures/02-forme.png.webp",
+          "largeur": 813,
+          "hauteur": 611,
+          "empreinte": "2e4b2671a900beef"
+        },
+        {
+          "src": "captures/TTG_Minimap/03-style.png",
+          "mini": "captures/TTG_Minimap/miniatures/03-style.png.webp",
+          "largeur": 806,
+          "hauteur": 612,
+          "empreinte": "31d3adb83a95ffe4"
+        },
+        {
+          "src": "captures/TTG_Minimap/04-infos.png",
+          "mini": "captures/TTG_Minimap/miniatures/04-infos.png.webp",
+          "largeur": 814,
+          "hauteur": 617,
+          "empreinte": "fa21cd2ca177748d"
+        },
+        {
+          "src": "captures/TTG_Minimap/05-alertes.png",
+          "mini": "captures/TTG_Minimap/miniatures/05-alertes.png.webp",
+          "largeur": 813,
+          "hauteur": 610,
+          "empreinte": "c12a85a98910af7f"
+        },
+        {
+          "src": "captures/TTG_Minimap/06-place.png",
+          "mini": "captures/TTG_Minimap/miniatures/06-place.png.webp",
+          "largeur": 822,
+          "hauteur": 612,
+          "empreinte": "782e795abaaa9b90"
+        },
+        {
+          "src": "captures/TTG_Minimap/carte.png",
+          "mini": "captures/TTG_Minimap/miniatures/carte.png.webp",
+          "largeur": 800,
+          "hauteur": 450,
+          "empreinte": "8d4ce89aa5e730b8"
+        }
+      ],
       "latest": null,
       "history": []
     }
