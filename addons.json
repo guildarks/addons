@@ -2364,25 +2364,44 @@
         }
       ],
       "latest": {
-        "version": "0.11.1",
+        "version": "0.11.6",
         "date": "2026-12-27",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_ExpBar-0.11.1/TTG_ExpBar-0.11.1.zip",
-        "sha256": "ae915b9859106bdb2e8df675cb9498358550eb72f6eb639241b8644570aa9150",
-        "taille": 611698,
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_ExpBar-0.11.6/TTG_ExpBar-0.11.6.zip",
+        "sha256": "f2e6b4548f98d7330de37e682cff154d59a968be68b155b5336de63ccc23ebd8",
+        "taille": 612818,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "Le niveau est maintenant bien centré dans son médaillon."
+            "Le chiffre du niveau est centré dans les deux médaillons."
           ],
           "en": [
-            "The level is now properly centered in its medallion."
+            "The level number is now centered in both medallions."
           ]
         }
       },
       "history": [
+        {
+          "version": "0.11.1",
+          "date": "2026-12-27",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_ExpBar-0.11.1/TTG_ExpBar-0.11.1.zip",
+          "sha256": "ae915b9859106bdb2e8df675cb9498358550eb72f6eb639241b8644570aa9150",
+          "taille": 611698,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "Le niveau est maintenant bien centré dans son médaillon."
+            ],
+            "en": [
+              "The level is now properly centered in its medallion."
+            ]
+          }
+        },
         {
           "version": "0.11.0",
           "date": "2026-12-25",
