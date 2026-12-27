@@ -2535,7 +2535,6 @@
     {
       "id": "TTG_Minimap",
       "nom": "TTG_Minimap",
-      "status": "soon",
       "résumé": {
         "fr": "Ta minicarte, à ta façon : quatre formes, des textes bien rangés, le courrier en un coup d'œil et une barre d'outils au survol.",
         "en": "Your minimap, your way: four shapes, tidy texts, mail at a glance and a toolbar on hover."
@@ -2741,7 +2740,31 @@
           "empreinte": "8d4ce89aa5e730b8"
         }
       ],
-      "latest": null,
+      "latest": {
+        "version": "0.24.1",
+        "date": "2026-12-27",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_Minimap-0.24.1/TTG_Minimap-0.24.1.zip",
+        "sha256": "98d519e1e7b700173f580e7a858d0d00de4b129c61c69ea8f8ef4f2891a2dccd",
+        "taille": 494897,
+        "jeux": [
+          "retail",
+          "forever"
+        ],
+        "nouveautés": {
+          "fr": [
+            "Première version publique.",
+            "Quatre formes, liseré et textes au choix, barre d'outils au survol.",
+            "Le nombre de lettres sur l'icône animée du courrier, et le nord indiqué par un « N ».",
+            "Français et anglais. Marche seul, sur Retail et WoW Forever."
+          ],
+          "en": [
+            "First public version.",
+            "Four shapes, your choice of border and texts, and a toolbar on hover.",
+            "Number of letters on the animated mail icon, and an “N” marking north.",
+            "French and English. Works on its own, on Retail and WoW Forever."
+          ]
+        }
+      },
       "history": []
     }
   ],
