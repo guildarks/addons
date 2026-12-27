@@ -63,9 +63,6 @@ const T = {
   inst: ['Installer un addon', 'Install an addon'],
   instd: ['Deux façons : avec GUILDARKS Updater (Windows), qui installe et met à jour tes addons pour toi, ou à la main en quatre étapes.',
           'Two ways: with GUILDARKS Updater (Windows), which installs and updates your addons for you, or by hand in four steps.'],
-  updDl: ['Télécharger GUILDARKS Updater', 'Download GUILDARKS Updater'],
-  updNote: ['Windows peut afficher « Windows a protégé votre ordinateur » : le programme n\'est pas signé. Clique « Informations complémentaires », puis « Exécuter quand même ».',
-            'Windows may show "Windows protected your PC": the program is not signed. Click "More info", then "Run anyway".'],
   updMore: ['En savoir plus', 'Learn more'],
   m1: ['Avec GUILDARKS Updater', 'With GUILDARKS Updater'],
   up_p: ['Un petit programme Windows qui trouve tes jeux (Retail et WoW Forever), installe les addons GUILDARKS que tu choisis et les tient à jour. Il sauvegarde chaque version avant de la remplacer et se met à jour tout seul.',
@@ -74,16 +71,15 @@ const T = {
        'Download the installer with the button above, then run it. It installs for your Windows account, without admin rights, with a shortcut on the desktop and in the Start menu.'],
   s2: ['Si Windows affiche « Windows a protégé votre ordinateur » (SmartScreen) : clique « Informations complémentaires », puis « Exécuter quand même ».',
        'If Windows shows "Windows protected your PC" (SmartScreen): click "More info", then "Run anyway".'],
-  s2b: ['C\'est normal : GUILDARKS Updater n\'est pas signé (un certificat de signature est payant). Tu peux vérifier le fichier avec son empreinte SHA-256, en bas de cette page.',
-        'This is expected: GUILDARKS Updater is not signed (a code-signing certificate costs money). You can check the file with its SHA-256 fingerprint, at the bottom of this page.'],
+  s2b: ['C\'est normal : GUILDARKS Updater n\'est pas signé (un certificat de signature est payant). Tu peux vérifier le fichier avec son empreinte SHA-256, plus bas.',
+        'This is expected: GUILDARKS Updater is not signed (a code-signing certificate costs money). You can check the file with its SHA-256 fingerprint, below.'],
   s3: ['Ouvre GUILDARKS Updater : il trouve tes jeux. Choisis tes addons et clique « Installer ». Ensuite, « Tout mettre à jour » suffit.',
        'Open GUILDARKS Updater: it finds your games. Pick your addons and click "Install". After that, "Update all" is all you need.'],
   s4: ['Pour le désinstaller : Paramètres Windows → Applications. Il ne touche jamais à tes addons installés, ni à tes jeux, ni à tes réglages de jeu (WTF). La case « Supprimer aussi mes réglages et sauvegardes » (décochée par défaut) efface seulement ses propres réglages.',
        'To uninstall it: Windows Settings → Apps. It never touches your installed addons, your games or your game settings (WTF). The "Also delete my settings and backups" box (unchecked by default) only deletes its own settings.'],
   m2: ['À la main', 'By hand'],
-  t1: ['Télécharge le zip sur la fiche de l\'addon.', 'Download the zip from the addon\'s page.'],
+  t1: ['Télécharge le zip sur la fiche de l\'addon : <a class="lien" href="addons.html">voir les addons</a>.', 'Download the zip from the addon\'s page: <a class="lien" href="addons.html">browse the addons</a>.'],
   t2: ['Ouvre le dossier des addons de ton jeu :', 'Open your game\'s addons folder:'],
-  t2b: ['Pour WoW Forever : <code>_forever_</code> au lieu de <code>_retail_</code>.', 'For WoW Forever: <code>_forever_</code> instead of <code>_retail_</code>.'],
   t3: ['Extrais le zip dedans : tu dois obtenir un dossier au nom de l\'addon (par exemple « TTG_Bags ») avec son fichier .toc à l\'intérieur.',
        'Extract the zip there: you should get a folder named after the addon (for example "TTG_Bags") with its .toc file inside.'],
   t3b: ['Pas de dossier en double (<code>AddOns\\TTG_Bags\\TTG_Bags</code>) : le jeu ne le verrait pas.', 'No doubled folder (<code>AddOns\\TTG_Bags\\TTG_Bags</code>): the game would not see it.'],
@@ -94,7 +90,9 @@ const T = {
   m4: ['Vérifier le fichier (facultatif)', 'Check the file (optional)'],
   v1: ['Chaque fiche donne l\'empreinte SHA-256 du zip. Sous Windows, ouvre PowerShell dans le dossier du zip et tape :', 'Each page gives the zip\'s SHA-256 fingerprint. On Windows, open PowerShell in the zip\'s folder and type:'],
   v2: ['Le résultat doit être identique à l\'empreinte de la fiche. Sinon, ne l\'installe pas et retélécharge-le.', 'The result must match the fingerprint on the page. If not, do not install it: download it again.'],
-  v3: ['Empreinte SHA-256 de l\'installeur de GUILDARKS Updater (même commande, avec son nom de fichier) :', 'SHA-256 fingerprint of the GUILDARKS Updater installer (same command, with its file name):'],
+  v0: ['Sous Windows, ouvre PowerShell dans le dossier de l\'installeur et tape :', 'On Windows, open PowerShell in the installer\'s folder and type:'],
+  v3: ['Le résultat doit être identique à l\'empreinte SHA-256 de l\'installeur :', 'The result must match the installer\'s SHA-256 fingerprint:'],
+  v2u: ['Sinon, ne lance pas le fichier et retélécharge-le.', 'If not, do not run the file: download it again.'],
   copy: ['Copier', 'Copy'], copied: ['Copié', 'Copied'], copyFail: ['Copie impossible : sélectionne le texte à la main.', 'Could not copy: select the text by hand.'],
   rights: ['Tous droits réservés.', 'All rights reserved.'],
   foot: ['World of Warcraft est une marque de Blizzard Entertainment. Site non affilié à Blizzard.', 'World of Warcraft is a trademark of Blizzard Entertainment. This site is not affiliated with Blizzard.'],
@@ -280,6 +278,8 @@ function renderUpdater() {
   const u = updater();
   $$('[data-upd]').forEach(e => { const h = updBouton(e.dataset.upd); if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; } });
   $$('[data-updsha]').forEach(e => { e.textContent = u && /^[0-9a-f]{64}$/i.test(String(u.sha256 || '')) ? u.sha256 : '—'; });
+  const c = $('[data-copy=shaU]');   // rien à copier tant que l'empreinte est inconnue
+  if (c) c.hidden = $('#shaU').textContent === '—';
 }
 /* Bouton d'un zip ; une adresse refusée par safeUrl donne un bouton éteint. */
 function zipLien(a, r, cls, dedans, label) {
@@ -516,7 +516,7 @@ function brancherOnglets(z, choisirOnglet) {
   z.addEventListener('keydown', e => {
     const l = $$('[role=tab]', z), i = l.indexOf(document.activeElement);
     const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: l.length - 1 }[e.key];
-    if (i < 0 || j === undefined) return;
+    if (i < 0 || j === undefined || e.altKey || e.ctrlKey || e.metaKey) return;   // Alt+gauche = page précédente
     e.preventDefault(); const b = l[(j + l.length) % l.length]; choisirOnglet(b.dataset.t); b.focus();
   });
 }
@@ -541,6 +541,26 @@ document.addEventListener('click', e => {
   jeu = +b.dataset.jeu; $('#pth').textContent = chemin();
   $$('[data-jeu]').forEach(x => { const o = +x.dataset.jeu === jeu; x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); });
 });
+
+/* ---------- page Installation : #updater ou #manuel dans l'adresse ouvre le bon onglet ---------- */
+const voie = () => (location.hash === '#manuel' ? 'manuel' : 'updater');
+/* Marche aussi sans addons.json : les commandes gardent alors « x.y.z ». */
+function renderInstall() {
+  poser($('#etapes'), aLaMain('t1'));
+  const u = updater(), l = addons().filter(published), a = l.find(x => x.id === 'TTG_Bags') || l[0];
+  const commande = f => `Get-FileHash .\\${f} -Algorithm SHA256`;
+  $('#cmdU').textContent = commande(`GUILDARKS-Updater-${u ? u.version : 'x.y.z'}-setup.exe`);
+  $('#cmdZ').textContent = commande(a ? `${a.id}-${a.latest.version}.zip` : 'TTG_Bags-x.y.z.zip');
+}
+if (PAGE === 'install') {
+  const how = $('#how');
+  marquerOnglet(how, voie());
+  brancherOnglets(how, k => {
+    marquerOnglet(how, k);
+    try { history.replaceState(history.state, '', '#' + k); } catch (e) {}   // l'adresse se partage
+  });
+  addEventListener('hashchange', () => { marquerOnglet(how, voie()); $('#' + voie()).scrollIntoView(); });
+}
 
 /* ---------- fiche ---------- */
 /* Retour de connexion GitHub (?giscus=…) ou lien direct vers les commentaires : on ouvre leur onglet. */
@@ -599,7 +619,7 @@ function montrer(i, anime = true) {
   const b = $('#big'), v = vues[vueN = i];
   b.className = 'big im' + forme(v.s, 1.5, 2, 0);
   b.setAttribute('aria-label', `${t('zoom')} : ${v.cap}`);
-  poser(b, image(v.s, v.src, '', ''));
+  poser(b, image(v.s, v.src, '', ' fetchpriority="high"'));
   if (anime && !RM.matches) $$('img', b)[1].animate([{ opacity: 0, transform: 'scale(1.03)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' });
   $('#legT').textContent = v.leg; $('#legN').textContent = position();
   $$('#th button').forEach((x, j) => { x.classList.toggle('on', j === i); x.setAttribute('aria-current', j === i); });
@@ -754,6 +774,7 @@ addEventListener('pagereveal', e => {
 /* ---------- rendu selon la langue ---------- */
 function renderPage() {
   if (palRendu && ovNom === 'pal') palRendu();
+  if (PAGE === 'install') renderInstall();
   if (!DATA) return;
   renderUpdater();
   if (PAGE === 'home') renderHome();
