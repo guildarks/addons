@@ -44,7 +44,8 @@ const T = {
   w2t: ['Léger et sans taint', 'Light and taint-free'], w2d: ['Pensés pour le combat : aucune action bloquée, peu de mémoire.', 'Built for combat: no blocked actions, low memory.'],
   w3t: ['Fichiers vérifiables', 'Files you can check'], w3d: ['Chaque zip est publié sur GitHub avec son empreinte SHA-256.', 'Every zip is published on GitHub with its SHA-256 fingerprint.'],
   cmT: ['Commentaires', 'Comments'], cmD: ['Un souci, une idée, une question ? Écris-le ici (il faut un compte GitHub, gratuit). Pour un bug, donne ta version de l’addon et du jeu (Retail ou Forever).', 'A problem, an idea, a question? Write it here (a free GitHub account is needed). For a bug, give your addon version and your game (Retail or Forever).'],
-  cmRep: ['Signaler un problème sans compte', 'Report a problem, no account'], cmRepD: ['Formulaire privé : seul GUILDARKS le lit.', 'Private form: only GUILDARKS reads it.'],
+  cmRep: ['Signaler un problème sans compte', 'Report a problem, no account'],
+  repD: ['Un bug, une idée, une question ? Le formulaire est privé (seul GUILDARKS le lit) et ne demande pas de compte.', 'A bug, an idea, a question? The form is private (only GUILDARKS reads it) and needs no account.'],
   feat: ['Dernières mises à jour', 'Latest updates'], featd: ['Ce qui vient de changer, addon par addon.', 'What just changed, addon by addon.'],
   upd_c: ['GUILDARKS Updater', 'GUILDARKS Updater'], dlu: ['Télécharger pour Windows', 'Download for Windows'],
   upH: ['Un clic, et tout est à jour', 'One click and everything is up to date'],
@@ -57,7 +58,7 @@ const T = {
   q3: ['Le désinstaller', 'Uninstall it'],
   a3: ['Paramètres Windows, puis Applications. Tes addons, tes jeux et tes réglages de jeu ne sont pas touchés.', 'Windows Settings, then Apps. Your addons, games and game settings are not touched.'],
   inU: ['Installation…', 'Installing…'], okU: ['À jour', 'Up to date'], wtU: ['En attente', 'Waiting'], allU: ['Tout est à jour', 'Everything is up to date'], woU: ['Mise à jour en cours…', 'Updating…'],
-  all: ['Tous les addons', 'All addons'], alld: ['Clique sur un addon pour voir sa fiche et le télécharger.', 'Click an addon to see its page and download it.'],
+  all: ['Tous les addons', 'All addons'], alld: ['Clique sur un addon pour ouvrir sa fiche.', 'Click an addon to open its page.'],
   ph: ['Nom ou fonction : sacs, quête, minicarte…', 'Name or feature: bags, quest, minimap…'], none: ['Aucun addon ne correspond. Essaie un autre mot.', 'No addon matches. Try another word.'],
   inst: ['Installer un addon', 'Install an addon'],
   instd: ['Deux façons : avec GUILDARKS Updater (Windows), qui installe et met à jour tes addons pour toi, ou à la main en quatre étapes.',
@@ -97,16 +98,15 @@ const T = {
   copy: ['Copier', 'Copy'], copied: ['Copié', 'Copied'], copyFail: ['Copie impossible : sélectionne le texte à la main.', 'Could not copy: select the text by hand.'],
   rights: ['Tous droits réservés.', 'All rights reserved.'],
   foot: ['World of Warcraft est une marque de Blizzard Entertainment. Site non affilié à Blizzard.', 'World of Warcraft is a trademark of Blizzard Entertainment. This site is not affiliated with Blizzard.'],
-  back: ['Tous les addons', 'All addons'], dl: ['Télécharger', 'Download'], soon: ['Bientôt', 'Soon'],
-  tab_desc: ['Description', 'Description'], tab_shots: ['Captures', 'Screenshots'], tab_rel: ['Versions', 'Releases'], tab_inst: ['Installation', 'Install'],
-  shot: ['Capture', 'Screenshot'], lbPrev: ['Capture précédente', 'Previous screenshot'], lbNext: ['Capture suivante', 'Next screenshot'], lbClose: ['Fermer', 'Close'],
-  info: ['Infos', 'Info'], ver: ['Version', 'Version'], upd: ['Mise à jour', 'Updated'], game: ['Jeu', 'Game'], langs: ['Langues', 'Languages'],
-  size: ['Taille', 'Size'], lic: ['Licence', 'License'], latest: ['Dernière', 'Latest'],
-  cmds: ['Commandes', 'Commands'], dlstart: ['Téléchargement de', 'Downloading'], cat_all: ['Tout', 'All'],
+  dl: ['Télécharger', 'Download'], soon: ['Bientôt', 'Soon'], dlstart: ['Téléchargement de', 'Downloading'], cat_all: ['Tout', 'All'], catg: ['Catégorie', 'Category'],
+  tab_desc: ['Description', 'Description'], tab_rel: ['Versions', 'Releases'], tab_inst: ['Installation', 'Install'], tab_help: ['Aide et commentaires', 'Help and comments'],
+  shot: ['Capture', 'Screenshot'], zoom: ['Agrandir', 'Enlarge'], lbPrev: ['Capture précédente', 'Previous screenshot'], lbNext: ['Capture suivante', 'Next screenshot'],
+  ver: ['Version', 'Version'], upd: ['Mise à jour', 'Updated'], gam: ['Jeux', 'Games'], langs: ['Langues', 'Languages'], dossier: ['Dossier', 'Folder'],
+  lic: ['Licence', 'License'], licV: ['Tous droits réservés', 'All rights reserved'], latest: ['Dernière', 'Latest'], cmds: ['Commandes', 'Commands'],
   wip: ['En préparation. Reviens bientôt !', 'In progress. Come back soon!'], wipShort: ['En préparation', 'In progress'],
-  instShort: ['Extrais le zip dans <code>Interface\\AddOns</code>, puis tape <code>/reload</code> en jeu.', 'Extract the zip into <code>Interface\\AddOns</code>, then type <code>/reload</code> in game.'],
-  fullGuide: ['Guide complet', 'Full guide'], hashHint: ['Empreinte du zip, pour vérifier le téléchargement.', 'Zip fingerprint, to check the download.'],
-  relPage: ['Page de la version sur GitHub', 'Release page on GitHub'],
+  t1f: ['Télécharge le zip de cet addon.', 'Download this addon\'s zip.'], fullGuide: ['Guide complet', 'Full guide'],
+  hashHint: ['Empreinte SHA-256, pour vérifier le zip', 'SHA-256 fingerprint, to check the zip'], copyHash: ['Copier l\'empreinte SHA-256', 'Copy the SHA-256 fingerprint'],
+  relPage: ['Page de la version sur GitHub', 'Release page on GitHub'], autres: ['Autres addons', 'Other addons'],
   notFound: ['Addon introuvable.', 'Addon not found.'],
   loadErr: ['Impossible de lire la liste des addons.', 'Could not read the addon list.'],
   fileErr: ['Ouvert en fichier local, le navigateur bloque la lecture de addons.json. Lance un petit serveur (voir docs/deploy.md).',
@@ -222,7 +222,8 @@ function tuile(a, cls = 'f') {
   return `<span class="io ${cls}" style="--c:${color(a)}">${inner}</span>`;
 }
 const tuileOr = k => `<span class="io f">${des(k)}</span>`;
-const ico = a => tuile(a);
+/* Réécrit un bloc seulement s'il change : la version en ligne qui remplace la copie ne fait perdre ni le focus, ni la lecture. */
+function poser(el, h) { if (el._h !== h) { el.innerHTML = h; el._h = h; } }
 
 /* ---------- formats ---------- */
 function fmtDate(iso, long) {
@@ -239,10 +240,8 @@ function fmtSize(n) {
   const v = (n / 1048576).toFixed(1);
   return (L === 'fr' ? v.replace('.', ',') : v) + ' ' + u[2];
 }
-const GAMES = { retail: ['Retail', 'b'], forever: ['WoW Forever', 'g'] };
-const gameTags = jeux => (Array.isArray(jeux) ? jeux : []).map(j => GAMES[j] ? `<span class="tag ${GAMES[j][1]}">${GAMES[j][0]}</span>` : `<span class="tag">${esc(j)}</span>`).join('');
-const gameText = jeux => (Array.isArray(jeux) && jeux.length ? jeux.map(j => (GAMES[j] ? GAMES[j][0] : j)).map(esc).join(' · ') : '—');
-const langText = a => (Array.isArray(a.langues) && a.langues.length ? a.langues.map(x => esc(String(x).toUpperCase())).join(' · ') : '—');
+const GAMES = { retail: 'Retail', forever: 'WoW Forever' };
+const gameText = jeux => (Array.isArray(jeux) ? jeux : []).map(j => esc(a1(GAMES, j) || j)).join(', ');
 
 /* ---------- données ---------- */
 let DATA = null;
@@ -250,11 +249,6 @@ const addons = () => (DATA && Array.isArray(DATA.addons) ? DATA.addons.filter(a 
 const catLabel = k => esc(P(((DATA && DATA['catégories']) || {})[k]) || k || '');
 /* Publié = une version en ligne. « status »: "soon" (ou pas de latest) = à venir : ni version, ni lien. */
 const published = a => a.status !== 'soon' && !!(a.latest && a.latest.version);
-/* « 8 addons, dont 1 disponible » / « 8 addons, 1 available » — accord : 0 et 1 au singulier en français. */
-function countLabel(total, avail) {
-  if (L === 'fr') return (total > 1 ? 'addons' : 'addon') + ', dont ' + avail + (avail > 1 ? ' disponibles' : ' disponible');
-  return (total === 1 ? 'addon' : 'addons') + ', ' + avail + ' available';
-}
 const byDate = (x, y) => String((y.latest || {}).date || '').localeCompare(String((x.latest || {}).date || ''));
 const ficheUrl = a => 'addon.html?id=' + encodeURIComponent(a.id);
 /* Sans accents ni majuscules : « quete » trouve « Quête ». */
@@ -266,15 +260,6 @@ function haystack(a) {
 }
 const trouve = (a, mots) => { const h = haystack(a); return mots.every(m => h.includes(m)); };
 const motsDe = s => norm(s).split(/\s+/).filter(Boolean);
-
-function card(a) {
-  const v = published(a) ? `<span class="ver">v${esc(a.latest.version)}</span>` : `<span class="soon">${t('soon')}</span>`;
-  const s = carteShot(a);
-  // Image ENTIÈRE (contain) posée sur un fond flou de la même image : jamais coupée ni agrandie.
-  const img = s ? `<div class="adimg"><img class="adbg" aria-hidden="true" loading="lazy" decoding="async" alt="" src="${esc(miniOf(s))}"><img class="adfg" loading="lazy" decoding="async" alt="" src="${esc(miniOf(s))}"></div>` : '';
-  return `<a class="ad${s ? ' has-shot' : ''}" href="${ficheUrl(a)}" data-id="${esc(a.id)}">${img}${ico(a)}
-  <div><h3>${esc(nom(a))}</h3><p>${esc(P(a['résumé']))}</p><div class="tags"><span class="tag a">${catLabel(a['catégorie'])}</span>${gameTags((a.latest || {}).jeux)}${Array.isArray(a.langues) && a.langues.length ? `<span class="tag">${langText(a)}</span>` : ''}</div></div>${v}</a>`;
-}
 
 /* ---------- GUILDARKS Updater (bloc « updater » de addons.json, rempli par l'Action) ---------- */
 /* Seulement une version x.y.z et l'adresse exacte de sa Release : sinon le bouton reste « Bientôt ». */
@@ -462,89 +447,194 @@ function fenetreUpdater(l) {
   etat('woU'); quand(debut);
 }
 
+/* ---------- images des captures : entière sur un fond flou d'elle-même, ou remplissant le cadre si sa forme s'y prête ---------- */
+const forme = (s, min, max, large) => { const r = s.largeur / s.hauteur; return r > min && r < max && s.largeur > large ? ' cv' : ''; };
+const image = (s, src, alt, attr) => `<img class="bl" alt="" aria-hidden="true" decoding="async"${attr} src="${esc(miniOf(s))}"><img alt="${esc(alt)}" decoding="async"${attr}${dimAttr(s)} src="${esc(src)}">`;
+
 /* ---------- liste ---------- */
-let cat = params.get('cat') || 'all';
+function card(a) {
+  const s = carteShot(a), pub = published(a);
+  return `<a class="cd" href="${ficheUrl(a)}" data-id="${esc(a.id)}" style="--c:${color(a)}">
+  ${s ? `<div class="im${forme(s, 0, 2.4, 500)}">${image(s, miniOf(s), '', ' loading="lazy"')}</div>` : `<div class="im vide" aria-hidden="true">${tuile(a)}</div>`}
+  <div class="cb"><div class="h">${tuile(a)}<h2>${esc(nom(a))}</h2></div><p>${esc(P(a['résumé']))}</p>
+  <div class="m"><span>${catLabel(a['catégorie'])}</span><span>${pub ? `${esc(a.latest.version)} · ${fmtDate(a.latest.date)}` : `<b class="bientot">${t('soon')}</b>`}</span></div></div></a>`;
+}
+let catVoulue = params.get('cat') || 'all', cat = 'all';   // voulue : peut n'exister que dans la version en ligne de la liste
 function renderList() {
   const all = addons().slice().sort((x, y) => (published(y) - published(x)) || byDate(x, y));
   const used = new Set(all.map(a => a['catégorie']));
   const keys = Object.keys((DATA && DATA['catégories']) || {}).filter(k => used.has(k));
-  if (cat !== 'all' && !keys.includes(cat)) cat = 'all';
-  $('#cats').innerHTML = ['all', ...keys].map(k => `<button class="chip${k === cat ? ' on' : ''}" data-c="${esc(k)}" aria-pressed="${k === cat}">${k === 'all' ? t('cat_all') : catLabel(k)}</button>`).join('');
-  $('#allGrid').innerHTML = all.map(card).join('');
-  filter();
+  cat = keys.includes(catVoulue) ? catVoulue : 'all';
+  poser($('#cats'), ['all', ...keys].map(k => `<button type="button" data-c="${esc(k)}">${k === 'all' ? t('cat_all') : catLabel(k)}</button>`).join(''));
+  poser($('#allGrid'), all.map(card).join(''));
+  filter(false);
 }
-const champ = $('#q');
-if (champ) { champ.value = params.get('q') || ''; champ.addEventListener('input', filter); }
-function filter() {
-  const q = $('#q').value.trim();
-  const mots = motsDe(q);
+function filter(geste = true) {
+  const q = $('#q').value.trim(), mots = motsDe(q), cs = $$('#allGrid .cd');
+  const anime = geste && !RM.matches;
+  const avant = new Map(anime ? cs.filter(c => !c.hidden).map(c => [c, c.getBoundingClientRect()]) : []);
   let n = 0;
-  $$('#allGrid .ad').forEach(el => {
-    const a = addons().find(x => x.id === el.dataset.id);
+  cs.forEach(c => {
+    const a = addons().find(x => x.id === c.dataset.id);
     const ok = !!a && (cat === 'all' || a['catégorie'] === cat) && trouve(a, mots);
-    el.hidden = !ok; if (ok) n++;
+    c.hidden = !ok; if (ok) n++;
   });
   $('#empty').hidden = n > 0;
+  $$('#cats button').forEach(b => { const o = b.dataset.c === cat; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); });
+  if (!geste) return;
   const u = new URL(location.href);
   q ? u.searchParams.set('q', q) : u.searchParams.delete('q');
   cat !== 'all' ? u.searchParams.set('cat', cat) : u.searchParams.delete('cat');
-  try { history.replaceState(null, '', u.pathname + u.search); } catch (e) {}
+  try { history.replaceState(history.state, '', u.pathname + u.search); } catch (e) {}
+  if (!anime) return;
+  cs.filter(c => !c.hidden).forEach(c => {   // les cartes gardées glissent à leur nouvelle place, les autres apparaissent
+    const p = avant.get(c), r = c.getBoundingClientRect();
+    if (!p) c.animate([{ opacity: 0, transform: 'scale(.93)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    else if (p.left !== r.left || p.top !== r.top) c.animate([{ transform: `translate(${p.left - r.left}px,${p.top - r.top}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  });
+}
+if (PAGE === 'addons') {
+  $('#q').value = params.get('q') || '';
+  $('#q').addEventListener('input', () => filter());
+  $('#cats').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cat = catVoulue = b.dataset.c; filter(); } });
+  $('#allGrid').addEventListener('pointermove', e => {   // halo de la couleur de l'addon sous la souris
+    const c = e.target.closest('.cd'); if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
+  });
 }
 
-/* ---------- fiche ---------- */
-let tab = 'desc';
-function renderAddon() {
-  const id = params.get('id');
-  const a = addons().find(x => x.id === id);
-  const el = $('#detail');
-  if (!a) {
-    document.title = t('notFound') + ' — GUILDARKS';
-    el.innerHTML = `<a class="back" href="addons.html">← ${t('back')}</a><div class="err">${t('notFound')}</div>`;
-    return;
-  }
-  document.title = nom(a) + ' — GUILDARKS Addons';
-  const lt = a.latest || {};
-  const pub = published(a);
-  const zip = pub ? `${a.id}-${lt.version}.zip` : '';
-  const feats = Array.isArray(P(a.fonctions)) ? P(a.fonctions) : [];
-  const cmds = Array.isArray(a.commandes) ? a.commandes : [];
-  const shots = shotsOf(a);
-  LB.list = shots.map((s, i) => ({ src: imgUrl(s.src), leg: P(s['légende']) || '', cap: P(s['légende']) || (t('shot') + ' ' + (i + 1)) }));
-  const rels = (pub ? [lt] : []).concat(Array.isArray(a.history) ? a.history : []).filter(r => r && r.version);
-  if ((tab === 'shots' && !shots.length) || (!pub && (tab === 'rel' || tab === 'inst'))) tab = 'desc';
-  const tabBtn = (k, label) => `<button class="${tab === k ? 'on' : ''}" data-t="${k}" role="tab" aria-selected="${tab === k}">${t(label)}</button>`;
-  const news = r => { const n = P(r['nouveautés']); return (Array.isArray(n) ? n : n ? [n] : []).map(x => `<li>${esc(x)}</li>`).join(''); };
-  const relTag = pub ? `${a.id}-${lt.version}` : '';
+/* ---------- onglets (fiche, installation) : clic, flèches, Début et Fin ---------- */
+function brancherOnglets(z, choisirOnglet) {
+  z.addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) choisirOnglet(b.dataset.t); });
+  z.addEventListener('keydown', e => {
+    const l = $$('[role=tab]', z), i = l.indexOf(document.activeElement);
+    const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: l.length - 1 }[e.key];
+    if (i < 0 || j === undefined) return;
+    e.preventDefault(); const b = l[(j + l.length) % l.length]; choisirOnglet(b.dataset.t); b.focus();
+  });
+}
+function marquerOnglet(z, k) {
+  $$('[role=tab]', z).forEach(b => {
+    const o = b.dataset.t === k, p = document.getElementById(b.getAttribute('aria-controls'));
+    b.classList.toggle('on', o); b.setAttribute('aria-selected', o); b.tabIndex = o ? 0 : -1;
+    if (p) p.hidden = !o;
+  });
+}
 
-  el.innerHTML = `<a class="back" href="addons.html">← ${t('back')}</a>
-  <div class="dhead">${ico(a)}<div style="flex:1"><h1>${esc(nom(a))}</h1><p>${esc(P(a['résumé']))}</p><div class="tags"><span class="tag a">${catLabel(a['catégorie'])}</span>${gameTags(lt.jeux)}${Array.isArray(a.langues) && a.langues.length ? `<span class="tag">${langText(a)}</span>` : ''}</div></div>
-   <div class="dl">${pub ? `<a class="btn gold" id="dlBtn" href="${esc(safeUrl(lt.url))}" download data-name="${esc(zip)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>${t('dl')} v${esc(lt.version)}</a><small>${esc(zip)} · ${fmtSize(lt.taille)}</small>` : `<span class="btn" style="cursor:default">${t('soon')}</span>`}</div></div>
-  <div class="cols"><div>
-   <div class="tabs" id="tabs" role="tablist">${tabBtn('desc', 'tab_desc')}${shots.length ? tabBtn('shots', 'tab_shots') : ''}${pub ? tabBtn('rel', 'tab_rel') + tabBtn('inst', 'tab_inst') : ''}<span class="ink" id="ink"></span></div>
-   <div class="tp${tab === 'desc' ? ' on' : ''}" id="tp-desc"><p style="font-size:16px;color:var(--t);margin-top:0">${esc(P(a['résumé']))}</p>
-     <div class="feat">${feats.map(f => `<div><i>${esc(f.emoji || '•')}</i><span><b>${esc(f.titre)}</b><small>${esc(f.texte)}</small></span></div>`).join('') || (pub ? '' : `<div><i>🛠️</i><span>${t('wip')}</span></div>`)}</div>
-     ${cmds.length ? `<h4 class="oz h4">${t('cmds').toUpperCase()}</h4><div class="rel">${cmds.map(c => `<div class="row cmd"><code>${esc(c.commande)}</code><span style="color:var(--t-mid)">${esc(P(c))}</span></div>`).join('')}</div>` : ''}</div>
-   ${shots.length ? `<div class="tp${tab === 'shots' ? ' on' : ''}" id="tp-shots"><div class="shots">${shots.map((s, i) => `<button class="shot" data-n="${i}" aria-label="${esc(LB.list[i].cap)}"><img loading="lazy" decoding="async" alt=""${dimAttr(s)} src="${esc(miniOf(s))}">${P(s['légende']) ? `<span>${esc(P(s['légende']))}</span>` : ''}</button>`).join('')}</div></div>` : ''}
-   <div class="tp${tab === 'rel' ? ' on' : ''}" id="tp-rel"><div class="rel">${rels.map((r, i) => `<div class="row"><div><b>v${esc(r.version)}</b> ${i === 0 && pub ? `<span class="tag g" style="margin-left:6px">${t('latest')}</span>` : ''}<small>${fmtDate(r.date, true)} · ${fmtSize(r.taille)}</small><ul>${news(r)}</ul></div><span class="tags">${gameTags(r.jeux)}</span><a class="mini" href="${esc(safeUrl(r.url))}" download data-name="${esc(a.id + '-' + r.version + '.zip')}">⬇ zip</a></div>`).join('') || `<div class="row">—</div>`}</div></div>
-   <div class="tp${tab === 'inst' ? ' on' : ''}" id="tp-inst"><p style="margin-top:0">${t('instShort')}</p><p><a href="install.html" style="color:var(--accent)">${t('fullGuide')} →</a></p></div>
-  </div>
-  <aside class="side"><div class="box"><h4>${t('info')}</h4>
-    <div class="kv"><span>${t('ver')}</span><b>${pub ? esc(lt.version) : t('wipShort')}</b></div><div class="kv"><span>${t('upd')}</span><b>${pub ? fmtDate(lt.date, true) : '—'}</b></div>
-    <div class="kv"><span>${t('game')}</span><b>${gameText(lt.jeux)}</b></div><div class="kv"><span>${t('langs')}</span><b>${langText(a)}</b></div>
-    <div class="kv"><span>${t('size')}</span><b>${pub ? fmtSize(lt.taille) : '—'}</b></div><div class="kv"><span>${t('lic')}</span><b>${esc(P(a.licence) || '© GUILDARKS')}</b></div></div>
-   ${pub && lt.sha256 ? `<div class="box"><h4>SHA-256</h4><p>${t('hashHint')}</p><p class="hash" id="sha">${esc(lt.sha256)}</p><div class="copy"><button class="mini" data-copy="sha">${t('copy')}</button></div></div>` : ''}
-   ${pub ? `<div class="box"><h4>GitHub</h4><a class="mini" href="${REPO}/releases/tag/${encodeURIComponent(relTag)}" rel="noopener">↗ ${t('relPage')}</a></div>` : ''}
-  </aside></div>`;
-  requestAnimationFrame(moveInk);
-  mountComments(a);
+/* ---------- installation à la main (fiche et page Installation) ---------- */
+let jeu = 0;
+const JEUX = [['Retail', '_retail_'], ['WoW Forever', '_forever_']];
+const chemin = () => `World of Warcraft\\${JEUX[jeu][1]}\\Interface\\AddOns`;
+const copier = id => `<button class="bt s" type="button" data-copy="${id}">${I('copier')}${t('copy')}</button>`;
+const aLaMain = premier => `<div class="st"><div>${t(premier)}</div>
+  <div>${t('t2')}<div class="cp"><div class="sw sm" role="group" aria-label="${esc(t('gam'))}">${JEUX.map((g, i) => `<button type="button" data-jeu="${i}" class="${i === jeu ? 'on' : ''}" aria-pressed="${i === jeu}">${g[0]}</button>`).join('')}</div></div><div class="cp"><code id="pth">${chemin()}</code>${copier('pth')}</div></div>
+  <div>${t('t3')}<br><small>${t('t3b')}</small></div><div>${t('t4')}</div></div>`;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-jeu]'); if (!b) return;
+  jeu = +b.dataset.jeu; $('#pth').textContent = chemin();
+  $$('[data-jeu]').forEach(x => { const o = +x.dataset.jeu === jeu; x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); });
+});
+
+/* ---------- fiche ---------- */
+/* Retour de connexion GitHub (?giscus=…) ou lien direct vers les commentaires : on ouvre leur onglet. */
+let tab = params.has('giscus') || location.hash === '#comments' ? 'help' : 'desc';
+let allerAide = tab === 'help';
+let ficheA = null, vues = [], vueN = 0;
+const LANGUES = { fr: ['français', 'French'], en: ['anglais', 'English'] };
+const langText = a => { const s = (Array.isArray(a.langues) ? a.langues : []).map(x => (a1(LANGUES, x) ? LANGUES[x][L === 'fr' ? 0 : 1] : String(x).toUpperCase())).join(', '); return esc(s.charAt(0).toUpperCase() + s.slice(1)); };
+
+function renderAddon() {
+  const tous = addons(), n = tous.findIndex(x => x.id === params.get('id')), a = tous[n];
+  $('#fiche').hidden = !a; $('#absent').hidden = !!a;
+  if (!a) { document.title = t('notFound') + ' — GUILDARKS'; return; }
+  document.title = nom(a) + ' — GUILDARKS Addons';
+  $('meta[name=description]').content = P(a['résumé']) || '';
+  ficheA = a; teinte(color(a));
+  const lt = a.latest || {}, pub = published(a);
+  const liste = o => (Array.isArray(o) ? o.filter(Boolean) : []);
+  const feats = liste(P(a.fonctions)), cmds = liste(a.commandes);
+  const rels = (pub ? [lt] : []).concat(liste(a.history).filter(r => r.version));
+
+  const bouton = pub ? zipLien(a, lt, 'bt g', `${I('down')}${t('dl')}<small>${fmtSize(lt.taille)}</small>`) : `<span class="bt off">${t('soon')}</span>`;
+  poser($('#fTete'), `${tuile(a)}<div><h1>${esc(nom(a))}</h1><p>${esc(P(a['résumé']))}</p></div>`);
+  poser($('#fDl'), bouton);
+  const kv = (k, v) => (v ? `<dt>${t(k)}</dt><dd>${v}</dd>` : '');
+  poser($('#fSide'), `${bouton}<dl>${kv('ver', pub ? esc(lt.version) : t('wipShort'))}${kv('upd', pub ? fmtDate(lt.date, true) : '')}${kv('gam', gameText(lt.jeux))}${kv('langs', langText(a))}${kv('catg', catLabel(a['catégorie']))}${kv('dossier', `<code>${esc(a.id)}</code>`)}${kv('lic', esc(P(a.licence)) || t('licV'))}</dl>
+  ${pub && lt.sha256 ? `<div class="hs">${t('hashHint')}<button type="button" data-copy="sha" title="${esc(lt.sha256)}" aria-label="${esc(t('copyHash'))}"><code id="sha">${esc(lt.sha256)}</code>${I('copier')}</button></div>` : ''}
+  ${pub ? `<a class="rl" href="${REPO}/releases/tag/${encodeURIComponent(a.id + '-' + lt.version)}" rel="noopener">${I('lien')}${t('relPage')}</a>` : ''}`);
+
+  // Captures : en haut ; sans capture, la fiche commence par les onglets.
+  vues = shotsOf(a).map((s, i) => ({ s, src: imgUrl(s.src), leg: P(s['légende']) || '', cap: P(s['légende']) || (t('shot') + ' ' + (i + 1)) }));
+  poser($('#fGal'), vues.length ? `<button class="big im" id="big" type="button"></button><p class="leg"><span id="legT"></span><span id="legN"></span></p>${vues.length > 1 ? `<div class="th" id="th">${vues.map((v, i) => `<button type="button" data-n="${i}" aria-label="${esc(v.cap)}"><img loading="lazy" decoding="async" alt="" width="106" height="64" src="${esc(miniOf(v.s))}"></button>`).join('')}</div>` : ''}` : '');
+  if (vues.length) montrer(Math.min(vueN, vues.length - 1), false);
+
+  const onglets = pub ? ['desc', 'rel', 'inst', 'help'] : ['desc', 'help'];
+  if (!onglets.includes(tab)) tab = 'desc';
+  poser($('#tabs'), onglets.map(k => `<button type="button" role="tab" id="tab-${k}" data-t="${k}" aria-controls="tp-${k}">${t('tab_' + k)}</button>`).join(''));
+  poser($('#tp-desc'), `${feats.length ? `<div class="fx">${feats.map(f => `<div>${I('ok')}<span><b>${esc(f.titre)}</b><span>${esc(f.texte)}</span></span></div>`).join('')}</div>` : `<p>${pub ? esc(P(a['résumé'])) : t('wip')}</p>`}
+  ${cmds.length ? `<div class="cm"><h2>${t('cmds')}</h2>${cmds.map(c => `<div><code>${esc(c.commande)}</code><span>${esc(P(c))}</span></div>`).join('')}</div>` : ''}`);
+  poser($('#tp-rel'), rels.map((r, i) => `<div class="vr"><b>${esc(r.version)}</b>${i === 0 && pub ? `<span class="der">${t('latest')}</span>` : ''}<small>${[fmtDate(r.date, true), fmtSize(r.taille), gameText(r.jeux)].join(' · ')}</small><ul>${nouveautes(r).map(x => `<li>${esc(x)}</li>`).join('')}</ul>${zipLien(a, r, 'bt s', `${I('down')}zip`, `${t('dl')} ${nom(a)} ${r.version}`)}</div>`).join(''));
+  poser($('#tp-inst'), pub ? `<div class="box"><p>${t('drU')}</p>${updBouton('dlu')}</div>${aLaMain('t1f')}<p><a class="lien" href="install.html#manuel">${t('fullGuide')}</a></p>` : '');
+  ouvrirOnglet(tab);
+  if (allerAide) { allerAide = false; $('#tabs').scrollIntoView({ behavior: 'instant' }); $('#tab-help').scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' }); }
+
+  const lien = (d, x) => (x ? `<a class="bt" href="${ficheUrl(x)}">${d < 0 ? I('gauche') : ''}<span>${esc(nom(x))}</span>${d > 0 ? I('droite') : ''}</a>` : '');
+  poser($('#fNav'), tous.length > 1 ? lien(-1, tous[(n - 1 + tous.length) % tous.length]) + lien(1, tous[(n + 1) % tous.length]) : '');
+}
+function ouvrirOnglet(k) {
+  const change = k !== tab; tab = k;
+  marquerOnglet($('#tabs'), k);
+  if (k === 'help' && ficheA) mountComments(ficheA);
+  if (change && !RM.matches) $('#tp-' + k).animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'ease-out' });
+}
+const position = () => (vues.length > 1 ? `${vueN + 1} / ${vues.length}` : '');
+function montrer(i, anime = true) {
+  const b = $('#big'), v = vues[vueN = i];
+  b.className = 'big im' + forme(v.s, 1.5, 2, 0);
+  b.setAttribute('aria-label', `${t('zoom')} : ${v.cap}`);
+  poser(b, image(v.s, v.src, '', ''));
+  if (anime && !RM.matches) $$('img', b)[1].animate([{ opacity: 0, transform: 'scale(1.03)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' });
+  $('#legT').textContent = v.leg; $('#legN').textContent = position();
+  $$('#th button').forEach((x, j) => { x.classList.toggle('on', j === i); x.setAttribute('aria-current', j === i); });
+}
+function agrandir() {
+  const rendu = () => {
+    const v = vues[vueN], img = $('#lbImg');
+    img.src = v.src; img.alt = v.cap;
+    $('#lbCap').textContent = [v.leg, position()].filter(Boolean).join(' — ');
+    [1, -1].forEach(d => { new Image().src = vues[(vueN + d + vues.length) % vues.length].src; });   // voisines chargées d'avance
+  };
+  const va = d => { montrer((vueN + d + vues.length) % vues.length, false); rendu(); };
+  const seul = vues.length < 2;
+  ouvrir('cap', `<div class="lb" data-fond>${croix()}<figure data-fond><img id="lbImg" alt=""><figcaption id="lbCap" role="status"></figcaption></figure>${seul ? '' : `<button class="ar g" type="button" data-d="-1" aria-label="${t('lbPrev')}">${I('gauche')}</button><button class="ar d" type="button" data-d="1" aria-label="${t('lbNext')}">${I('droite')}</button>`}</div>`, {
+    label: t('shot'),
+    touche: e => { if (!seul && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); va(e.key === 'ArrowLeft' ? -1 : 1); } },
+  });
+  $$('.ar', dlg).forEach(b => b.addEventListener('click', () => va(+b.dataset.d)));
+  rendu();
+}
+if (PAGE === 'addon') {
+  brancherOnglets($('#tabs'), ouvrirOnglet);
+  $('#fGal').addEventListener('click', e => {
+    const m = e.target.closest('#th button');
+    if (m) montrer(+m.dataset.n); else if (e.target.closest('#big')) agrandir();
+  });
+  addEventListener('hashchange', () => { if (location.hash === '#comments' && ficheA) { ouvrirOnglet('help'); $('#comments').scrollIntoView(); } });
 }
 
 /* ---------- commentaires : giscus, une Discussion GitHub par addon (clé = id) ---------- */
-/* Chargé UNE fois par page ; au changement de langue, on prévient l'iframe au lieu de la recréer. */
+/* Chargé UNE fois par page, à l'ouverture de son onglet ; au changement de langue, on prévient l'iframe au lieu de la recréer. */
 const GISCUS = { repo: 'guildarks/addons', 'repo-id': 'R_kgDOWa3cAw', category: 'Announcements', 'category-id': 'DIC_kwDOWa3cA84DOAwo' };
+let gLang = '', gPret = false;   // langue donnée à giscus ; prêt = son cadre nous a déjà parlé
+function giscusLangue() {
+  const fr = $('#comments iframe.giscus-frame');
+  if (!fr || !gPret || gLang === L) return;
+  gLang = L; fr.contentWindow.postMessage({ giscus: { setConfig: { lang: L } } }, 'https://giscus.app');
+}
+addEventListener('message', e => { if (e.origin === 'https://giscus.app') { gPret = true; giscusLangue(); } });
 function mountComments(a) {
-  const box = $('#comments'); if (!box) return;
-  box.hidden = false;
+  const box = $('#comments');
   // Formulaire sans compte (Tally) : addon et version pré-remplis par ses champs cachés « addon » et « version ».
   const rep = $('#cmRep');
   if (rep && REPORT_URL) {
@@ -552,9 +642,8 @@ function mountComments(a) {
     u.searchParams.set('addon', a.id); u.searchParams.set('version', (a.latest && a.latest.version) || '');
     $('#cmRepBtn').href = u.href; rep.hidden = false;
   }
-  const fr = box.querySelector('iframe.giscus-frame');
-  if (fr) { fr.contentWindow.postMessage({ giscus: { setConfig: { lang: L } } }, 'https://giscus.app'); return; }
-  if (box.querySelector('script[data-repo]')) return;
+  if (box.querySelector('script[data-repo]')) { giscusLangue(); return; }
+  gLang = L;
   // Thème doré servi par le site (CORS ouvert sur GitHub Pages) ; en local (file://), thème sombre de giscus.
   const theme = location.protocol === 'https:' ? new URL('assets/giscus.css', location.href).href : 'transparent_dark';
   const s = document.createElement('script');
@@ -563,63 +652,6 @@ function mountComments(a) {
     'emit-metadata': '0', 'input-position': 'top', theme, lang: L, loading: 'lazy' })).forEach(([k, v]) => s.setAttribute('data-' + k, v));
   box.appendChild(s);
 }
-function moveInk() { const b = $('#tabs .on'), ink = $('#ink'); if (!b || !ink) return; ink.style.left = b.offsetLeft + 'px'; ink.style.width = b.offsetWidth + 'px'; }
-
-/* ---------- galerie : grande image, flèches ← →, Échap ---------- */
-const LB = { list: [], i: 0, back: null };
-function lbShow() {
-  const it = LB.list[LB.i]; if (!it) return;
-  const img = $('#lbImg');
-  img.src = it.src; img.alt = it.cap;
-  // Légende écrite, sinon seulement la position (« 2 / 5 ») : pas de « Capture 2 — 2 / 5 ».
-  const pos = LB.list.length > 1 ? `${LB.i + 1} / ${LB.list.length}` : '';
-  $('#lbCap').textContent = it.leg ? it.leg + (pos ? ' — ' + pos : '') : pos;
-  $$('#lb .lbn').forEach(b => { b.hidden = LB.list.length < 2; });
-  // Les voisines sont chargées d'avance : la flèche affiche tout de suite.
-  [1, -1].forEach(d => { const n = LB.list[(LB.i + d + LB.list.length) % LB.list.length]; if (n) new Image().src = n.src; });
-}
-function lbOpen(i) {
-  if (!LB.list.length || !$('#lb')) return;
-  LB.i = Math.min(Math.max(i, 0), LB.list.length - 1); LB.back = document.activeElement;
-  $('#lbPrev').setAttribute('aria-label', t('lbPrev')); $('#lbNext').setAttribute('aria-label', t('lbNext')); $('#lbClose').setAttribute('aria-label', t('lbClose'));
-  lbShow(); $('#lb').classList.add('on'); $('#lb').setAttribute('aria-hidden', 'false'); $('#lbClose').focus();
-}
-function lbClose() {
-  const lb = $('#lb'); if (!lb || !lb.classList.contains('on')) return;
-  lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true');
-  if (LB.back && LB.back.focus) LB.back.focus();
-}
-const lbGo = d => { LB.i = (LB.i + d + LB.list.length) % LB.list.length; lbShow(); };
-
-/* ---------- interactions des anciennes pages (remplacées aux étapes 2 à 4) ---------- */
-document.addEventListener('click', e => {
-  const tb = e.target.closest('#tabs button');
-  if (tb) {
-    tab = tb.dataset.t;
-    $$('#tabs button').forEach(x => { x.classList.toggle('on', x === tb); x.setAttribute('aria-selected', x === tb); });
-    $$('.tp').forEach(p => p.classList.toggle('on', p.id === 'tp-' + tab));
-    moveInk();
-  }
-  const ch = e.target.closest('#cats .chip');
-  if (ch) { cat = ch.dataset.c; $$('#cats .chip').forEach(x => { x.classList.toggle('on', x === ch); x.setAttribute('aria-pressed', x === ch); }); filter(); }
-  const s = e.target.closest('.shot');
-  if (s) { lbOpen(+s.dataset.n || 0); return; }
-  if (e.target.closest('#lbPrev')) { lbGo(-1); return; }
-  if (e.target.closest('#lbNext')) { lbGo(1); return; }
-  if (e.target.closest('#lb') && !e.target.closest('#lbImg')) { lbClose(); return; }
-});
-document.addEventListener('keydown', e => {
-  const lb = $('#lb'); if (dlg.open || !lb || !lb.classList.contains('on')) return;
-  if (e.key === 'Escape') lbClose();
-  else if (e.key === 'ArrowLeft' && LB.list.length > 1) { e.preventDefault(); lbGo(-1); }
-  else if (e.key === 'ArrowRight' && LB.list.length > 1) { e.preventDefault(); lbGo(1); }
-  else if (e.key === 'Tab') {   // le focus reste dans la visionneuse (fenêtre modale)
-    const f = $$('#lb button:not([hidden])'); if (!f.length) return;
-    const i = f.indexOf(document.activeElement);
-    e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
-  }
-});
-addEventListener('resize', moveInk);
 
 /* ---------- fenêtre commune : <dialog> natif (le navigateur garde le focus dedans et le rend à la fermeture) ---------- */
 const dlg = document.createElement('dialog');
@@ -695,7 +727,7 @@ document.addEventListener('click', e => {
 const idDe = u => { try { const x = new URL(u); return /\/addon(\.html)?$/.test(x.pathname) ? x.searchParams.get('id') : null; } catch (e) { return null; } };
 const carteDe = id => (id ? $$('#allGrid [data-id], #nw [data-id]').find(x => x.dataset.id === id && !x.hidden) : null);
 function relier(c, vt) {
-  const im = $('.im', c), io = $('.io', c);
+  const im = $('.im:not(.vide)', c), io = $('.cb .io', c) || $('.io', c);
   if (im) im.style.viewTransitionName = 'shot';
   if (io) io.style.viewTransitionName = 'ico';
   const fin = () => [im, io].forEach(x => { if (x) x.style.viewTransitionName = ''; });
@@ -736,6 +768,11 @@ $('#lang').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   L = b.dataset.l; ecrire('localStorage', 'gd-lang', L);
   applyLang();
+});
+/* Page ressortie telle quelle par le bouton Retour : la langue a pu changer entre-temps. */
+addEventListener('pageshow', e => {
+  const v = lire('localStorage', 'gd-lang');
+  if (e.persisted && (v === 'fr' || v === 'en') && v !== L) { L = v; applyLang(); }
 });
 if (REPORT_URL) $('#ftRep').href = REPORT_URL; else $('#ftRep').remove();
 

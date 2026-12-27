@@ -31,16 +31,17 @@
   <div class="lg" id="lang"><button type="button" data-l="fr" lang="fr" aria-label="Français" aria-pressed="true" class="on">FR</button><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
 </nav>
 
-<main id="p-addons"><div class="wrap">
-  <h2 class="sec" data-i="all">Tous les addons</h2>
-  <p class="secd" data-i="alld">Clique sur un addon pour voir sa fiche et le télécharger.</p>
-  <div class="tools">
-    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" data-ph="ph" placeholder="Rechercher un addon…" aria-label="Rechercher"></label>
-    <div class="cats" id="cats"></div>
+<main class="w pg" id="p-addons">
+  <h1 class="h" data-i="all">Tous les addons</h1>
+  <p class="sub" data-i="alld">Clique sur un addon pour ouvrir sa fiche.</p>
+  <div class="tl">
+    <label class="fd"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><input id="q" type="search" autocomplete="off" data-ph="ph" data-al="find" placeholder="Nom ou fonction : sacs, quête, minicarte…" aria-label="Rechercher"></label>
+    <div class="pre" id="cats" role="group" data-al="catg" aria-label="Catégorie"></div>
   </div>
-  <div class="grid" id="allGrid"></div>
-  <div class="empty" id="empty" data-i="none" hidden>Aucun addon ne correspond.</div>
-</div><div class="wrap" id="msg"></div></main>
+  <div id="msg"></div>
+  <div class="gr" id="allGrid"></div>
+  <div role="status"><p class="no" id="empty" data-i="none" hidden>Aucun addon ne correspond. Essaie un autre mot.</p></div>
+</main>
 
 <footer class="ft"><div class="w"><span>© 2026 GUILDARKS. <span data-i="rights">Tous droits réservés.</span></span><a href="https://github.com/guildarks/addons" rel="noopener">GitHub</a><a id="ftRep" href="https://tally.so/r/5X2BaM" target="_blank" rel="noopener" data-i="rep">Signaler un problème</a><span data-i="foot">World of Warcraft est une marque de Blizzard Entertainment. Site non affilié à Blizzard.</span></div></footer>
 <div class="toast" id="toast" role="status"></div>
