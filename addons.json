@@ -2807,10 +2807,10 @@
     }
   ],
   "updater": {
-    "version": "0.3.1",
-    "date": "2026-12-20",
-    "url": "https://github.com/guildarks/addons/releases/download/Updater-0.3.1/GUILDARKS-Updater-0.3.1-setup.exe",
-    "sha256": "e421fec45baf6d80000492d3df125c1ad972d3be5eaee63cc0392e6d3e470769",
-    "taille": 2600506
+    "version": "0.4.0",
+    "date": "2026-12-27",
+    "url": "https://github.com/guildarks/addons/releases/download/Updater-0.4.0/GUILDARKS-Updater-0.4.0-setup.exe",
+    "sha256": "997c2dfc7aaa41ec17c9ef61aba558ae152ef6b0685e6b7d3b4d245212e4e76e",
+    "taille": 2823999
   }
 }
