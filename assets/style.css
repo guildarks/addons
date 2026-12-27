@@ -95,6 +95,7 @@ code{font:15px/1.4 ui-monospace,Consolas,monospace;color:var(--hi);background:rg
 .ft{margin-top:100px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mid);font-size:14.4px}
 .ft .w{display:flex;justify-content:space-between;gap:12px 30px;flex-wrap:wrap}
 .ft a:hover{color:var(--hi)}
+#ftCafe{display:inline-flex;align-items:center;gap:7px}.don{margin:34px 0 0;color:var(--mid)}
 
 /* passage d'une page à l'autre */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}

@@ -5,6 +5,8 @@
 'use strict';
 const REPO = 'https://github.com/guildarks/addons';
 const REPORT_URL = 'https://tally.so/r/5X2BaM';   // lien du formulaire Tally (https://tally.so/r/…) ; vide = bouton caché
+const KOFI_URL = 'https://ko-fi.com/guildarksui';     // dons : simple lien (bas de page, Installation) ; 404.html, sans script, a sa propre copie
+const KOFI = `href="${KOFI_URL}" target="_blank" rel="noopener"`;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const PAGE = document.body.dataset.page || 'home';
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -110,6 +112,9 @@ const T = {
   fileErr: ['Ouvert en fichier local, le navigateur bloque la lecture de addons.json. Lance un petit serveur (voir docs/deploy.md).',
             'Opened as a local file, the browser blocks reading addons.json. Start a small local server (see docs/deploy.md).'],
   find: ['Rechercher', 'Search'], close: ['Fermer', 'Close'], rep: ['Signaler un problème', 'Report a problem'],
+  cafe: ['M\'offrir un café', 'Buy me a coffee'],
+  don: [`Tout est gratuit et le restera. Si un addon te plaît, tu peux <a class="lien" ${KOFI}>m'offrir un café</a>.`,
+        `Everything is free and will stay free. If you like an addon, you can <a class="lien" ${KOFI}>buy me a coffee</a>.`],
 };
 const t = k => { const v = T[k]; return v ? v[L === 'fr' ? 0 : 1] : k; };
 /* Un texte du manifeste : {fr, en} (repli sur l'autre langue) ou une chaîne. */
@@ -172,6 +177,7 @@ const TRAITS = {
   home: '<path d="M4 11l8-7 8 7v9H4z"/>',
   grid: '<path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/>',
   lien: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+  tasse: '<path d="M5 9h11v6.5a4 4 0 01-4 4H9a4 4 0 01-4-4zM16 10.5h1.5a2.5 2.5 0 010 5H16M8.5 3v2.5M12.5 3v2.5"/>',
 };
 /* Dessins pleins : boutons de sorts, objets, blocs de l'accueil. */
 const DESSINS = {
@@ -801,6 +807,7 @@ addEventListener('pageshow', e => {
   const v = lire('localStorage', 'gd-lang');
   if (e.persisted && (v === 'fr' || v === 'en') && v !== L) { L = v; applyLang(); }
 });
+$('#ftRep').insertAdjacentHTML('afterend', `<a id="ftCafe" ${KOFI}>${I('tasse')}<span data-i="cafe"></span></a>`);
 if (REPORT_URL) $('#ftRep').href = REPORT_URL; else $('#ftRep').remove();
 
 /* ---------- addons.json : la copie de l'onglet s'affiche tout de suite (la carte peut glisser vers sa fiche),
