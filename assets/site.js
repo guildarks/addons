@@ -452,12 +452,18 @@ const forme = (s, min, max, large) => { const r = s.largeur / s.hauteur; return 
 const image = (s, src, alt, attr) => `<img class="bl" alt="" aria-hidden="true" decoding="async"${attr} src="${esc(miniOf(s))}"><img alt="${esc(alt)}" decoding="async"${attr}${dimAttr(s)} src="${esc(src)}">`;
 
 /* ---------- liste ---------- */
+/* Jeux et langues d'un addon, en petites étiquettes : Retail, WoW Forever, FR, EN. */
+function etiquettes(a) {
+  const tab = x => (Array.isArray(x) ? x.filter(Boolean) : []), jeux = tab((a.latest || {}).jeux).map(j => a1(GAMES, j) || j), langues = tab(a.langues).map(x => String(x).toUpperCase());
+  const l = [...jeux, ...langues];
+  return l.length ? `<div class="et">${l.map(x => `<span>${esc(x)}</span>`).join(' ')}</div>` : '';
+}
 function card(a) {
   const s = carteShot(a), pub = published(a);
   return `<a class="cd" href="${ficheUrl(a)}" data-id="${esc(a.id)}" style="--c:${color(a)}">
   ${s ? `<div class="im${forme(s, 0, 2.4, 500)}">${image(s, miniOf(s), '', ' loading="lazy"')}</div>` : `<div class="im vide" aria-hidden="true">${tuile(a)}</div>`}
   <div class="cb"><div class="h">${tuile(a)}<h2>${esc(nom(a))}</h2></div><p>${esc(P(a['résumé']))}</p>
-  <div class="m"><span>${catLabel(a['catégorie'])}</span><span>${pub ? `${esc(a.latest.version)} · ${fmtDate(a.latest.date)}` : `<b class="bientot">${t('soon')}</b>`}</span></div></div></a>`;
+  ${etiquettes(a)}<div class="m"><span>${catLabel(a['catégorie'])}</span><span>${pub ? `${esc(a.latest.version)} · ${fmtDate(a.latest.date)}` : `<b class="bientot">${t('soon')}</b>`}</span></div></div></a>`;
 }
 let catVoulue = params.get('cat') || 'all', cat = 'all';   // voulue : peut n'exister que dans la version en ligne de la liste
 function renderList() {
