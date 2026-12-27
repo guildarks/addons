@@ -1328,25 +1328,45 @@
         }
       ],
       "latest": {
-        "version": "0.15.0",
-        "date": "2026-12-21",
-        "url": "https://github.com/guildarks/addons/releases/download/TTG_Compagnon-0.15.0/TTG_Compagnon-0.15.0.zip",
-        "sha256": "62e63ae0df7274beeed86136e250d1b7d944aeb4536b2b476f76a0f510b8920b",
-        "taille": 459480,
+        "version": "0.15.2",
+        "date": "2026-12-27",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_Compagnon-0.15.2/TTG_Compagnon-0.15.2.zip",
+        "sha256": "58172b65f5fe414011e017e9aff4d68b6151d55cd866b7b4cc9626666a17859f",
+        "taille": 459809,
         "jeux": [
           "retail",
           "forever"
         ],
         "nouveautés": {
           "fr": [
-            "Première version publique, pour WoW Forever : à chaque niveau, les sorts à apprendre chez ton maître de classe (et où il est), les métiers prêts pour le rang suivant et les munitions qui baissent. Addon autonome, en français et en anglais (/ttgcomp lang)."
+            "Les listes déroulantes des réglages s'affichent bien au-dessus de la fenêtre ouverte depuis Échap > Options. WoW Forever : une police absente ne bloque plus l'affichage des réglages."
           ],
           "en": [
-            "First public release, for WoW Forever: at each level-up, the spells to learn from your class trainer (and where they are), professions ready for the next rank and ammo running low. Standalone addon, in French and English (/ttgcomp lang)."
+            "Dropdown lists in the settings now show above the window opened from Esc > Options. WoW Forever: a missing font no longer breaks the settings page."
           ]
         }
       },
-      "history": []
+      "history": [
+        {
+          "version": "0.15.0",
+          "date": "2026-12-21",
+          "url": "https://github.com/guildarks/addons/releases/download/TTG_Compagnon-0.15.0/TTG_Compagnon-0.15.0.zip",
+          "sha256": "62e63ae0df7274beeed86136e250d1b7d944aeb4536b2b476f76a0f510b8920b",
+          "taille": 459480,
+          "jeux": [
+            "retail",
+            "forever"
+          ],
+          "nouveautés": {
+            "fr": [
+              "Première version publique, pour WoW Forever : à chaque niveau, les sorts à apprendre chez ton maître de classe (et où il est), les métiers prêts pour le rang suivant et les munitions qui baissent. Addon autonome, en français et en anglais (/ttgcomp lang)."
+            ],
+            "en": [
+              "First public release, for WoW Forever: at each level-up, the spells to learn from your class trainer (and where they are), professions ready for the next rank and ammo running low. Standalone addon, in French and English (/ttgcomp lang)."
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "TTG_Plaques",
