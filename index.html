@@ -17,6 +17,7 @@
 <meta name="theme-color" content="#090b12">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/decor.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="assets/style.css">
 <!-- blocking="render" : la page s'affiche déjà dans la bonne langue, et la carte peut glisser vers sa fiche. -->
 <script src="assets/site.js" defer blocking="render"></script>
@@ -31,28 +32,44 @@
   <div class="lg" id="lang"><button type="button" data-l="fr" lang="fr" aria-label="Français" aria-pressed="true" class="on">FR</button><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
 </nav>
 
-<main id="p-home"><div class="wrap">
-  <section class="hero">
-    <div>
-      <span class="kick" id="kick"></span>
-      <h1 data-i="h1">Une interface WoW <em>moderne</em>, addon par addon.</h1>
-      <p data-i="hero_p">Les addons GUILDARKS pour World of Warcraft.</p>
-      <div class="cta"><a class="btn gold" href="addons.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-i="see">Voir les addons</span></a><a class="btn" href="install.html"><span data-i="how">Comment installer</span></a></div>
-      <div class="cta updcta"><a class="btn gold upd off" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="updT"><span class="updL" data-i="updDl">Télécharger GUILDARKS Updater</span><small class="updV"></small></span></a></div>
-      <p class="updnote"><span data-i="updNote"></span> <a href="install.html#updater" data-i="updMore">En savoir plus</a></p>
-      <div class="stats"><div><b id="stN">—</b><span id="stL">addons</span></div><div><b>FR · EN</b><span data-i="st2">deux langues</span></div><div><b>Retail · Forever</b><span data-i="st3">deux versions du jeu</span></div></div>
-    </div>
-    <div class="heroart" id="heroart" aria-hidden="true"></div>
-  </section>
-  <div class="why">
-    <div><i>🧩</i><b data-i="w1t">Prends seulement ce qu'il te faut</b><span data-i="w1d"></span></div>
-    <div><i>⚡</i><b data-i="w2t">Léger et sans taint</b><span data-i="w2d"></span></div>
-    <div><i>🔒</i><b data-i="w3t">Fichiers vérifiables</b><span data-i="w3d"></span></div>
+<main class="w" id="p-home">
+  <div class="top">
+    <h1 data-i="h1">Monte ton interface, <em>pièce par pièce</em>.</h1>
+    <div><p data-i="hero_p">Des addons World of Warcraft qui marchent chacun tout seul, en français et en anglais, sur Retail et WoW Forever. Allume ceux qui te plaisent et regarde le résultat.</p>
+      <div class="act"><span data-upd="upd_c"></span><a class="bt" href="addons.html" data-i="see">Voir les addons</a></div></div>
   </div>
-  <h2 class="sec" data-i="feat">À la une</h2>
-  <p class="secd" data-i="featd">Les derniers addons mis à jour.</p>
-  <div class="grid" id="featGrid"></div>
-</div><div class="wrap" id="msg"></div></main>
+  <div id="msg"></div>
+
+  <div class="desk" id="desk">
+    <div class="duo">
+      <div class="bay" id="bay">
+        <div class="scr" id="scr"><div class="bg"></div><div id="pcs"></div><div class="voidt" id="voidt" data-i="empty"></div></div>
+        <div class="lab" id="lab" aria-hidden="true"></div>
+      </div>
+      <div class="chs" id="chs" role="group" data-al="selA" aria-label="Addons à l'écran"></div>
+    </div>
+    <div class="dock"><div class="pre" id="pre" role="group" data-al="preA" aria-label="Choix rapides"></div>
+      <div class="get"><b id="getN" role="status"></b><span id="getS"></span><button class="bt g s" id="getB" type="button" aria-haspopup="dialog" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i="get">Récupérer ma sélection</span></button></div></div>
+  </div>
+
+  <div class="why">
+    <div><span class="io f" data-des="pick"></span><h2 data-i="w1t">Prends seulement ce qu'il te faut</h2><p data-i="w1d"></p></div>
+    <div><span class="io f" data-des="bolt"></span><h2 data-i="w2t">Léger et sans taint</h2><p data-i="w2d"></p></div>
+    <div><span class="io f" data-des="safe"></span><h2 data-i="w3t">Fichiers vérifiables</h2><p data-i="w3d"></p></div>
+  </div>
+
+  <section id="secNew"><h2 data-i="feat">Dernières mises à jour</h2><p class="sub" data-i="featd">Ce qui vient de changer, addon par addon.</p><div class="nw" id="nw"></div></section>
+
+  <section class="up" id="upd">
+    <div><h2 data-i="upH">Un clic, et tout est à jour</h2><p class="gd" data-i="upP"></p>
+      <div class="act"><span data-upd="dlu"></span></div>
+      <details class="dt1"><summary><span data-i="q1">Windows affiche un avertissement ?</span><i class="fle"></i></summary><p data-i="a1"></p></details>
+      <details><summary><span data-i="q2">Vérifier le fichier</span><i class="fle"></i></summary><p><span data-i="v3c"></span><br><code data-updsha>—</code></p></details>
+      <details><summary><span data-i="q3">Le désinstaller</span><i class="fle"></i></summary><p data-i="a3"></p></details>
+      <p><a class="lien" href="install.html#updater" data-i="updMore">En savoir plus</a></p></div>
+    <div class="uw" id="uw" aria-hidden="true"><div class="uh"><img src="assets/logo.png" width="24" height="24" alt="">GUILDARKS Updater</div><div id="uwL"></div><div class="uf"><span id="uwS"></span><span>Retail · Forever</span></div></div>
+  </section>
+</main>
 
 <footer class="ft"><div class="w"><span>© 2026 GUILDARKS. <span data-i="rights">Tous droits réservés.</span></span><a href="https://github.com/guildarks/addons" rel="noopener">GitHub</a><a id="ftRep" href="https://tally.so/r/5X2BaM" target="_blank" rel="noopener" data-i="rep">Signaler un problème</a><span data-i="foot">World of Warcraft est une marque de Blizzard Entertainment. Site non affilié à Blizzard.</span></div></footer>
 <div class="toast" id="toast" role="status"></div>

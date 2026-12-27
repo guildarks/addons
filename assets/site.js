@@ -25,18 +25,38 @@ const T = {
   nav_home: ['Accueil', 'Home'], nav_addons: ['Addons', 'Addons'], nav_install: ['Installation', 'Install'],
   title_home: ['GUILDARKS Addons', 'GUILDARKS Addons'], title_addons: ['Tous les addons — GUILDARKS', 'All addons — GUILDARKS'],
   title_install: ['Installer un addon — GUILDARKS', 'Install an addon — GUILDARKS'], title_addon: ['Addon — GUILDARKS', 'Addon — GUILDARKS'],
-  kick_new: ['Nouveau :', 'New:'],
-  h1: ['Une interface WoW <em>moderne</em>, addon par addon.', 'A <em>modern</em> WoW interface, one addon at a time.'],
-  hero_p: ['Les addons GUILDARKS pour World of Warcraft. Chacun marche seul, en français ou en anglais, sur Retail et WoW Forever.',
-           'GUILDARKS addons for World of Warcraft. Each one works on its own, in English or French, on Retail and WoW Forever.'],
-  see: ['Voir les addons', 'Browse addons'], how: ['Comment installer', 'How to install'],
-  st1: ['addons', 'addons'], st2: ['deux langues', 'two languages'], st3: ['deux versions du jeu', 'two game versions'],
+  h1: ['Monte ton interface, <em>pièce par pièce</em>.', 'Build your interface, <em>piece by piece</em>.'],
+  hero_p: ['Des addons World of Warcraft qui marchent chacun tout seul, en français et en anglais, sur Retail et WoW Forever. Allume ceux qui te plaisent et regarde le résultat.',
+           'World of Warcraft addons that each work on their own, in English and French, on Retail and WoW Forever. Switch on the ones you like and see the result.'],
+  see: ['Voir les addons', 'Browse the addons'],
+  selA: ['Addons à l\'écran', 'Addons on screen'], preA: ['Choix rapides', 'Quick picks'],
+  pAll: ['Tout', 'Everything'], pEss: ['L\'essentiel', 'Essentials'], pCom: ['Combat', 'Combat'], pQue: ['Quêtes', 'Questing'], pNo: ['Rien', 'Nothing'],
+  empty: ['Écran vide : allume un addon dans la liste', 'Empty screen: switch on an addon in the list'], open: ['clique pour voir la fiche', 'click to open its page'],
+  sel1: ['addon choisi', 'addon selected'], seln: ['addons choisis', 'addons selected'], get: ['Récupérer ma sélection', 'Get my selection'],
+  drH: ['Ta sélection', 'Your selection'], drU: ['Le plus simple : GUILDARKS Updater installe tout d\'un coup.', 'Easiest way: GUILDARKS Updater installs everything at once.'], drZ: ['Ou zip par zip :', 'Or one zip at a time:'],
+  zone: ['Val d\'Ambre', 'Amber Vale'], cast: ['Trait d\'ombre', 'Shadow bolt'], foe: ['Loup des brumes', 'Mist wolf'], bags: ['Sacs', 'Bags'], gc: ['Guilde', 'Guild'], que: ['Quêtes', 'Quests'],
+  q_1: ['Lettres pour le port', 'Letters for the harbour'], q_2: ['Le moulin silencieux', 'The silent mill'], q_3: ['Racines malades', 'Sick roots'],
+  c1: ['<b style="color:#F48CBA">Maelle</b> : prêts pour le donjon ?', '<b style="color:#F48CBA">Maelle</b>: ready for the dungeon?'],
+  c2: ['<b style="color:#AAD372">Tobin</b> : j\'arrive, je vends mes sacs', '<b style="color:#AAD372">Tobin</b>: coming, selling my junk'],
+  c3: ['<b style="color:#3FC7EB">Isaure</b> : portail ouvert', '<b style="color:#3FC7EB">Isaure</b>: portal is up'],
+  c4: ['<b style="color:#C69B6D">Orsen</b> : départ dans 5 min', '<b style="color:#C69B6D">Orsen</b>: leaving in 5 min'],
   w1t: ['Prends seulement ce qu\'il te faut', 'Take only what you need'], w1d: ['Chaque addon est autonome. Pas de gros pack obligatoire.', 'Every addon is standalone. No big mandatory pack.'],
   w2t: ['Léger et sans taint', 'Light and taint-free'], w2d: ['Pensés pour le combat : aucune action bloquée, peu de mémoire.', 'Built for combat: no blocked actions, low memory.'],
-  w3t: ['Fichiers vérifiables', 'Verifiable files'], w3d: ['Chaque zip est publié sur GitHub avec son empreinte SHA-256.', 'Every zip is published on GitHub with its SHA-256 fingerprint.'],
+  w3t: ['Fichiers vérifiables', 'Files you can check'], w3d: ['Chaque zip est publié sur GitHub avec son empreinte SHA-256.', 'Every zip is published on GitHub with its SHA-256 fingerprint.'],
   cmT: ['Commentaires', 'Comments'], cmD: ['Un souci, une idée, une question ? Écris-le ici (il faut un compte GitHub, gratuit). Pour un bug, donne ta version de l’addon et du jeu (Retail ou Forever).', 'A problem, an idea, a question? Write it here (a free GitHub account is needed). For a bug, give your addon version and your game (Retail or Forever).'],
   cmRep: ['Signaler un problème sans compte', 'Report a problem, no account'], cmRepD: ['Formulaire privé : seul GUILDARKS le lit.', 'Private form: only GUILDARKS reads it.'],
-  feat: ['À la une', 'Featured'], featd: ['Les derniers addons mis à jour.', 'The latest updated addons.'],
+  feat: ['Dernières mises à jour', 'Latest updates'], featd: ['Ce qui vient de changer, addon par addon.', 'What just changed, addon by addon.'],
+  upd_c: ['GUILDARKS Updater', 'GUILDARKS Updater'], dlu: ['Télécharger pour Windows', 'Download for Windows'],
+  upH: ['Un clic, et tout est à jour', 'One click and everything is up to date'],
+  upP: ['GUILDARKS Updater trouve tes jeux, installe les addons que tu choisis et les met à jour. Il garde une copie de chaque version avant de la remplacer.',
+        'GUILDARKS Updater finds your games, installs the addons you pick and keeps them updated. It keeps a copy of every version before replacing it.'],
+  q1: ['Windows affiche un avertissement ?', 'Does Windows show a warning?'],
+  a1: ['C\'est normal : le programme n\'est pas signé, car un certificat est payant. Clique « Informations complémentaires », puis « Exécuter quand même ».',
+       'That is expected: the program is not signed, because a certificate costs money. Click "More info", then "Run anyway".'],
+  q2: ['Vérifier le fichier', 'Check the file'], v3c: ['Empreinte SHA-256 de l\'installeur :', 'Installer SHA-256 fingerprint:'],
+  q3: ['Le désinstaller', 'Uninstall it'],
+  a3: ['Paramètres Windows, puis Applications. Tes addons, tes jeux et tes réglages de jeu ne sont pas touchés.', 'Windows Settings, then Apps. Your addons, games and game settings are not touched.'],
+  inU: ['Installation…', 'Installing…'], okU: ['À jour', 'Up to date'], wtU: ['En attente', 'Waiting'], allU: ['Tout est à jour', 'Everything is up to date'], woU: ['Mise à jour en cours…', 'Updating…'],
   all: ['Tous les addons', 'All addons'], alld: ['Clique sur un addon pour voir sa fiche et le télécharger.', 'Click an addon to see its page and download it.'],
   ph: ['Nom ou fonction : sacs, quête, minicarte…', 'Name or feature: bags, quest, minimap…'], none: ['Aucun addon ne correspond. Essaie un autre mot.', 'No addon matches. Try another word.'],
   inst: ['Installer un addon', 'Install an addon'],
@@ -198,7 +218,7 @@ function tuile(a, cls = 'f') {
   if (a1(ICONES, a.id)) inner = plein(ICONES[a.id]);
   else if (k && a1(CLES, k)) inner = `<svg class="d k" viewBox="0 0 24 24" aria-hidden="true">${CLES[k]}</svg>`;
   else if (k && /\.(png|svg|jpe?g|webp)$/i.test(k)) inner = `<img alt="" width="24" height="24" src="${esc(imgUrl(k))}">`;
-  else inner = `<b>${esc(String(a.nom || a.id || '?').replace(/^TTG_/, '').charAt(0).toUpperCase())}</b>`;
+  else inner = `<b aria-hidden="true">${esc(String(a.nom || a.id || '?').replace(/^TTG_/, '').charAt(0).toUpperCase())}</b>`;
   return `<span class="io ${cls}" style="--c:${color(a)}">${inner}</span>`;
 }
 const tuileOr = k => `<span class="io f">${des(k)}</span>`;
@@ -209,7 +229,7 @@ function fmtDate(iso, long) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
   if (!m) return esc(iso || '—');
   const d = new Date(+m[1], +m[2] - 1, +m[3]);   // date locale : pas de décalage de fuseau
-  return d.toLocaleDateString(L === 'fr' ? 'fr-FR' : 'en-GB', long ? { day: 'numeric', month: 'long', year: 'numeric' } : undefined);
+  return d.toLocaleDateString(L === 'fr' ? 'fr-FR' : 'en-GB', long ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long' });
 }
 function fmtSize(n) {
   if (typeof n !== 'number' || !isFinite(n) || n < 0) return '—';
@@ -265,32 +285,181 @@ function updater() {
   if (!/^\d+\.\d+\.\d+$/.test(v)) return null;
   return u.url === `${REPO}/releases/download/Updater-${v}/GUILDARKS-Updater-${v}-setup.exe` ? u : null;
 }
+function updBouton(cle, cls = '') {
+  const u = updater(), pt = cle === 'upd_c' ? '' : u ? `${u.version} · ${fmtSize(u.taille)}` : '';
+  if (u) return `<a class="bt g ${cls}" href="${esc(u.url)}" download data-name="GUILDARKS Updater ${esc(u.version)}">${I('down')}${t(cle)}${pt ? `<small>${pt}</small>` : ''}</a>`;
+  return `<span class="bt g off ${cls}" role="link" aria-disabled="true">${I('down')}${t(cle)}${DATA || errCharge ? `<small>${t('soon')}</small>` : ''}</span>`;
+}
+/* Les emplacements : data-upd="clé du texte", et data-updsha pour l'empreinte de l'installeur. */
 function renderUpdater() {
   const u = updater();
-  $$('.upd').forEach(b => {
-    b.querySelector('.updL').textContent = t('updDl');
-    b.querySelector('.updV').textContent = u ? `v${u.version} · ${fmtSize(u.taille)} · Windows` : t('soon');
-    b.classList.toggle('off', !u);
-    if (u) {
-      b.href = u.url; b.setAttribute('download', ''); b.dataset.name = 'GUILDARKS Updater ' + u.version; b.removeAttribute('aria-disabled');
-    } else {
-      b.removeAttribute('href'); b.removeAttribute('download'); delete b.dataset.name; b.setAttribute('aria-disabled', 'true');
-    }
-  });
-  const s = $('#updSha');
-  if (s) s.textContent = u && /^[0-9a-f]{64}$/i.test(String(u.sha256 || '')) ? u.sha256 : '—';
+  $$('[data-upd]').forEach(e => { const h = updBouton(e.dataset.upd); if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; } });
+  $$('[data-updsha]').forEach(e => { e.textContent = u && /^[0-9a-f]{64}$/i.test(String(u.sha256 || '')) ? u.sha256 : '—'; });
+}
+/* Bouton d'un zip ; une adresse refusée par safeUrl donne un bouton éteint. */
+function zipLien(a, r, cls, dedans, label) {
+  const u = safeUrl(r.url), al = label ? ` aria-label="${esc(label)}"` : '';
+  return u === '#' ? `<span class="${cls} off" role="link" aria-disabled="true"${al}>${dedans}</span>`
+    : `<a class="${cls}" href="${esc(u)}" download data-name="${esc(a.id + '-' + r.version + '.zip')}"${al}>${dedans}</a>`;
+}
+const nouveautes = r => { const n = P(r['nouveautés']); return Array.isArray(n) ? n : n ? [n] : []; };
+
+/* ---------- accueil : l'écran de jeu, monté pièce par pièce ---------- */
+/* Une pièce par id. Un addon sans pièce garde son interrupteur et compte dans la sélection. */
+function pieces() {
+  const fr = L === 'fr';
+  const sorts = [['sword', '#c0503c'], ['fire', '#d9772c'], ['ice', '#4aa3d8'], ['bolt', '#d9b13c'], ['moon', '#8a63d2'], ['drop', '#b83a4e'], ['shield', '#6f86a8'], ['leaf', '#4f9e5c'], ['star', '#d6a24a'], ['eye', '#6a5bd0'], ['arrow', '#7f8f4a'], ['heart', '#3f9f8c']];
+  const objets = [['flask', '#b83a4e'], ['flask', '#4a86d8'], ['book', '#8a63d2'], ['gem', '#4a86d8'], ['ore', '#8f97a8'], ['leaf', '#4f9e5c'], ['sword', '#d9772c'], ['ore', '#8f97a8'], ['shield', '#4a86d8'], ['leaf', '#4f9e5c'], ['gem', '#8a63d2'], ['book', '#8f97a8'], ['arrow', '#8f97a8'], ['star', '#d9772c']];
+  const quete = (m, a, b) => `<span class="qr"><b>${m}</b><span>${a}<span class="mu">${b}</span></span></span>`;
+  const plaque = (c, st, n, l, w) => `<span class="np ${c}" style="${st}"><span class="pn"><span>${n}</span><span class="or">${l}</span></span><span class="b"><i style="width:${w}%"></i></span></span>`;
+  const trait = p => `<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
+  // [décalage de départ x, y ; dessin ; classe]
+  return {
+    TTG_InfoBar: [0, 4, `<span>${trait('<path d="M4 7h16M4 12h16M4 17h16"/>') + trait('<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-5.500 7.500-5.500s6.500 1.500 7.500 5.500"/>') + trait('<path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2z"/>') + trait('<path d="M12 3l8 3v6c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6z"/>')}<em>${fr ? 'Herboristerie' : 'Herbalism'} 66/75</em></span><b id="clk"></b><span><em>118 <span class="mu">${fr ? 'ips' : 'fps'}</span></em><em>20 <span class="mu">ms</span></em><em>143<i class="coin"></i></em></span>`, 'gl'],
+    TTG_ActionBars: [0, 5, sorts.map((a, i) => `<span class="h${i % 4 === 2 ? ' q' : ''}" style="--a:${a[1]};--n:${i}">${des(a[0])}</span>`).join(''), ''],
+    TTG_ExpBar: [0, 5, '<b>27</b><span class="b"><u></u><i></i></span><b>28</b>', ''],
+    TTG_Minimap: [4, -3, `<span class="o"></span><span class="m"></span><i class="dt" style="--q:#E3C285;left:27%;top:26%"></i><i class="dt" style="--q:#7fd0a0;left:70%;top:36%"></i><i class="dt" style="--q:#7fc4e8;left:58%;top:62%"></i><svg class="d aw" viewBox="0 0 24 24"><path d="M12 2l7 19-7-4-7 4z"/></svg><span class="n gl"><span class="ti">${t('zone')}</span> <span class="mu">47.1, 58.2</span></span>`, ''],
+    TTG_Carte: [-4, -3, `<span class="m"></span><svg class="rt" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M24 76C36 62 44 70 54 54S70 44 80 28"/></svg><span class="fl"><i style="--q:#E3C285"></i><i style="--q:#7fc4e8"></i><i style="--q:#7fd0a0"></i><i style="--q:#c79be8"></i></span><span class="z ti">${t('zone')}</span><span class="p"><span class="ti">${t('que')}</span>${quete('?', t('q_1'), fr ? '600 m' : '0.4 mi') + quete('!', t('q_2'), fr ? '1,4 km' : '0.9 mi') + quete('!', t('q_3'), fr ? '2,6 km' : '1.6 mi')}</span>`, 'gl'],
+    TTG_SuiviQuetes: [5, 0, `<span class="ti">${t('que')}</span>${[['q_1', '100%', '#7fd0a0', '1/1'], ['q_2', '45%', '#E3C285', '3/8'], ['q_3', '70%', '#E3C285', '4/6']].map(x => `<span class="r"><s style="--p:${x[1]};--k:${x[2]}"></s><span>${t(x[0])}</span><span style="color:${x[2]}">${x[3]}</span></span>`).join('')}`, 'gl'],
+    TTG_Bags: [5, 3, `<span class="hd"><span class="ti">${t('bags')}</span><span class="mu">14/24</span></span><span class="c">${Array.from({ length: 24 }, (_, i) => (objets[i] ? `<i class="f" style="--q:${objets[i][1]}">${des(objets[i][0])}</i>` : '<i></i>')).join('')}</span><span class="ft2"><span class="mu">${fr ? 'Trier' : 'Sort'}</span><span>143<i class="coin"></i></span></span>`, 'gl'],
+    TTG_Chat: [-5, 2, `<span class="tb2"><b>${t('gc')}</b><span>${fr ? 'Groupe' : 'Group'}</span><span>${fr ? 'Privé' : 'Whispers'}</span></span>${[['20:41', 'c1'], ['20:41', 'c2'], ['20:42', 'c3'], ['20:43', 'c4']].map((c, i) => `<span class="li" style="animation-delay:${1.2 + i * .5}s"><span class="mu">${c[0]}</span> ${t(c[1])}</span>`).join('')}<span class="in2 mu">${fr ? 'Écrire à la guilde…' : 'Write to the guild…'}</span>`, 'gl'],
+    TTG_Plaques: [0, -4, plaque('o', 'left:0;top:0;width:52%', fr ? 'Sanglier épineux' : 'Thorn boar', 26, 100) + plaque('o', 'right:-13%;top:1.4cqw;width:52%', t('foe'), 27, 74) + plaque('t', 'left:14%;right:14%;bottom:.4cqw', t('foe'), 27, 60), ''],
+    TTG_CastBar: [0, 4, `<span class="f"><i></i></span><span class="x">${des('moon')}<span class="mil">${t('cast')}</span><span>2.4 s</span></span>`, 'gl'],
+    TTG_Compagnon: [-2, 4, '<span class="sh"></span><span class="e"><i></i><i></i><u></u><u></u></span><s></s><s></s>', ''],
+  };
 }
 
-/* ---------- accueil ---------- */
+/* Choix rapides : des ids ; ceux qui ne sont pas publiés sont ignorés. */
+const CHOIX = {
+  pAll: null,
+  pEss: ['TTG_Bags', 'TTG_ActionBars', 'TTG_InfoBar', 'TTG_Minimap', 'TTG_Chat'],
+  pCom: ['TTG_ActionBars', 'TTG_Plaques', 'TTG_CastBar', 'TTG_InfoBar'],
+  pQue: ['TTG_Carte', 'TTG_SuiviQuetes', 'TTG_Minimap', 'TTG_Compagnon', 'TTG_ExpBar'],
+  pNo: [],
+};
+const publies = () => addons().filter(published);
+const idsDe = k => publies().map(a => a.id).filter(id => !CHOIX[k] || CHOIX[k].includes(id));
+
+/* Sélection : null = tout (un nouvel addon est donc allumé). Gardée le temps de l'onglet, pour le retour d'une fiche. */
+let sel = (() => { try { const l = JSON.parse(lire('sessionStorage', 'gd-sel')); return Array.isArray(l) ? new Set(l) : null; } catch (e) { return null; } })();
+const choisi = id => !sel || sel.has(id);
+const choisis = () => publies().filter(a => choisi(a.id));
+function choisir(ids) {
+  const tous = publies().map(a => a.id);
+  sel = tous.every(id => ids.includes(id)) ? null : new Set(ids);
+  ecrire('sessionStorage', 'gd-sel', JSON.stringify(sel && [...sel]));
+  sync();
+}
+const nbChoisis = n => `${n} ${t((L === 'fr' ? n < 2 : n === 1) ? 'sel1' : 'seln')}`;
+const poids = l => fmtSize(l.reduce((s, a) => s + (Number(a.latest.taille) || 0), 0));
+
+const teinte = c => document.documentElement.style.setProperty('--tint', c);
+function sync() {
+  $$('#pcs .pc').forEach(e => e.classList.toggle('on', choisi(e.dataset.id)));
+  $$('#chs .ch').forEach(e => { const o = choisi(e.dataset.id); e.classList.toggle('on', o); e.setAttribute('aria-checked', o); });
+  const l = choisis(), ids = new Set(l.map(a => a.id));
+  $$('#pre button').forEach(b => { const p = idsDe(b.dataset.p), o = p.length === ids.size && p.every(x => ids.has(x)); b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); });
+  $('#voidt').classList.toggle('on', !$('#pcs .pc.on'));
+  $('#getN').textContent = nbChoisis(l.length);
+  $('#getS').textContent = l.length ? poids(l) : '';
+  $('#getB').disabled = !l.length;
+}
+/* Met une pièce en avant (survol ou clavier) ; « lien » : on est sur la pièce, un clic ouvre la fiche. */
+function vedette(id, lien) {
+  const p = id && $$('#pcs .pc.on').find(e => e.dataset.id === id), a = id && addons().find(x => x.id === id), lab = $('#lab');
+  $('#scr').classList.toggle('hov', !!p);
+  $$('#pcs .pc').forEach(e => e.classList.toggle('hot', e === p));
+  teinte(a && choisi(id) ? color(a) : '#DEB870');
+  lab.classList.toggle('on', !!p);
+  if (!p) return;
+  lab.style.setProperty('--c', color(a));
+  lab.innerHTML = esc(nom(a)) + (lien ? `<small>${t('open')}</small>` : '');
+  const b = $('#bay').getBoundingClientRect(), r = p.getBoundingClientRect(), w = lab.offsetWidth / 2;
+  lab.style.left = Math.max(w + 4, Math.min(b.width - w - 4, r.left - b.left + r.width / 2)) + 'px';
+  lab.style.top = (r.top - b.top > 54 ? r.top - b.top - 50 : r.bottom - b.top + 12) + 'px';
+}
+function tiroir() {
+  const l = choisis(); if (!l.length) return;
+  ouvrir('sel', `<div class="dr">${croix()}<h2>${t('drH')}</h2><span class="gris">${nbChoisis(l.length)} · ${poids(l)}</span>
+  <div class="box"><p>${t('drU')}</p>${updBouton('dlu')}</div><p>${t('drZ')}</p>
+  ${l.map(a => `<div class="ln">${tuile(a)}<span><b>${esc(nom(a))}</b><small>${esc(a.latest.version)} · ${fmtSize(a.latest.taille)}</small></span>${zipLien(a, a.latest, 'bt s', I('down'), `${t('dl')} ${nom(a)}`)}</div>`).join('')}</div>`, { label: t('drH') });
+}
+
+let accueilPret = false;
 function renderHome() {
-  const list = addons().filter(published).sort(byDate);
-  const soon = addons().filter(a => !published(a));
-  $('#stN').textContent = addons().length;
-  $('#stL').textContent = countLabel(addons().length, list.length);
-  $('#kick').innerHTML = list.length ? `<i></i><span>${t('kick_new')} ${esc(nom(list[0]))} ${esc(list[0].latest.version)}</span>` : '';
-  $('#featGrid').innerHTML = list.concat(soon).slice(0, 6).map(card).join('');
-  // Toujours 3 cartes : les publiés d'abord (les plus récents), complétés par des « à venir ».
-  $('#heroart').innerHTML = list.concat(soon).slice(0, 3).map((a, i) => { const pub = published(a); return `<div class="card c${i + 1}"><div style="display:flex;gap:10px;align-items:center">${ico(a)}<div><b class="oz" style="color:var(--t-hi);font-weight:500">${esc(nom(a))}</b><div style="font-size:12px;color:var(--t-lo)">${pub ? 'v' + esc(a.latest.version) : t('soon')}</div></div></div><div class="bar"><i style="width:${pub ? 60 + i * 12 : 18 + i * 8}%"></i></div><div class="bar2"></div></div>`; }).join('');
+  const l = publies(), P0 = pieces(), ordre = Object.keys(P0), arrive = !accueilPret && !RM.matches && !lire('sessionStorage', 'gd-vu');
+  $('#pcs').innerHTML = ordre.map((id, i) => {
+    const a = l.find(x => x.id === id), p = P0[id];
+    return a ? `<a class="pc ${p[3]}" id="x-${id}" href="${ficheUrl(a)}" data-id="${id}" aria-label="${esc(nom(a))}" style="--c:${color(a)};--dx:${p[0]}cqw;--dy:${p[1]}cqw;--o:${i}">${p[2]}</a>` : '';
+  }).join('');
+  $('#chs').innerHTML = l.map(a => `<button class="ch" type="button" role="switch" data-id="${esc(a.id)}">${tuile(a, '')}<span>${esc(nomCourt(a))}</span><i class="sg"></i></button>`).join('');
+  $('#pre').innerHTML = Object.keys(CHOIX).map(k => `<button type="button" data-p="${k}">${t(k)}</button>`).join('');
+  $('#pcs').getBoundingClientRect();   // position de départ prise en compte avant d'allumer les pièces
+  if (arrive) { $('#scr').classList.add('arrive'); setTimeout(() => $('#scr').classList.remove('arrive'), 2600); }
+  sync();
+  ecrire('sessionStorage', 'gd-vu', '1');
+  const der = l.slice().sort(byDate);
+  $('#nw').innerHTML = der.slice(0, 5).map(a => `<a href="${ficheUrl(a)}" data-id="${esc(a.id)}" style="--c:${color(a)}">${tuile(a)}<span><b>${esc(nom(a))}</b><small>${esc(a.latest.version)}</small></span><p>${esc(nouveautes(a.latest)[0] || '')}</p><time datetime="${esc(a.latest.date)}">${fmtDate(a.latest.date)}</time>${I('droite')}</a>`).join('');
+  $('#secNew').hidden = !der.length;
+  heure();
+  fenetreUpdater(der.slice(0, 4));
+  if (!accueilPret) { accueilPret = true; brancherAccueil(); }
+}
+function heure() { const e = $('#clk'), d = new Date(); if (e) e.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+
+function brancherAccueil() {
+  const bay = $('#bay'), scr = $('#scr'), chs = $('#chs');
+  let tactile = false;   // lu à l'appui : le « click » ne dit pas partout s'il vient d'un doigt
+  chs.addEventListener('pointerdown', e => { tactile = e.pointerType === 'touch'; });
+  chs.addEventListener('click', e => {
+    const b = e.target.closest('.ch'); if (!b) return;
+    const id = b.dataset.id, ids = choisis().map(a => a.id);
+    choisir(ids.includes(id) ? ids.filter(x => x !== id) : [...ids, id]);
+    vedette(id);
+    if (tactile) { clearTimeout(vedette.t); vedette.t = setTimeout(() => vedette(''), 1300); }
+  });
+  $('#pre').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { vedette(''); choisir(idsDe(b.dataset.p)); } });
+  $('#getB').addEventListener('click', tiroir);
+  [[$('#pcs'), true], [chs, false]].forEach(([z, lien]) => {
+    const id = e => { const x = e.target.closest('[data-id]'); return x ? x.dataset.id : ''; };
+    z.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') vedette(id(e), lien); });
+    z.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') vedette(''); });
+    z.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) vedette(id(e), lien); });
+    z.addEventListener('focusout', () => vedette(''));
+  });
+  bay.addEventListener('pointermove', e => {
+    if (RM.matches || e.pointerType === 'touch') return;
+    const r = bay.getBoundingClientRect();
+    scr.style.setProperty('--bx', -((e.clientX - r.left) / r.width - .5) * 22 + 'px');
+    scr.style.setProperty('--by', -((e.clientY - r.top) / r.height - .5) * 14 + 'px');
+  });
+  bay.addEventListener('pointerleave', () => { scr.style.setProperty('--bx', '0px'); scr.style.setProperty('--by', '0px'); });
+  // Rien ne bouge (et rien ne se calcule) quand l'écran n'est plus visible.
+  new IntersectionObserver(l => scr.classList.toggle('dort', !l[l.length - 1].isIntersecting)).observe(scr);
+  new IntersectionObserver(l => { fenU.vue = l[l.length - 1].isIntersecting; if (fenU.vue && fenU.suite) { const f = fenU.suite; fenU.suite = null; f(); } }, { threshold: .3 }).observe($('#uw'));
+  setInterval(heure, 5000);
+}
+
+/* Fenêtre de l'Updater : une animation décorative (aria-hidden), arrêtée hors de l'écran. */
+const fenU = { vue: false, suite: null, n: 0 };
+function fenetreUpdater(l) {
+  const n = ++fenU.n, z = $('#uwL'), etat = k => { $('#uwS').textContent = t(k); };
+  fenU.suite = null;
+  z.innerHTML = l.map(a => `<div class="ur" style="--c:${color(a)}">${tuile(a)}<div><b>${esc(nom(a))}</b><div class="pb"><i></i></div></div><em>${t('wtU')}</em></div>`).join('');
+  const rs = $$('.ur', z), fini = r => { r.classList.add('ok'); $('em', r).textContent = t('okU'); };
+  if (RM.matches || !rs.length) { rs.forEach(r => { fini(r); $('.pb i', r).style.width = '100%'; }); etat('allU'); return; }
+  const quand = f => { if (n !== fenU.n) return; if (fenU.vue) f(); else fenU.suite = f; };
+  const debut = () => {
+    rs.forEach(r => { r.classList.remove('ok'); $('em', r).textContent = t('wtU'); $('.pb i', r).getAnimations().forEach(x => x.cancel()); });
+    etat('woU'); ligne(0);
+  };
+  const ligne = i => {
+    if (i >= rs.length) { etat('allU'); setTimeout(() => quand(debut), 4200); return; }
+    $('em', rs[i]).textContent = t('inU');
+    $('.pb i', rs[i]).animate([{ width: '0%' }, { width: '62%', offset: .6 }, { width: '100%' }], { duration: 850 + i * 160, easing: 'ease-in-out', fill: 'forwards' })
+      .onfinish = () => { if (n !== fenU.n) return; fini(rs[i]); quand(() => ligne(i + 1)); };
+  };
+  etat('woU'); quand(debut);
 }
 
 /* ---------- liste ---------- */
@@ -360,7 +529,7 @@ function renderAddon() {
    <div class="tp${tab === 'inst' ? ' on' : ''}" id="tp-inst"><p style="margin-top:0">${t('instShort')}</p><p><a href="install.html" style="color:var(--accent)">${t('fullGuide')} →</a></p></div>
   </div>
   <aside class="side"><div class="box"><h4>${t('info')}</h4>
-    <div class="kv"><span>${t('ver')}</span><b>${pub ? esc(lt.version) : t('wipShort')}</b></div><div class="kv"><span>${t('upd')}</span><b>${pub ? fmtDate(lt.date) : '—'}</b></div>
+    <div class="kv"><span>${t('ver')}</span><b>${pub ? esc(lt.version) : t('wipShort')}</b></div><div class="kv"><span>${t('upd')}</span><b>${pub ? fmtDate(lt.date, true) : '—'}</b></div>
     <div class="kv"><span>${t('game')}</span><b>${gameText(lt.jeux)}</b></div><div class="kv"><span>${t('langs')}</span><b>${langText(a)}</b></div>
     <div class="kv"><span>${t('size')}</span><b>${pub ? fmtSize(lt.taille) : '—'}</b></div><div class="kv"><span>${t('lic')}</span><b>${esc(P(a.licence) || '© GUILDARKS')}</b></div></div>
    ${pub && lt.sha256 ? `<div class="box"><h4>SHA-256</h4><p>${t('hashHint')}</p><p class="hash" id="sha">${esc(lt.sha256)}</p><div class="copy"><button class="mini" data-copy="sha">${t('copy')}</button></div></div>` : ''}
@@ -540,7 +709,7 @@ addEventListener('pagereveal', e => {
   const act = window.navigation && navigation.activation;
   const c = e.viewTransition && act && act.from && carteDe(idDe(act.from.url));
   if (!c) return;
-  if (act.navigationType === 'push') c.scrollIntoView({ block: 'center', behavior: 'instant' });
+  if (PAGE === 'addons' && act.navigationType === 'push') c.scrollIntoView({ block: 'center', behavior: 'instant' });
   relier(c, e.viewTransition);
 });
 
@@ -580,6 +749,7 @@ function charger(txt) {
   DATA = d;
 }
 function montrerErreur() {
+  if (PAGE === 'home') ['#desk', '#secNew', '#uw'].forEach(s => { $(s).hidden = true; });
   if (PAGE === 'install') return;   // la page reste utile sans la liste : le bouton dit « Bientôt »
   let b = $('#err');
   if (!b) { b = document.createElement('div'); b.id = 'err'; b.className = 'err'; b.setAttribute('role', 'alert'); $('#msg').append(b); }
@@ -592,6 +762,7 @@ function rendre() {
 function signaler(e) { console.error(e); errCharge = e; montrerErreur(); renderUpdater(); }
 let vu = lire('sessionStorage', CACHE);
 if (vu) { try { charger(vu); renderPage(); } catch (e) { vu = null; DATA = null; } }
+$$('[data-des]').forEach(e => { e.innerHTML = des(e.dataset.des); });
 applyLang();
 renderUpdater();
 fetch('addons.json', { cache: 'no-cache' })
@@ -599,7 +770,7 @@ fetch('addons.json', { cache: 'no-cache' })
   .then(txt => {
     if (txt === vu) return;
     charger(txt);
-    if (errCharge) { errCharge = null; if ($('#err')) $('#err').remove(); }
+    if (errCharge) { errCharge = null; if (PAGE === 'home') ['#desk', '#uw'].forEach(s => { $(s).hidden = false; }); if ($('#err')) $('#err').remove(); }
     ecrire('sessionStorage', CACHE, rendre() ? txt : '');
   })
   .catch(err => { if (DATA) console.error(err); else signaler(err); });   // sinon la copie de l'onglet reste affichée
