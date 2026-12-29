@@ -2986,7 +2986,33 @@
           "hauteur": 450,
           "empreinte": "f8514db14f0b3315"
         }
-      ]
+      ],
+      "history": [],
+      "latest": {
+        "version": "0.18.1",
+        "date": "2026-12-29",
+        "url": "https://github.com/guildarks/addons/releases/download/TTG_RappelAuras-0.18.1/TTG_RappelAuras-0.18.1.zip",
+        "sha256": "18321793f5b5fa7fd86582dae71f038ab5083d89caf6c55a756807e4da376b51",
+        "taille": 428246,
+        "jeux": [
+          "retail",
+          "forever"
+        ],
+        "nouveautés": {
+          "fr": [
+            "Première version publique.",
+            "Une rangée qui ne montre que ce qui manque : consommables, buffs de classe, familier et talents. Un clic suffit.",
+            "Démoniste : choisis le démon à invoquer ; le fragment d'âme est contrôlé.",
+            "Trois formes, sept lueurs, français et anglais. Marche seul, sur Retail et WoW Forever."
+          ],
+          "en": [
+            "First public version.",
+            "A row that only shows what's missing: consumables, class buffs, pet and talents. One click is enough.",
+            "Warlock: pick the demon to summon; the soul shard is checked.",
+            "Three looks, seven glows, French and English. Works on its own, on Retail and WoW Forever."
+          ]
+        }
+      }
     }
   ],
   "updater": {
