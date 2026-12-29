@@ -2956,6 +2956,36 @@
           "fr": "changer de langue : fr, en ou auto",
           "en": "change language: fr, en or auto"
         }
+      ],
+      "captures": [
+        {
+          "src": "captures/TTG_RappelAuras/01-rappels.png",
+          "mini": "captures/TTG_RappelAuras/miniatures/01-rappels.png.webp",
+          "largeur": 806,
+          "hauteur": 575,
+          "empreinte": "fdc09c8576b86aed"
+        },
+        {
+          "src": "captures/TTG_RappelAuras/02-quand.png",
+          "mini": "captures/TTG_RappelAuras/miniatures/02-quand.png.webp",
+          "largeur": 814,
+          "hauteur": 618,
+          "empreinte": "bb7e62bea93d6b88"
+        },
+        {
+          "src": "captures/TTG_RappelAuras/03-style.png",
+          "mini": "captures/TTG_RappelAuras/miniatures/03-style.png.webp",
+          "largeur": 815,
+          "hauteur": 599,
+          "empreinte": "a519f10dd4832c8d"
+        },
+        {
+          "src": "captures/TTG_RappelAuras/carte.png",
+          "mini": "captures/TTG_RappelAuras/miniatures/carte.png.webp",
+          "largeur": 800,
+          "hauteur": 450,
+          "empreinte": "f8514db14f0b3315"
+        }
       ]
     }
   ],
