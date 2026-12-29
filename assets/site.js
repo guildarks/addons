@@ -144,6 +144,7 @@ const NOMS = {
   TTG_InfoBar: ['Barre d\'infos', 'Info Bar'], TTG_Compagnon: ['Compagnon', 'Companion'], TTG_Plaques: ['Plaques de nom', 'Nameplates'],
   TTG_SuiviQuetes: ['Suivi de quêtes', 'Quest Tracker'], TTG_Carte: ['Carte', 'World Map'], TTG_CastBar: ['Barre de cast', 'Cast Bar'],
   TTG_ExpBar: ['Barre d\'expérience', 'XP Bar'], TTG_Minimap: ['Minicarte', 'Minimap'],
+  TTG_RappelAuras: ['Rappel d\'auras', 'Aura Reminders'],
 };
 const a1 = (o, k) => (Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null);   // jamais « constructor » & cie
 const nomCourt = a => { const n = a1(NOMS, a.id); return n ? n[L === 'fr' ? 0 : 1] : String(a.nom || a.id); };
@@ -163,6 +164,7 @@ const ICONES = {
   TTG_CastBar: '<rect class="a" x="2.5" y="8.5" width="19" height="7" rx="3.5"/><path d="M6 8.5h6v7H6a3.5 3.5 0 010-7z"/><rect x="13" y="5" width="2.2" height="14" rx="1.1"/>',
   TTG_ExpBar: '<rect class="a" x="2.5" y="16.3" width="19" height="4.7" rx="2.35"/><path d="M4.85 16.3H14V21H4.85a2.35 2.35 0 010-4.7z"/><path d="M12 2.5l5.3 5.3-1.6 1.6L12 5.7 8.3 9.4 6.7 7.8z"/><path class="a" d="M12 7.3l5.3 5.3-1.6 1.6-3.7-3.7-3.7 3.7-1.6-1.6z"/>',
   TTG_Minimap: '<path class="a" stroke="currentColor" stroke-width="1" stroke-linejoin="round" d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3z"/><path d="M12 6l4.3 11.3L12 14.9l-4.3 2.4z"/>',
+  TTG_RappelAuras: '<path d="M12 3a6 6 0 016 6v4.2l1.7 2.6a.9.9 0 01-.8 1.4H5.100a.9.9 0 01-.8-1.4L6 13.200V9a6 6 0 016-6z"/><path class="a" d="M9.300 18.500h5.400a2.700 2.700 0 01-5.400 0z"/>',
 };
 /* Petits dessins au trait de l'interface. */
 const TRAITS = {

@@ -2804,6 +2804,159 @@
         }
       },
       "history": []
+    },
+    {
+      "id": "TTG_RappelAuras",
+      "nom": "TTG_RappelAuras",
+      "résumé": {
+        "fr": "Ce qu'il te manque avant de partir, et rien d'autre : flacon, repas, buffs de ta classe, familier. Un clic, et c'est fait.",
+        "en": "What you're missing before you go, and nothing else: flask, food, class buffs, pet. One click and it's done."
+      },
+      "catégorie": "combat",
+      "couleur": "#e0689a",
+      "icône": "cast",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "fonctions": {
+        "fr": [
+          {
+            "emoji": "🔔",
+            "titre": "Seulement ce qui manque",
+            "texte": "Tout va bien ? Rien à l'écran. Il manque quelque chose ? Son icône apparaît."
+          },
+          {
+            "emoji": "🖱️",
+            "titre": "Un clic suffit",
+            "texte": "Clic gauche : boire, manger, appliquer ou lancer le sort. Molette : masquer jusqu'au prochain écran de chargement."
+          },
+          {
+            "emoji": "🧪",
+            "titre": "Avant de partir",
+            "texte": "Flacon, nourriture, huile ou pierre d'arme, pierre de soins et talents à dépenser. Rune sur Retail, élixir sur WoW Forever."
+          },
+          {
+            "emoji": "🎒",
+            "titre": "Ton objet préféré",
+            "texte": "Clic droit sur l'icône pour choisir ton flacon, ton plat ou ton huile. Le nombre en sac est affiché."
+          },
+          {
+            "emoji": "✨",
+            "titre": "Ta classe",
+            "texte": "Armures, auras, poisons, imprégnations, buffs de groupe : chaque rappel s'allume ou s'éteint séparément."
+          },
+          {
+            "emoji": "👹",
+            "titre": "Le démon du démoniste",
+            "texte": "Choisis le démon à invoquer, un par spécialisation. Sans fragment d'âme, l'icône est grise."
+          },
+          {
+            "emoji": "🗓️",
+            "titre": "Où et quand",
+            "texte": "Un tableau montre ce qui s'affiche en monde ouvert, en donjon et en raid. La rangée se cache en combat."
+          },
+          {
+            "emoji": "⏳",
+            "titre": "Prévenu avant la fin",
+            "texte": "Choisis combien de minutes avant la fin d'un buff le rappel revient, en raid et hors raid."
+          },
+          {
+            "emoji": "🎨",
+            "titre": "Trois formes, sept lueurs",
+            "texte": "Icônes, Cartes ou Barre, avec la lueur et la couleur de ton choix, et un aperçu en direct."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "Français et anglais",
+            "texte": "Autonome : aucun autre addon requis. Retail et WoW Forever."
+          }
+        ],
+        "en": [
+          {
+            "emoji": "🔔",
+            "titre": "Only what's missing",
+            "texte": "All good? Nothing on screen. Something missing? Its icon shows up."
+          },
+          {
+            "emoji": "🖱️",
+            "titre": "One click",
+            "texte": "Left-click: drink, eat, apply or cast. Middle-click: hide until the next loading screen."
+          },
+          {
+            "emoji": "🧪",
+            "titre": "Before you go",
+            "texte": "Flask, food, weapon oil or stone, healthstone and unspent talents. Rune on Retail, elixir on WoW Forever."
+          },
+          {
+            "emoji": "🎒",
+            "titre": "Your favorite item",
+            "texte": "Right-click the icon to pick your flask, food or oil. The number in your bags is shown."
+          },
+          {
+            "emoji": "✨",
+            "titre": "Your class",
+            "texte": "Armors, auras, poisons, weapon imbues, group buffs: turn each reminder on or off."
+          },
+          {
+            "emoji": "👹",
+            "titre": "The warlock's demon",
+            "texte": "Pick the demon to summon, one per specialization. Without a soul shard, the icon is grey."
+          },
+          {
+            "emoji": "🗓️",
+            "titre": "Where and when",
+            "texte": "A table shows what appears in the open world, in dungeons and in raids. The row hides in combat."
+          },
+          {
+            "emoji": "⏳",
+            "titre": "Warned before it ends",
+            "texte": "Choose how many minutes before a buff ends the reminder comes back, in raids and outside."
+          },
+          {
+            "emoji": "🎨",
+            "titre": "Three looks, seven glows",
+            "texte": "Icons, Cards or Bar, with the glow and color you like, and a live preview."
+          },
+          {
+            "emoji": "🌍",
+            "titre": "French and English",
+            "texte": "Standalone: no other addon required. Retail and WoW Forever."
+          }
+        ]
+      },
+      "commandes": [
+        {
+          "commande": "/ttgra",
+          "fr": "ouvrir les réglages",
+          "en": "open the settings"
+        },
+        {
+          "commande": "/ttgra test",
+          "fr": "afficher tous les rappels pour essayer",
+          "en": "show every reminder to try them out"
+        },
+        {
+          "commande": "/ttgra unlock",
+          "fr": "déplacer la rangée",
+          "en": "move the row"
+        },
+        {
+          "commande": "/ttgra lock",
+          "fr": "verrouiller la rangée",
+          "en": "lock the row"
+        },
+        {
+          "commande": "/ttgra reset",
+          "fr": "remettre la rangée au centre",
+          "en": "put the row back in the center"
+        },
+        {
+          "commande": "/ttgra lang en",
+          "fr": "changer de langue : fr, en ou auto",
+          "en": "change language: fr, en or auto"
+        }
+      ]
     }
   ],
   "updater": {
